@@ -12,3 +12,11 @@ These images were collected from public web sources and used only to judge propo
 | `blue_hotwheels.jpg` | colour / wheel reference (model car, not used for dimensions) |
 
 If this repository is made public, verify the licence of each image before retaining it; when in doubt, remove the file and keep only the textual description above.
+
+## Reference 3D model (downloaded 2026-12-31)
+
+`FGMEMBERS/CamaroSS16` (GitHub, GPL-3.0): a FlightGear 2016 Chevrolet Camaro SS
+model in AC3D format (`Models/CamaroSS16.ac`). Downloaded for shape study only;
+previews rendered with Blender 4.2: `fg_camaro_ss16_front34.png`,
+`fg_camaro_ss16_side.png`, `fg_camaro_ss16_rear34.png`, `fg_camaro_ss16_rear.png`.
+Source: https://github.com/FGMEMBERS/CamaroSS16

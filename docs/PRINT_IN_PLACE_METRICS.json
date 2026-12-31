@@ -2,67 +2,67 @@
  "closed_bounds": {
   "min": [
    0.0,
-   -44.7,
+   -43.95,
    -0.003
   ],
   "max": [
-   220.001,
-   44.7,
-   61.6
+   220.0,
+   43.95,
+   55.023
   ],
   "length": 220.0,
-  "width": 89.4,
-  "height": 61.6
+  "width": 87.9,
+  "height": 55.03
  },
  "hood_open_bounds": {
   "min": [
    0.0,
-   -44.7,
+   -43.95,
    -0.003
   ],
   "max": [
-   220.001,
-   44.7,
-   96.747
+   220.0,
+   43.95,
+   79.864
   ],
   "length": 220.0,
-  "width": 89.4,
-  "height": 96.75
+  "width": 87.9,
+  "height": 79.87
  },
  "coupling_variant": "3mm",
- "total_solid_volume_mm3": 136170.3,
- "solid_pla_mass_estimate_g": 168.9,
+ "total_solid_volume_mm3": 125571.0,
+ "solid_pla_mass_estimate_g": 155.7,
  "stl_sizes_bytes": {
-  "camaro_ss_2016_print_in_place.stl": 47831184,
-  "camaro_ss_2016_print_in_place_hood_open.stl": 47831184
+  "camaro_ss_2016_print_in_place.stl": 60051384,
+  "camaro_ss_2016_print_in_place_hood_open.stl": 60051384
  },
  "groups": {
   "static": {
-   "volume_mm3": 106443.23,
-   "faces": 547052,
+   "volume_mm3": 95907.33,
+   "faces": 739848,
    "bounds_min": [
     0.0,
-    -44.7,
-    7.4
+    -43.95,
+    0.15
    ],
    "bounds_max": [
-    220.001,
-    44.7,
-    61.6
+    220.0,
+    43.95,
+    55.023
    ]
   },
   "hood": {
-   "volume_mm3": 4728.08,
-   "faces": 4726,
+   "volume_mm3": 4666.23,
+   "faces": 55886,
    "bounds_min": [
-    2.64,
-    -27.96,
-    32.55
+    9.99,
+    -33.3,
+    30.6
    ],
    "bounds_max": [
-    79.9,
-    27.96,
-    46.25
+    70.5,
+    33.3,
+    39.9
    ]
   },
   "front_axle": {
@@ -94,22 +94,22 @@
    ]
   },
   "driveshaft_pinion_coupling": {
-   "volume_mm3": 380.68,
-   "faces": 3830,
+   "volume_mm3": 380.45,
+   "faces": 3926,
    "bounds_min": [
     124.8,
     -1.496,
     18.45
    ],
    "bounds_max": [
-    170.975,
+    170.889,
     5.0,
     24.95
    ]
   },
   "wheel_FL": {
-   "volume_mm3": 5613.39,
-   "faces": 100820,
+   "volume_mm3": 5613.05,
+   "faces": 100904,
    "bounds_min": [
     25.878,
     30.392,
@@ -122,8 +122,8 @@
    ]
   },
   "wheel_FR": {
-   "volume_mm3": 5613.37,
-   "faces": 100812,
+   "volume_mm3": 5613.05,
+   "faces": 100904,
    "bounds_min": [
     25.878,
     -41.808,
@@ -136,8 +136,8 @@
    ]
   },
   "wheel_RL": {
-   "volume_mm3": 6240.83,
-   "faces": 98098,
+   "volume_mm3": 6240.49,
+   "faces": 98182,
    "bounds_min": [
     155.267,
     29.167,
@@ -150,8 +150,8 @@
    ]
   },
   "wheel_RR": {
-   "volume_mm3": 6240.82,
-   "faces": 98088,
+   "volume_mm3": 6240.49,
+   "faces": 98180,
    "bounds_min": [
     155.267,
     -41.934,
@@ -219,7 +219,7 @@
   "components": 9,
   "positive_components": 9,
   "cavity_shells": 0,
-  "faces": 956622
+  "faces": 1201026
  },
  "clearances_mm": {
   "wheel_hub_axle_radial": 0.2,
@@ -232,17 +232,18 @@
   "hood_to_body_gap": 0.24,
   "hinge_arm_to_base_pad": 0.2,
   "latch_boss_to_post": 0.55,
-  "wheel_to_arch_front": 1.23,
-  "wheel_to_arch_rear": 1.32,
+  "wheel_to_arch_front": 0.55,
+  "wheel_to_arch_rear": 0.55,
   "front_axle_sump_tunnel_radial": 0.35,
   "wheel_sweep_relief": 0.32,
   "crown_pinion_min_tooth_gap": 0.349
  },
  "notes": [
   "Single STL, 9 separate bodies in assembled position, one print job.",
+  "Pass 12 body + hood: outer shape rebuilt from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0). Glass, lamps, grille and trim are part of the shell.",
   "No physical print or physical test has been made.",
   "Calipers are omitted from the print-in-place model (cosmetic trim).",
   "3 mm coupling is fused to the driveshaft; rebuild with PIP_COUPLING=2mm or 4mm for other motor shafts."
  ],
- "build_seconds": 49.2
+ "build_seconds": 278.2
 }

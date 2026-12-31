@@ -11,26 +11,26 @@ The brief asks for the vehicle as **one print-in-place assembly**. That is now b
 
 | File | Description |
 |---|---|
-| `print_in_place/camaro_ss_2016_print_in_place.stl` | Complete car as **one STL**, closed hood: 220.00 × 89.4 × 61.6 mm, 9 closed bodies in working positions, 47.8 MB (45.6 MiB) |
-| `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` | Same one-piece model with the hood at 52° (recommended FDM print pose; engine bay open for supports): 220.00 × 89.4 × 96.75 mm |
+| `print_in_place/camaro_ss_2016_print_in_place.stl` | Complete car as **one STL**, closed hood: 220.00 × 87.90 × 55.03 mm, 9 closed bodies in working positions, 60.05 MB (57.3 MiB), re-imports watertight |
+| `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` | Same one-piece model with the hood at 52° (recommended FDM print pose; engine bay open for supports): 220.00 × 87.90 × 79.87 mm |
 
 ![Print-in-place, closed hood](print_in_place/pip_closed_front34.png)
 ![Print-in-place, hood open print pose](print_in_place/pip_hood_open_print_pose.png)
 
-In the single file the static car (body, glass, trim, engine, pan, cradle, new hinge bases), the hood with its hinge arms, the four wheels (tyre + rim + rotor), the front axle, the rear axle with crown gear and the driveshaft with pinion and coupling are **9 separate watertight bodies** joined only by designed clearance gaps. Checked in CAD: worst body-pair overlap **0.0 mm³** in all 36 pairs (identical at 0 – 52°, so the hood swing adds 0.0 mm³), total length **220.00 mm**. The print-in-place build uses inboard hinges at |Y| = 21.8 mm (pivot X = 78.20 mm, Z = 44.55 mm), a bottom motor tunnel (N20 pushes in from below), a 3 mm coupling (rebuild with `PIP_COUPLING=2mm` or `4mm` for other shafts) and omits calipers. **No physical print has been made**; the horizontal axles/driveshaft inside the fused body are the main FDM risk. Full details, clearances and print guidance: [docs/PRINT_IN_PLACE.md](docs/PRINT_IN_PLACE.md). The multi-part kit in `stl/` remains the fallback; the standalone `stl/06_…` hinge parts were regenerated in Pass 10 to the same inboard hinge layout.
+In the single file the static car (Pass 12 shell body, engine, pan, cradle, hinge bases), the hood with its hinge arms, the four wheels (tyre + rim + rotor), the front axle, the rear axle with crown gear and the driveshaft with pinion and coupling are **9 separate watertight bodies** joined only by designed clearance gaps. Checked in CAD: worst body-pair overlap **0.0 mm³** in all 36 pairs (identical at 0 – 52°, so the hood swing adds 0.0 mm³), total length **220.00 mm**, and the re-imported STL is watertight (9 shells). The pass-12 print-in-place build uses cowl hinges at |Y| = 22.0 mm (pivot X = 68.80 mm, Z = 38.20 mm), a bottom motor tunnel (N20 pushes in from below), a 3 mm coupling (rebuild with `PIP_COUPLING=2mm` or `4mm` for other shafts) and omits calipers. **No physical print has been made**; the horizontal axles/driveshaft inside the fused body are the main FDM risk. Full details, clearances and print guidance: [docs/PRINT_IN_PLACE.md](docs/PRINT_IN_PLACE.md); Pass 12 changes: [docs/PASS_12_UPDATE.md](docs/PASS_12_UPDATE.md). The multi-part kit in `stl/` remains the fallback.
 
-> **Status:** the CAD is complete and the exported meshes are validated (85 printable STLs + 1 reference: 84 OK, 1 repaired by the validator, 0 issues; overall length 220.00 mm on shape version 6). **No physical print or physical test has been made.** See [docs/DESIGN_AND_QA_REPORT.md](docs/DESIGN_AND_QA_REPORT.md) and [docs/PASS_11_UPDATE.md](docs/PASS_11_UPDATE.md) for what is modelled, what is clearance-checked in CAD, and what remains untested.
+> **Status:** the CAD is complete and the exported meshes are validated (85 printable STLs + 1 reference: 84 OK, 1 repaired by the validator, 0 issues; overall length 220.00 mm on shape version 6). **No physical print or physical test has been made.** See [docs/DESIGN_AND_QA_REPORT.md](docs/DESIGN_AND_QA_REPORT.md) for what is modelled, what is clearance-checked in CAD, and what remains untested.
 
 ## Key facts
 
 | | |
 |---|---|
-| Length × width × height | 220.00 × 89.4 × 61.6 mm |
+| Length × width × height | 220.00 × 87.90 × 55.03 mm (Pass 12 shell) |
 | Scale | 1 : 21.75 (220 mm / 4784 mm) |
-| One-piece print-in-place STL | 1 file, 9 closed bodies, worst pair overlap 0.0 mm³, hood sweep adds 0.0 mm³ (0 – 52°); closed 220.00 × 89.4 × 61.6 mm, hood-open 220.00 × 89.4 × 96.75 mm |
+| One-piece print-in-place STL | 1 file, 9 closed bodies, worst pair overlap 0.0 mm³, hood sweep adds 0.0 mm³ (0 – 52°), re-imports watertight; closed 220.00 × 87.90 × 55.03 mm, hood-open 220.00 × 87.90 × 79.87 mm |
 | Wheelbase / tracks | 129.3 mm / 72.2 mm front · 71.1 mm rear |
 | Tyres | 32.24 mm front, 32.06 mm rear outer diameter |
-| Hood | Separate part, 52° open, two inboard hinges at Y = ±21.8 mm with snap pins (pivot X = 78.20, Z = 44.55), magnetic catch, 0.24 mm closed gap |
+| Hood | Separate part, 52° open, two cowl hinges at Y = ±22.0 mm (pivot X = 68.80, Z = 38.20), 0.24 – 0.38 mm shut gap, 0.6 mm gap under the hood |
 | Engine | Static LT1-style 6.2 V8: block, heads, valve covers, 8 intake runners, throttle body, accessory drive + belt, headers, airbox, strut towers and brace |
 | Drivetrain | N20 6 V motor in removable hot-glue cradle → coupling (2/3/4 mm shaft bore) → double-D driveshaft → 10T pinion → 24T crown gear → rear axle (2.4 : 1) |
 | Wheels | Four independent wheel assemblies: tyre, five-spoke Y rim, rotor, caliper |
@@ -82,6 +82,7 @@ Python dependencies: `cadquery`, `trimesh`, `numpy`, `scipy`, `shapely`, `pillow
 ## Documentation
 
 - [Pass 11 update](docs/PASS_11_UPDATE.md) — shape version 6: wide flat tail, wider roof and windshield, refitted lamps and trim, results.
+- [Pass 12 update](docs/PASS_12_UPDATE.md) — body and hood rebuilt from the public GPL-3.0 reference model FGMEMBERS/CamaroSS16; rebuilt print-in-place STL (overlap 0.0 mm³, re-imports watertight), metrics and known gaps.
 - [Print-in-place guide](docs/PRINT_IN_PLACE.md) — one-piece STL, nine bodies, hinge/motor/clearance changes, print guidance and risks.
 - [Design and QA report](docs/DESIGN_AND_QA_REPORT.md) — modelling methods, iteration log, verification matrix, limitations, physical test plan.
 - [Assembly instructions](docs/ASSEMBLY_INSTRUCTIONS.md) — print settings, orientation, sub-assemblies, hinge/motor steps.
@@ -90,7 +91,16 @@ Python dependencies: `cadquery`, `trimesh`, `numpy`, `scipy`, `shapely`, `pillow
 
 ## Limitations in brief
 
-The exterior is a stylised approximation, not an OEM-accurate surface model. Pass 11 (shape version 6) widened the tail, roof and windshield and refitted the trim in `cad/body_shape.py`, `cad/body.py` and `cad/exterior.py`: the tail is wide and flat with a leaning tail face (bumper face at X 219.6 mm, half-width about 30 - 33 mm, spoiler lip 50.65 mm at X 216.2 mm); the roof half-width is 28.6 mm at X 124 mm and the windshield 27.2 mm at X 90.5 mm; the side glass DLO runs X 96 - 158.6 mm, Z 44.9 - 58.3 mm with a B-pillar and the rear glass X 155 - 192 mm. Trim: slim upper grille slot with 4 horizontal slats, wide lower grille with 9 slats, corner intakes with 6 slats and LED blades, slim wrap-around headlamp lenses with DRL strips, wrap-around twin-LED tail lamps with reverse lamps on a wide black tail panel, gold bowtie, licence plate recess and plate, solid diffuser with 5 fins, four exhaust tips, door handles, fuel door, SS badges, markers, mirrors, wipers and shark fin. Print-in-place STLs: closed 220.00 × 89.4 × 61.6 mm, hood-open 220.00 × 89.4 × 96.75 mm, 9 watertight bodies, 956 622 faces, worst pair overlap 0.0 mm³. Remaining differences from the real car: the model is lofted from tables and reads as a simplified 2016 SS rather than an OEM surface; the tail lamp lenses, LED strips and bowtie read blocky; the rear bumper below the lamps is plainer than the real car (the diffuser covers the lower part); the headlamp lenses are simple skins with no projector optics; the front splitter is a flat blade; there is no interior; the engine is static and not connected to the motor; rotors and calipers are cosmetic; the N20 envelope is a reference only and real motors vary. Printability, snap fits, magnets, gear strength and running under motor torque have **not** been physically tested. Print-in-place is verified by CAD boolean checks only; the captured horizontal shafts inside the fused body are the highest risk (see `docs/PRINT_IN_PLACE.md`). The 47.8 MB print-in-place STLs are in the cloud workspace (GitHub holds the text docs and scripts; binaries cannot be pushed through the text-only repository API used here).
+Pass 12 replaced the lofted body shell and hood with a shell derived from the public 2016 Camaro SS reference model `FGMEMBERS/CamaroSS16` (GPL-3.0): the outer shape now matches the real car much better (nose with bowtie, slim lamps, hood crease, fastback roof, wide tail, spoiler lip, diffuser), but the detail is game-model quality and the surface remains a simplified, non-OEM model.
+The multi-part lofted kit and the Pass 11 notes below still describe the earlier parts (`cad/body_shape.py`, `cad/body.py`, `cad/exterior.py`); Pass 12 shell source is `work/fg_build.py` + `work/fg_cuts.py`, see [docs/PASS_12_UPDATE.md](docs/PASS_12_UPDATE.md).
+Pass 11 history: the exterior is a stylised approximation, not an OEM-accurate surface model.
+Pass 11 (shape version 6) widened the tail, roof and windshield and refitted the trim in `cad/body_shape.py`, `cad/body.py` and `cad/exterior.py`: the tail is wide and flat with a leaning tail face (bumper face at X 219.6 mm, half-width about 30 - 33 mm, spoiler lip 50.65 mm at X 216.2 mm); the roof half-width is 28.6 mm at X 124 mm and the windshield 27.2 mm at X 90.5 mm; the side glass DLO runs X 96 - 158.6 mm, Z 44.9 - 58.3 mm with a B-pillar and the rear glass X 155 - 192 mm.
+Trim: slim upper grille slot with 4 horizontal slats, wide lower grille with 9 slats, corner intakes with 6 slats and LED blades, slim wrap-around headlamp lenses with DRL strips, wrap-around twin-LED tail lamps with reverse lamps on a wide black tail panel, gold bowtie, licence plate recess and plate, solid diffuser with 5 fins, four exhaust tips, door handles, fuel door, SS badges, markers, mirrors, wipers and shark fin.
+Print-in-place STLs (Pass 12): closed 220.00 × 87.90 × 55.03 mm, hood-open 220.00 × 87.90 × 79.87 mm, 9 watertight bodies, 1,201,026 faces, worst pair overlap 0.0 mm³, re-imports watertight (9 shells).
+Remaining differences from the real car: the model is lofted from tables and reads as a simplified 2016 SS rather than an OEM surface; the tail lamp lenses, LED strips and bowtie read blocky; the rear bumper below the lamps is plainer than the real car (the diffuser covers the lower part); the headlamp lenses are simple skins with no projector optics; the front splitter is a flat blade; there is no interior; the engine is static and not connected to the motor; rotors and calipers are cosmetic; the N20 envelope is a reference only and real motors vary.
+Printability, snap fits, magnets, gear strength and running under motor torque have **not** been physically tested.
+Print-in-place is verified by CAD boolean checks only; the captured horizontal shafts inside the fused body are the highest risk (see `docs/PRINT_IN_PLACE.md`).
+The 60.05 MB print-in-place STLs (ZIP 25.5 MB each) are in the cloud workspace and on the download site (GitHub holds the text docs and scripts; binaries cannot be pushed through the text-only repository API used here).
 
 ## Attribution
 
