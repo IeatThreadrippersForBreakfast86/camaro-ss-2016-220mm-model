@@ -11,9 +11,10 @@
 |---|---|
 | Subject | 2016 Chevrolet Camaro SS (6th generation, 2016 facelift) |
 | Scale | 220 mm overall length / 4784 mm real length = 1 : 21.75 |
-| Overall bounds (closed hood, wheels fitted) | X 0.00 … 220.00 mm, Y −44.72 … +44.72 mm, Z 0.00 … 62.71 mm |
-| Overall length | **220.00 mm** (emblem front tip at X = 0, rear emblem/exhaust at X = 220) |
-| Width / height | 89.44 mm (over fender badges) / 62.71 mm |
+| Overall bounds (closed hood, wheels fitted) | X 0.00 … 220.00 mm, Y −44.72 … +44.72 mm, Z 0.00 … 62.55 mm |
+| Overall length | **220.00 mm** (front splitter at X = 0, rear emblem/exhaust tips at X = 220) |
+| One-piece print-in-place model | `print_in_place/camaro_ss_2016_print_in_place.stl` (+ hood-open variant): one STL, 9 watertight bodies, 0.0 mm³ overlap, hood swing 0.0 mm³ (0 – 52°), 140 826.2 mm³ solid; see `docs/PRINT_IN_PLACE.md` |
+| Width / height | 89.44 mm (over fender badges) / 62.55 mm |
 | Wheelbase / tracks | 129.3 mm / 72.2 mm front, 71.1 mm rear |
 | Tyre outer diameter | 32.24 mm front, 32.06 mm rear |
 | Printer assumption | Creality K2 Combo, 0.4 mm nozzle, PLA / PLA+ |
@@ -29,15 +30,15 @@ Coordinate system: **X** along the car (0 at the nose, +X toward the tail), **Y*
 ## 2. What is modelled and how
 
 ### 2.1 Sculpted exterior body (`cad/params.py`, `body_shape.py`, `body.py`)
-* The outer skin is a **lofted, smooth automotive surface**: 26 cross-sections along X, each built from a closed periodic spline with 20 control points (width stations, shoulder, hood/deck crown, roof, tumblehome, sills). There are **no cubes or extruded rectangles** in the main body surface.
+* The outer skin is a **lofted, smooth automotive surface**: 29 cross-sections along X, each built from a closed periodic spline with 11 half-section stations (width stations, shoulder, hood/deck crown, roof, tumblehome, sills). There are **no cubes or extruded rectangles** in the main body surface.
 * The inner skin is a second loft offset inward to give a **1.9 mm wall** (3 perimeters at a 0.4 mm nozzle) and is trimmed 1.9 mm short at both X ends so the nose and tail caps close.
 * The body is hollow with **no passenger interior**: the cabin is empty; the glazing is four separate conformal glass skins (windscreen, fastback rear window, left/right side glass) sitting in recessed openings cut through the shell.
 * Cut through the body: wheel arches with pronounced flares, hood opening (gap 0.24 mm), windscreen, rear glass, side windows, front upper grille, lower grille, two outboard front intakes. A conforming black `front_grille_backing` liner closes the grille apertures behind the bars so the engine bay is not visible through them.
 * Headlamp and tail-lamp lenses are **appliqué lenses** on the closed shell (no through-cut pockets, which removed too much rear quarter surface and weakened the shell). This is an intentional simplification and is listed in the limitations.
-* The shell contains no interior: the body volume is 53 195 mm³ (clean tessellation), consistent with a 1.9 mm hollow skin.
+* The shell contains no interior: the body volume is 54 260.5 mm³ (clean tessellation), consistent with a 1.9 mm hollow skin.
 
-### 2.2 Exterior trim (39 separate STL parts, `cad/exterior.py`)
-Front upper grille bars and backing, lower grille bars and backing, outboard intake bars/backings/LED strips, gold bowtie front emblem and surround, narrow headlamp lenses with LED daytime-running strips, chrome projector bezels and lenses, front splitter, sculpted rocker skirts L/R, door handles, mirror housings and mirror glass, SS fender badge plates and red SS inserts, fuel door, hood vent inserts and louvers, rear spoiler wing and pylons, rear black panel, taillight lenses, twin LED taillight elements, rear diffuser and fins, chrome dual exhaust tips with dark inner pipes, rear bowtie, shark-fin antenna and wipers.
+### 2.2 Exterior trim (43 separate STL parts, `cad/exterior.py`)
+Slim upper grille slot and bars with backing, gold bowtie emblem and surround, large lower grille with backing, bars and a red SS badge, outboard corner intakes with bars, backings and LED blades, swept headlamp lenses with LED daytime-running strips, twin chrome-bevel projector bezels and lenses per side, wider tucked-in front splitter, sculpted rocker skirts L/R, dark door shut-line strips, door handles, mirror housings and mirror glass, SS fender badge plates and red SS inserts, amber and red side markers, fuel door, hood vent inserts and louvers, slim horizontal tail-light lenses with twin LED strips and reverse lamps, rear black panel, rear bowtie, silver licence plate, rear diffuser and fins, four chrome exhaust tips with dark inner pipes, shark-fin antenna and wipers. There is no separate rear wing: the ducktail lip is part of the body loft.
 
 ### 2.3 LT1 V8 engine and engine bay (8 grouped STL files, `cad/engine.py`)
 The engine is a static display model placed on the chassis pan (top of pan at Z = 9.1 mm).
@@ -53,6 +54,7 @@ The engine is a static display model placed on the chassis pan (top of pan at Z 
 * Open position is modelled and rendered at **52°**.
 * **Retention:** two Ø3 × 1 mm neodymium disc magnets (not printed) glue into pockets in the hood underside and into the tops of two latch posts standing on the pan; the closed hood is held down magnetically. Adhesive or magnets must be added by the builder; FDM plastic alone does not hold the hood shut.
 * All hood hardware is printed **separately** (not print-in-place) and bonded/assembled; this was chosen because the pin barb and the arm barrel print reliably upright while print-in-place would require supports inside the hinge.
+* **Superseded in the one-piece model (Pass 8):** the standalone parts above at Y = ±26.55 mm do not fit the real hood corner (the hood is only ~23 mm half-width there) and interfere with the cowl and base pad. The one-piece model replaces them with a new print-in-place hinge at |Y| = 21.80 mm (same pivot); see Pass 8 and `docs/PRINT_IN_PLACE.md` section 4. The standalone `stl/06_…` hinge base/arm/pin STLs were not regenerated (they still hold the old outboard design); the latch posts in `stl/06` are current.
 
 ### 2.5 Chassis pan, motor cradle and drivetrain (`cad/drivetrain.py`)
 * `chassis_pan.stl`: 1.9 mm floor pan with eight large lightening windows, longitudinal rails, seven cross-members, four axle bearing pedestals with Ø3.0 mm through-bores, three driveshaft pedestals, motor-cradle screw holes and wheel-tub relief cylinders (R17.05 front / R16.95 rear) so the tyres can sweep inboard. It is a **separate part** that is fitted into the body shell (friction fit with optional hot glue or tape; no screws through the body).
@@ -75,46 +77,69 @@ The engine is a static display model placed on the chassis pan (top of pan at Z 
 
 ## 3. Iterative QA log — what was found and changed
 
-Major passes:
+The mandatory loop was: build geometry → render the actual CAD → compare with the reference photos in `references/` → find defects → change geometry → re-render. Major passes:
 
 **Pass 1 — initial full vehicle render.**
 * Finding: the rear fascia showed a large open hole; the inner loft had the same X extent as the outer loft, so the ends were not closed. A helper `cyl_y` also extruded cylinders to double length.
-* Fix: rewrote `cyl_y` with exact Y extents; rebuilt the inner loft and trimmed it 1.9 mm short at both X ends; rendered body-only and confirmed closed nose/tail. Removed the rear pockets that had cut through the tail.
+* Fix: rewrote `cyl_y` with exact Y extents; rebuilt the inner loft and trimmed it 1.9 mm short at both X ends; rendered body-only and confirmed closed nose/tail (`dbg_rear_body2.png`). Removed the rear pockets that had cut through the tail.
 
 **Pass 2 — exterior detail pass.**
-* Finding: merged front intakes, oversized grille openings with engine visible through them, taillights cutting into the rear quarters, missing upper/lower grille definition, heavy skirt look, hood sitting proud at the cowl.
-* Fix: separated upper grille, lower grille and outboard intakes; added conforming black backing for all front apertures; changed tail lamps and head lamps to appliqué lenses on the closed shell; reduced rocker skirts; added hood vent inserts, SS badges, fuel door, spoiler wing (corrected thickness bug), diffuser and twin exhaust tips.
+* Finding: merged front intakes, oversized grille openings with engine visible through them, taillights cutting into the rear quarters, missing upper/lower grille definition, heavy "skirt" look, hood sitting proud at the cowl.
+* Fix: separated upper grille, lower grille and outboard intakes; added conforming black backing for all front apertures; changed tail lamps and head lamps to appliqué lenses on the closed shell; reduced rocker skirts; added hood vent inserts, SS badges, fuel door, spoiler wing (corrected thickness bug), diffuser and twin exhaust tips. Renders `extq_front34.png`, `extq_rear34.png`, `extq_front.png` were inspected.
 
 **Pass 3 — wheels.**
 * Finding: first wheel had 10 thin turbine spokes and a floating rotor ring; the caliper was too thick and touched the spokes.
-* Fix: rebuilt a five-spoke Y-spoke rim with hub/barrel/lip, added a full brake disc with hat, thickened tyre tread and sidewall detail, halved caliper thickness to 0.80 mm.
+* Fix: rebuilt a five-spoke Y-spoke rim with hub/barrel/lip, added a full brake disc with hat, thickened tyre tread and sidewall detail, halved caliper thickness to 0.80 mm. Inspected `wheel_test.png` and `wheel_test_rear.png`.
 
 **Pass 4 — engine, hinges and clearances.**
 * Finding: OCCT boolean fuses sometimes returned partial results and dropped engine components; strut-tower tops and the airbox corner were too close to the hood (first 0.15 mm clearance at the tower bolt, then 0.34 mm at the airbox corner); latch posts collided with the airbox.
-* Fix: added a guarded fuse `_fuse()` that falls back to a compound if OCCT returns an invalid or incomplete result, and verified all parts are present; lowered the strut towers to top Z = 36.15 mm (bolts 36.58, brace 36.00); lowered the airbox and duct by 0.66 mm; moved the latch magnet posts to X = 18.5 mm, Y = ±19.5 mm.
-* Result (measured on final STLs against the lofted outer surface minus 1.98 mm skin): engine-proper minimum **1.08 mm** (intake plenum near X = 18.0, Y = 2.4), engine-bay dress-up minimum **0.54 mm** (strut-tower bolt at X = 41.5, Y = −25.0), accessory drive 3.34 mm. These are conservative estimates at mesh vertices, not exact minimum surface distances.
+* Fix: added a guarded fuse `_fuse()` that falls back to a compound if OCCT returns an invalid or incomplete result, and verified all parts are present; lowered the strut towers to top Z = 36.15 mm (bolts 36.58, brace 36.00); lowered the airbox and duct by 0.66 mm; moved the latch magnet posts forward/outboard to X = 18.5 mm, Y = ±19.5 mm.
+* Result (measured on final STLs against the lofted outer surface minus 1.98 mm skin): engine-proper minimum **1.08 mm** (intake plenum near X = 18.0, Y = 2.4), engine-bay dress-up minimum **0.54 mm** (strut-tower bolt at X = 41.5, Y = −25.0), accessory drive 3.34 mm. All are conservative estimates at mesh vertices, not exact minimum surface distances.
 
 **Pass 5 — hood mechanics.**
-* Finding: base pad on the cowl had 0.02 mm nominal clearance; boolean check of the left/right bases against the body gave 0.0 mm³ for the left but **0.1492 mm³** for the right base. Hinge pins were rotated for printing but the renderer initially drew the printing-orientation files in the car, producing poles under the body.
+* Finding: base pad on the cowl had 0.02 mm nominal clearance; boolean check of the left/right bases against the body gave 0.0 mm³ for the left but **0.1492 mm³** for the right base. Hinge pins were rotated for printing but the renderer initially drew the printing-orientation files in the car, producing "poles" under the body.
 * Fix: raised the conforming hinge pad lift from 1.92 to 2.04 mm (about 0.14 mm clear of the cowl; pad top cut at Z 47.92, lugs still embedded ~1.25 mm into the pad). Closed hood vs body boolean: **0.0 mm³**. The renderer now uses vehicle-coordinate hinge files. The right-base interference was removed by the 0.12 mm pad lift, but a repeat boolean of the raised base against the body was not completed (boolean was very slow); this is listed as a clearance-by-construction item to confirm on the print.
 
 **Pass 6 — mesh validation and repair.**
 * Finding: every small `rbox` fillet in OpenCascade tessellates with 8 tiny degenerate corner patches. After trimesh welds vertices these appear as non-manifold edges; multi-solid groups exported as one STL therefore failed watertight tests (15 files ISSUE). `body_ext.stl` contained several overlapping shells; the chassis pan was a compound of overlapping pieces with 9 070 non-manifold edges; a Ø3 mm axle bore had cut four thin pedestal tops into loose slivers.
 * Fix:
   1. Rebuilt `make_chassis_pan()` from sharp-edged boxes with wider (±2.5 mm) axle pedestals so the 1.0 mm walls each side of the bore keep the pedestal top attached. New pan: 1 valid solid, watertight STL, 4 612 faces, 1 component, 18 724 mm³.
-  2. `cad/repair_meshes.py`: replaced `body_shell.stl` with a clean single-solid tessellation of the valid body BREP; for the other multi-shell STLs it keeps only closed shells, unions them with the Manifold boolean engine, drops zero-volume corner debris and writes watertight STLs. 14 files repaired, raw exports backed up in `work/stl_raw/` (not shipped).
-  3. `cad/validate_meshes.py`: final check of all 79 STLs → **77 OK, 1 repaired by the validator, 0 issues, 1 reference (N20 dummy, not printed)**; all 78 printable STLs are watertight, winding-consistent and have positive volume.
+  2. `cad/repair_meshes.py`: replaced `body_shell.stl` with a clean single-solid tessellation of the valid body BREP; for the other multi-shell STLs it keeps only closed shells, unions them with the Manifold boolean engine, drops zero-volume corner debris and writes watertight STLs. 14 files repaired (body replacement + 13 Manifold unions, including the hood which the validator then hole-filled once), raw exports backed up in `work/stl_raw/` (not shipped).
+  3. `cad/validate_meshes.py`: final check of all 79 STLs → **77 OK, 1 repaired by the validator, 0 issues, 1 reference (N20 dummy, not printed)**; all 78 printable STLs are watertight. Every printable STL is watertight, winding-consistent and has positive volume.
 * Consequence of the repair: small engine parts lost their invalid fillet slivers, so a few engine and engine-bay sub-parts are visually slightly simplified at corners. Grouped files still contain several closed shells where separate bosses/bolts are not physically connected (for example the two door handles in one STL).
 
 **Pass 7 — final render inspection and fitment fixes.**
 * The planar shadow approximation left thin shadow slivers from the latch posts that looked like support poles under the car; shadows were disabled for the final studio renders. Front and rear cameras were moved closer, and the exploded, engine-bay, underbody and rear-detail cameras were reframed after the first full-resolution pass.
-* Full-resolution inspection found real fitment defects in the appliqué parts:
+* Full-resolution inspection found real fitment defects in the appliqué parts, because several conformal skins were built from the coarse fast outer loft (`outer_fast.brep`), which differs from the final body skin in curved areas:
   * the full-face black `front_grille_backing` liner showed ragged black speckles through the painted nose. It is now trimmed to the aperture zone (Y ±39, Z 10.5 – 31.25) and moved 4.3 mm back;
   * the rear tail-lamp lenses, LED elements and black tail panel were partly buried in the rear fascia. They are now pushed out 0.66 mm (lens, LED, panel), which keeps every rear appliqué at X ≤ 219.87 mm so the rear emblem still sets the 220.00 mm overall length (a larger 1.3 mm shift with a boolean clamp produced invalid lens solids and was discarded);
-  * the fender badge plates and red SS digits were half buried. Plates now sit at |Y| 44.35 – 44.62 mm with digits at 44.60 – 44.72 mm, clearly proud of the widest body point;
+  * the fender badge plates and red "SS" digits were half buried. Plates now sit at |Y| 44.35 – 44.62 mm with digits at 44.60 – 44.72 mm, clearly proud of the widest body point;
   * the hood extractor vent inserts and louvers z-fought with the hood skin. They are now recessed 1.75 mm / 1.05 mm below the outer surface inside the cut vent openings;
   * the rocker skirts overlapped both tyres and were trimmed to the span between the arches (X 62.8 – 157.0 mm), with tyre static clearance rechecked.
-* After these changes the exterior was rebuilt, re-exported, repaired, validated and re-rendered. The final renders in `renders/` are from this final STL set.
+* After these changes the exterior was rebuilt, re-exported, repaired, validated and re-rendered. The final renders in `renders/` are from this final STL set. What they show is documented in section 5.
+
+**Pass 8 — one-piece print-in-place model (single STL).**
+* Requirement: deliver the whole vehicle as one print-in-place assembly. New pipeline `cad/print_in_place.py` loads the repaired STL set, places every part in vehicle coordinates, fuses static parts into one body with 38 internal weld bridges, fuses the hood with vent inserts/louvers and new hinge arms, fuses rotor-to-rim in each wheel, crown-to-rear-axle and pinion/coupling-to-driveshaft, and exports `print_in_place/camaro_ss_2016_print_in_place.stl` (closed) and `…_hood_open.stl` (hood at 52°). Result: one STL with **9 separate watertight bodies**; **0.0 mm³** overlap in all 36 body pairs; hood swing **0.0 mm³** at 0°, 10°, 20°, 30°, 40° and 52°; bounds 220.00 × 89.44 × 62.71 mm (closed) and 220.00 × 89.44 × 93.75 mm (hood open); re-measured after the Pass 9 redesign as 62.55 mm closed and 94.75 mm hood open (see Pass 9).
+* Interferences found by real manifold overlap checks of the assembled vehicle and fixed in the print-in-place build:
+  * old hinge arms at Y = ±26.55 mm were outboard of the hood rear corner; arm web pierced the cowl (7.4 mm³/side), arm/pin hit the raised base pad (2.6 / 0.26 mm³/side), arm pads mostly fused to the cowl not the hood → replaced by a new inboard print-in-place hinge at |Y| = 21.80 mm (pivot unchanged at X = 75.45, Z = 48.20; lug bore r = 1.25, pin r = 1.05, arm pad fused inside the real hood wall, cowl channel x 67.5 – 76.9 cut for the arm swing; axial capture with 0.10 mm end gaps);
+  * hood magnet bosses vs latch posts 1.17 mm³ → static latch posts trimmed; set to Z = 31.12 mm in Pass 9 (0.55 mm gap at the magnet centre below the hood boss bottom at 31.67 mm, 0.20 mm clear of the sloping hood underside at the cup rim);
+  * front axle passed through the static engine sump 65.3 mm³ → r = 1.65 mm clearance tunnel cut through the sump at (X = 44.0, Z = 16.12), 0.35 mm radial clearance on the r = 1.30 axle;
+  * strut towers reached into the front tyres 39.0 mm³ per side → wheel-sweep relief cylinders (+0.32 mm over tyre radius) cut into the static group; tower bases scalloped;
+  * the fused pan/body closed the drivetrain from below → bottom motor tunnel X 93.95 – 120.20, Y −4.45 – 7.95, Z 6.60 – 16.75 so a real N20 can be pushed in from below and hot-glued; cradle floor under the motor removed;
+  * calipers omitted from the one-piece model (loose rings would jam the wheels); rotors fused to rims.
+* Gear check: crown/pinion minimum distance **0.349 mm** at rest (OCCT BRepExtrema on the cached gear BREPs); no tooth overlap through the mesh cycle (Pass earlier: 0.0000 mm³ sweep). Static weld bridges were allowed only between static parts; fender-badge bridges are clipped at |Y| = 44.72 mm to preserve width and front bridges are clipped at X = 0.00 to preserve length.
+* Limitation: print-in-place feasibility is checked in CAD only. Captured horizontal shafts/axles/driveshaft inside the fused hollow body cannot receive removable supports and are the main FDM risk; the hinge pins have the same horizontal-pin risk at a smaller scale. The hood-open variant is recommended for printing. No physical print exists. Full details, clearances, print guidance and risks are in `docs/PRINT_IN_PLACE.md`; metrics in `docs/PRINT_IN_PLACE_METRICS.json`. Delivered textures/renders: `print_in_place/pip_*.png`.
+
+**Pass 9 — exterior redesign (shape version 4, the current deliverable).**
+* Finding: after Pass 8 the body still read as a generic low coupe rather than a 2016 Camaro SS. The roof and nose were too round, the beltline too high, the tail carried a tall pylon wing, and the front lamps and grilles were small or missing. The user asked for the model to look like the actual car.
+* Fix: no Blender or other DCC tool is available in this environment, so the shape was rebuilt with the existing CadQuery/OpenCascade loft pipeline and the software renderer:
+  * `cad/body_shape.py`: new 29-station loft (11 half-section stations, periodic spline): flatter and wider nose (half-width 44.2 mm), lower beltline, long fastback raised through X 144 – 188 mm, flat wide deck and tail, and a ducktail lip integrated in the loft (deck 47.4 mm, up to 49.3 mm at X 216.5 mm, then 45.0 mm at the X 219.3 mm tail cap). Roof top 62.0 mm; the shark fin top at 62.55 mm sets the overall height. The pylon wing and its parts were removed.
+  * `cad/body.py`: new cut-out polygons for the wider hood, windscreen, larger rear glass, longer side glass (top 58.9 mm, rear tip at X 158.8 mm), larger hood vents, upper/lower/side intakes and slim horizontal tail lamps; wheel-arch flares reshaped in a taller box (Y 40.4 – 44.3 mm, Z 8.0 – 37.0 mm).
+  * `cad/exterior.py`: rewritten trim: swept headlamp lenses with DRL strips and two projectors per side, slim upper grille slot with bowtie, large lower grille with red SS badge, corner intakes with LED blades, wider splitter tucked back at the sides, dark door shut-line strips, amber/red side markers, slim horizontal tail lamps with LED strips and reverse lamps, black tail panel, smaller silver licence plate, quad exhaust tips, diffuser with fins, mirrors with the glass on the rear face, door handles, SS badges, fuel door, larger hood vents, shark fin and wipers. A double-mirror bug that left the right headlamp missing was found in a render check and fixed.
+  * `cad/wheels.py`: bolder 5 split-Y-spoke rim (wider spokes, deeper dish).
+  * `cad/engine.py`: lowered the nose upper tie bar (top 27.4 mm) and the radiator end tanks (top 27.9 mm) that poked through the lowered nose.
+  * `cad/hood.py` and `cad/print_in_place.py`: the new hood front slopes down over the front magnet cups, so the cups were lowered to Z = 31.12 mm (0.20 mm clear of the hood underside at the cup rim, 0.55 mm gap at the magnet centre). The `front_grille_backing` liner was lowered to Z ≤ 28.6 mm and the projector lens moved to X ≥ 0.06 mm so nothing stands in front of X = 0. The print-in-place weld bridges are clipped at X = 0.00.
+* Result: 83 STL files (82 printable + 1 reference) → **81 OK, 1 repaired by the validator hole-fill, 0 issues**; bounds **220.00 × 89.44 × 62.55 mm**; print-in-place rebuilt: 9 watertight bodies, **0.0 mm³** overlap in all 36 pairs, hood swing 0.0 mm³ at 0°, 10°, 20°, 30°, 40° and 52°, bounds 220.00 × 89.44 × 62.55 mm closed and 220.00 × 89.44 × 94.75 mm hood open, 140 826.2 mm³ solid, 691 460 faces. Renders 01 – 17 were regenerated from this STL set and inspected.
 
 ---
 
@@ -123,15 +148,16 @@ Major passes:
 | Check | Result | Method |
 |---|---|---|
 | Overall length | 220.00 mm | Bounding box of the final assembly (vehicle-coordinate STLs; print-oriented shafts taken from `work/`) |
-| Width × height | 89.44 × 62.71 mm | same |
-| Printable STLs | 78 watertight, 0 issues (77 OK + 1 repaired by validator hole-fill), 1 reference | `cad/validate_meshes.py` (watertight, winding, positive volume) |
+| Width × height | 89.44 × 62.55 mm | same |
+| Printable STLs | 82 watertight, 0 issues (81 OK + 1 repaired by validator hole-fill), 1 reference | `cad/validate_meshes.py` (watertight, winding, positive volume) |
 | Hood closed vs body shell | 0.0 mm³ overlap | CadQuery boolean on cached BREPs |
 | Hood-to-body perimeter gap | 0.24 mm | Body construction parameter |
-| Engine under closed hood | min 1.08 mm (intake) | `surface_z(x,y) − 1.98 − z` at every engine STL vertex |
-| Engine bay dress-up under hood | min 0.54 mm (tower bolt) | same |
+| Engine under closed hood | min 1.06 mm (intake at X = 18.0, Y = 2.4, Z = 32.93 mm) | `surface_z(x,y) − 1.98 − z` at every engine STL vertex |
+| Engine bay dress-up under hood | min 0.86 mm (at X = 8.0, Y = −18.0, Z = 30.1 mm) | same |
 | Crown/pinion mesh | 0.0000 mm³ worst overlap, 48 steps × 2 pitches; wrong sign 3.92 mm³ | CadQuery boolean sweep, phases in `work/dt/phases.json` |
 | Bearing / hub / hinge clearances | axle-pan 0.20; hub-axle 0.20 radial / 0.20 flat; crown hub 0.15 / 0.15; driveshaft-bearings 0.20; coupling bore 0.20; pinion bore 0.18; hinge pin 0.28 radial; hinge arm axial 0.25 per side | Design dimensions in code and `QA_METRICS.json` |
 | Tyre-arch static clearance | 1.53 mm front / 1.62 mm rear | CAD geometry |
+| Print-in-place STL bounds | 220.00 × 89.44 × 62.55 mm closed; 220.00 × 89.44 × 94.75 mm hood open | Re-imported STL bounding box |
 
 Detailed per-file STL results are in `docs/mesh_validation_report.md`; machine-readable values are in `docs/QA_METRICS.json`.
 
@@ -139,18 +165,18 @@ Detailed per-file STL results are in `docs/mesh_validation_report.md`; machine-r
 
 ## 5. Final renders and what was seen
 
-All images are software renders of the actual exported CAD meshes, not concept art.
+All images are software renders of the actual exported CAD meshes, not concept art (the title strip says "CAD render, geometry as modeled").
 
-* `01_closed_hood_front34.png`, `02_closed_hood_side.png`, `06_side_left.png`, `07_top.png`: low wide front, long sculpted hood with vents, sloping windscreen, low roof and fastback rear glass, pronounced arches; overall proportions read as a sixth-generation Camaro. The greenhouse is slightly taller/rounder and the side glass smaller than the real car.
-* `03_closed_hood_rear34.png`, `05_rear.png`, `17_rear_detail.png`: the rear is closed and painted, with spoiler wing on pylons, tail lamps, diffuser fins and twin exhaust tips. The tail is taller and more slab-sided than the real 2016 SS; the spoiler sits on taller pylons than the production car.
-* `04_front.png`, `09_open_hood_engine_bay.png`, `08_open_hood_front34.png`: narrow dark headlamp lenses with LED strips, upper and lower grille and outboard intakes with black backing; the hood opens to 52° and the V8 with intake runners, black engine cover, oil cap, strut brace and airbox is visible.
+* `01_closed_hood_front34.png`, `02_closed_hood_side.png`, `06_side_left.png`, `07_top.png`: low wide nose with the upper grille slot, long flat hood with two extractor vents, set-back cabin, long fastback roof and ducktail tail; the proportions read as a 2016 Camaro SS coupe. The side view still shows a fuller rear haunch and a slightly rounder roof than the real car.
+* `03_closed_hood_rear34.png`, `05_rear.png`, `17_rear_detail.png`: flat wide tail with the integrated ducktail lip, black tail panel, slim horizontal tail lamps with LED strips and reverse lamps, gold bowtie, silver licence plate, diffuser with fins, quad chrome exhaust tips, amber/red side markers and the SS badges on the fenders. The lower tail is still a little wide and slab-sided compared with the real car.
+* `04_front.png`, `08_open_hood_front34.png`, `09_open_hood_engine_bay.png`: slim upper grille slot with the gold bowtie, large lower grille with the red SS badge, corner intakes with LED blades, symmetric swept headlamp lenses with DRL strips and twin projectors, wide dark splitter, and an open hood revealing the V8 with intake runners, airbox, strut brace and radiator hose.
 * `10_open_hood_side.png`, `11_engine_detail.png`, `12_engine_powertrain.png`: engine-only and open side views show the V8 block/heads/valve covers, eight runners, plenum, front accessory drive and belt, headers, and the motor/coupling/driveshaft/crown gear. A few small dress-up parts (tower caps, brackets) float in the body-hidden engine view because they belong to the body structure.
 * `13_exploded_view.png`: body lifted off the pan/wheels; hood/glass raised; engine raised; drivetrain lowered; wheels, rotors and calipers drawn out sideways.
 * `14_underbody.png`: pan, motor cradle, driveshaft, axles, pinion/crown and wheel-tub reliefs.
-* `15_hinge_detail.png`: open hinge, base, arm, pin and latch posts.
-* `16_wheel_detail.png`: five-spoke Y rim, tyre, rotor and red caliper in the front arch.
+* `15_hinge_detail.png`: open hinge, base, arm, pin and latch posts. This view still draws the standalone `stl/06` hinge parts (old outboard Y = ±26.55 mm design), which are superseded by the inboard print-in-place hinge of Pass 8; the latch posts are current.
+* `16_wheel_detail.png`: bolder five split-Y-spoke rim, tyre, rotor and red caliper in the front arch.
 
-**Visual accuracy judgment:** the model is clearly a low, red, sixth-generation-style Camaro coupe with SS cues, but it is a **stylised approximation**. It is not a scan or OEM surface model. The main visible deviations from the 2016 SS photos are: a rounder/heavier roof and rear quarter, smaller side-glass opening, less angular headlamp shape, slimmer/more recessed upper grille, tall rear deck/spoiler, and simplified bumper creases. These remain as limitations rather than being hidden.
+**Visual accuracy judgment:** the model has the main 2016 Camaro SS cues: the shark-nose front with bowtie, SS lower grille and corner intakes, swept lamps, long vented hood, low roof, fastback, wide flat tail with ducktail lip, slim tail lamps, quad tips, SS badges and bolder Y-spoke wheels. It is still a **stylised approximation** built in CadQuery/OpenCascade, not a scan or OEM surface model and not a Blender sculpt. The remaining visible deviations from 2016 SS photos are a rounder roof and rear quarter, slightly smaller side glass, fuller rear haunches, thin appliqué lamps and grille parts, and soft body creases. These remain as limitations rather than being hidden.
 
 ---
 
@@ -160,8 +186,8 @@ All images are software renders of the actual exported CAD meshes, not concept a
 |---|---|---|---|
 | Sculpted body shell, glass, vents, arches | Yes | Mesh watertight; length 220.00 mm | **No** |
 | Exterior trim parts | Yes | All STLs valid (see report) | **No** |
-| Static LT1 V8 and engine bay | Yes | Closed-hood clearance ≥ 1.08 mm engine, ≥ 0.54 mm bay | **No** |
-| Opening hood, hinges, pins, magnets | Yes | Boolean closed hood vs body 0.0 mm³; 52° open pose; pin/lug clearances 0.25 – 0.28 mm; raised base 0.14 mm above cowl (repeat boolean not finished) | **No** |
+| Static LT1 V8 and engine bay | Yes | Closed-hood clearance ≥ 1.06 mm engine, ≥ 0.86 mm bay | **No** |
+| Opening hood, hinges, pins, magnets | Yes | Boolean closed hood vs body 0.0 mm³; 52° open pose; print-in-place hinge 0.20 mm radial pin clearance, 0.10 mm axial gap, 0.0 mm³ sweep 0 – 52°; magnet gap 0.55 mm, latch cup 0.20 mm clear under the hood rim; standalone `stl/06` hinge parts superseded | **No** |
 | Four rolling wheels | Yes | Hub/axle clearance 0.20 mm radial and flat; wheel-tub relief; tyre-arch 1.53 / 1.62 mm | **No** |
 | RWD drivetrain, driveshaft, motor cradle | Yes | Bore clearances 0.18 – 0.20 mm; gear mesh overlap 0.0000 mm³ over 48 steps × 2 pitches | **No** |
 | Motor mounting with hot glue | Modelled cradle pocket + 4 screw holes + N20 reference envelope | Fit checked only against the CAD reference envelope, not a real N20 motor | **No** |
@@ -174,7 +200,7 @@ All images are software renders of the actual exported CAD meshes, not concept a
 
 ## 7. Known limitations and build risks
 
-1. **Stylised exterior.** See section 5. Improving accuracy would need a proper surface model or scan-based rework of the roof, rear quarters, front fascia and lamps.
+1. **Stylised exterior.** See section 5. Pass 9 brought the shape much closer to the 2016 SS, but the surface is still a CadQuery loft, not a Blender sculpt, scan or OEM model. Further accuracy would need rework of the roof, rear quarters and bumper creases in a surface modeller.
 2. **No interior** (as requested); the cabin is an empty hollow shell; glazing consists of thin skins.
 3. **Appliqué lamps and grille bars.** Headlamp/taillamp lenses and many trim pieces are thin overlays bonded to the shell (CA or 2-part epoxy). They are not structural and are fragile.
 4. **Thin trim parts** (grille bars, backing liner, fins, wipers, badges) are near the limit for a 0.4 mm nozzle and need fine layer height (0.08 – 0.12 mm), slow speeds and good part cooling; expect to reprint some.
@@ -184,7 +210,7 @@ All images are software renders of the actual exported CAD meshes, not concept a
 8. **Motor reference only.** The N20 body, shaft position and length are modelled from a typical N20 datasheet envelope. Real motors vary in shaft diameter (2/3/4 mm couplings provided), shaft length, mounting-hole spacing and gearbox shape. Check your motor against `00_reference_not_printed/N20_motor_REFERENCE_NOT_PRINTED.stl` before gluing the cradle.
 9. **Gears are small and thin.** Module ≈ 0.373 mm with 0.50 mm tooth width at 1 : 21.75 scale. They mesh in CAD but tooth strength, wear and backlash at FDM resolution are unverified; fine 0.06 – 0.08 mm layers and a well-tuned printer are required. Printing the crown/pinion in a small batch and testing them on the axle before final assembly is recommended.
 10. **Rotors/calipers** are cosmetic and attached to the axle behind the wheels; no brake function.
-11. **Hinges, pins and magnets** are separate parts and must be glued; the snap pin is printed upright, and the barb fingers may need light sanding. Magnet pockets Ø3.2 mm suit 3 × 1 mm discs; check polarity before gluing.
+11. **Hinges, pins and magnets.** The standalone `stl/06` hinge bases/arms/pins still hold the old outboard Y = ±26.55 mm design and do not fit the new hood corner; they are superseded by the inboard print-in-place hinge (|Y| = 21.80 mm, Pass 8). The `stl/06` latch posts are current (cup top Z = 31.12 mm, 0.20 mm clear under the hood rim). Magnet pockets Ø3.2 mm suit 3 × 1 mm discs; check polarity before gluing.
 12. **Filament fit.** Clearances of 0.15 – 0.28 mm assume a well-calibrated PLA/PLA+ profile. Dry-fit axles in the pan bores and hub D-bores; ream with a 2.6 / 3.0 mm drill bit if tight.
 13. **No environment / strength analysis.** No mechanical load, thermal or fatigue analysis was done.
 
@@ -194,7 +220,7 @@ All images are software renders of the actual exported CAD meshes, not concept a
 
 1. Dry-fit axles into the pan pedestals: should rotate freely by hand with no visible wobble. Ream if tight.
 2. Slide crown gear onto the rear axle; check it sits in the pinion plane with the pinion on the driveshaft. Turn the driveshaft by hand and confirm the crown rotates smoothly through several full turns with no hard spot.
-3. Fit wheels on axles; confirm each wheel rotates independently and does not rub the arch or the caliper. Rotate each wheel through 360°.
+3. Fit wheels on axles; confirm each wheel rotates independently and does not rub the arch or the caliper. Check tyre clearance at full steering-free lock (no steering modelled) by rotating through 360°.
 4. Assemble the hood hardware on the body and hood; close the hood and check the 0.24 mm gap and flush height. Open/close 20 times; check pin retention and hinge screw/lug bond.
 5. Glue magnets (check attraction polarity) and confirm the closed hood stays shut when the car is lifted by the roof; add a small tape/putty shim if weak.
 6. Glue the N20 motor into the cradle, fit the coupling that matches its shaft, slide the driveshaft into the pinion, and run the motor at 1.5 – 3 V (no load) then with the car on a stand. Listen for gear skipping; do not run at 6 V until the mesh is proven.
@@ -208,10 +234,12 @@ All images are software renders of the actual exported CAD meshes, not concept a
 * `stl/` — final watertight printable STLs (folders 01 – 06) and `00_reference_not_printed` (N20 envelope, do not print).
 * `step/` — STEP assemblies: `camaro_ss_2016_full_assembly.step` (228 MB), `body_and_hood.step` (91 MB), `engine_bay.step`, `drivetrain.step`, `wheels.step`, `hood_hardware.step`.
 * `renders/` — 17 final inspection renders (`01_…` to `17_…`).
+* `print_in_place/` — one-piece print-in-place STLs (closed hood and hood open at 52°), metrics JSON and renders; build script `cad/print_in_place.py`.
 * `docs/` — this report, `ASSEMBLY_INSTRUCTIONS.md`, `mesh_validation_report.md`, `QA_METRICS.json`.
 * `cad/` — parametric source: `params.py`, `geom.py`, `body_shape.py`, `body.py`, `exterior.py`, `engine.py`, `drivetrain.py`, `wheels.py`, `hood.py`, `finalize.py`, `repair_meshes.py`, `validate_meshes.py`, `render_sw.py`, `render_final.py`, `build_all.py`.
 * `references/` — photos and blueprints used for visual comparison (public web sources; see `references/README.md`).
 * `work/` — build caches and logs (not required to use the deliverables; excluded from the git repository).
+* `downloads/public/` — public download page and ZIP archives of the print-in-place STLs.
 
 Regenerate:
 ```bash
@@ -220,11 +248,12 @@ export LD_LIBRARY_PATH="$PWD/.libs/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
 .venv/bin/python cad/build_all.py --exports-only    # re-export, repair, validate from caches
 .venv/bin/python cad/render_final.py                # all 17 renders (slow software renderer)
 ```
+(Full CAD rebuild is about 10 – 15 minutes; STEP export is about 1 minute; all 17 renders take several minutes.)
 
 ---
 
 ## 10. Reference and attribution notes
 
 * Vehicle references in `references/` are third-party photographs, press images and blueprint drawings of the 2016/2017 Camaro SS collected from public web sources purely for non-commercial visual study. They are not included in the CAD and remain the property of their respective authors; see `references/README.md`.
-* Chevrolet, Camaro and SS are trademarks of General Motors. This is an unofficial fan-made scale model, not affiliated with or endorsed by GM.
+* "Chevrolet", "Camaro" and "SS" are trademarks of General Motors. This is an unofficial fan-made scale model, not affiliated with or endorsed by GM.
 * The model, CAD source and renders were produced for this project with CadQuery/OpenCascade, trimesh, Manifold and custom Python scripts.
