@@ -2,16 +2,16 @@
   "assembly_bounds": {
     "min": [
       0.0,
-      -44.6,
+      -44.7,
       -0.0
     ],
     "max": [
       220.0,
-      44.6,
+      44.7,
       61.6
     ],
     "length": 220.0,
-    "width": 89.2,
+    "width": 89.4,
     "height": 61.6
   },
   "wheel_extents": {
@@ -31,18 +31,18 @@
   "track_rear": 71.1,
   "tire_diameter_front": 32.24,
   "tire_diameter_rear": 32.06,
-  "hood_engine_clearance_mm": 3.8,
+  "hood_engine_clearance_mm": 3.64,
   "hood_engine_worst_point": [
     18.0,
     2.4,
     32.93
   ],
   "hood_engine_worst_part": "engine_intake.stl",
-  "hood_bay_details_clearance_mm": 1.63,
+  "hood_bay_details_clearance_mm": 1.55,
   "hood_bay_worst_point": [
-    40.7,
-    -27.9,
-    36.22
+    41.6,
+    -25.2,
+    36.58
   ],
   "hood_bay_worst_part": "engine_bay_details.stl",
   "clearances": {
@@ -72,24 +72,24 @@
     }
   },
   "stl_summary": {
-    "files": 81,
-    "ok": 79,
+    "files": 86,
+    "ok": 84,
     "repaired": 1,
     "issues": 0,
     "reference": 1,
     "manifold_prepass": 14
   },
   "group_volume_mm3": {
-    "01_body_shell": 64681.4,
-    "02_exterior_trim": 13850.0,
+    "01_body_shell": 60396.9,
+    "02_exterior_trim": 22643.2,
     "03_engine_bay": 18703.2,
     "04_chassis_drivetrain": 23544.3,
     "05_wheels": 12694.0,
-    "06_hood_hinges_latch": 640.8
+    "06_hood_hinges_latch": 624.9
   },
   "est_solid_pla_mass_g": {
-    "01_body_shell": 80.2,
-    "02_exterior_trim": 17.2,
+    "01_body_shell": 74.9,
+    "02_exterior_trim": 28.1,
     "03_engine_bay": 23.2,
     "04_chassis_drivetrain": 29.2,
     "05_wheels": 15.7,
