@@ -68,6 +68,30 @@ Metrics (`docs/PRINT_IN_PLACE_METRICS.json`):
 - Downloads in `downloads/public/`: `camaro_ss_2016_print_in_place.zip` (25.5 MB),
   `..._hood_open.zip` (25.5 MB), `.stl.gz` (25.5 MB each); each STL is 60.05 MB.
 
+### Previews (Blender renders of the final STL)
+
+- `renders/pass12_front34.png`, `pass12_side.png`, `pass12_rear34.png`: closed STL, top views.
+- `renders/pass12_bottom34.png`, `pass12_bottom.png`, `pass12_bottom_rear34.png`: closed
+  STL from below. The underside is a closed floor; the driveshaft is not visible from below.
+- `renders/pass12_cut_side.png`, `pass12_cut_detail.png`, `pass12_cut_rear34.png`,
+  `pass12_cut_bottom.png`: cutaway with the left side removed at Y = -8 mm (rear axle group at
+  Y = -10 mm), built by `work/pip_cut_prep.py` from the 9 group STLs and rendered by
+  `work/bl_pip_views.py`. Colours: orange = driveshaft + pinion + coupling, blue = rear axle
+  + crown gear, green = front axle, grey = static, dark = wheels.
+
+### Drivetrain check from the previews
+
+- The driveshaft group passes through three pan bearing pillars and the pinion sits
+  0.45 mm (vertex) from the crown gear; no static part touches it (pair overlap 0.0 mm³).
+- The N20 reference envelope (not printed) fits its pocket with no static overlap
+  (0 of 4000 sampled surface points inside the static) and its shaft axis (Y 1.75,
+  Z about 21.6 mm) lines up with the coupling bore centre (Y 1.75, Z 21.70 mm).
+- **Defect found:** the new shell floor closes the bottom of the old motor tunnel. At
+  Z = 1.5 mm, 91 % of the tunnel footprint (X 94.0 - 120.2, Y -4.45 - 7.95) is solid, and no
+  10 x 12 mm vertical column is free through the footprint. The N20 motor cannot be pushed
+  in from below in this STL. Fix: extend the tunnel cut down to Z = 0 through the shell
+  floor, then rebuild and re-check.
+
 ## Not done / known gaps
 
 - No physical print or test.
@@ -77,5 +101,7 @@ Metrics (`docs/PRINT_IN_PLACE_METRICS.json`):
 - The multi-part CAD scripts (`cad/build_all.py`, `cad/exterior.py`, `cad/hood.py`) still
   build the Pass 11 body; they do not regenerate the Pass 12 shell. Use
   `work/fg_build.py` + `work/fg_cuts.py` for the shell.
+- The bottom motor tunnel is blocked by the new shell floor (see above): the N20 cannot be
+  pushed in from below in this STL.
 - `renders/pass12_front34.png`, `pass12_side.png`, `pass12_rear34.png` (also in
   `downloads/public/`): Blender renders of the closed Pass 12 print-in-place STL.

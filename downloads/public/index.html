@@ -13,6 +13,7 @@
   code { background: #eee; padding: 1px 5px; border-radius: 4px; }
   .warn { background: #fff6e0; border-color: #e6c35c; }
   img { max-width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+  .ok { background: #eef8ee; border-color: #8cc68c; }
 </style>
 </head>
 <body>
@@ -29,8 +30,24 @@
   <p><a class="dl" href="camaro_ss_2016_print_in_place.zip" download>Download closed-hood STL (ZIP, 25.5 MB)</a></p>
 </div>
 <div class="card">
+  <h2>Top and side previews (closed STL)</h2>
   <img src="pass12_front34.png" alt="Pass 12 print-in-place model, closed hood, front three-quarter view">
-  <p class="meta">Closed Pass 12 STL rendered in Blender (front three-quarter). Side and rear views: <a href="pass12_side.png">pass12_side.png</a>, <a href="pass12_rear34.png">pass12_rear34.png</a>.</p>
+  <p class="meta">Closed Pass 12 STL rendered in Blender: front three-quarter. Side and rear: <a href="pass12_side.png">pass12_side.png</a>, <a href="pass12_rear34.png">pass12_rear34.png</a>.</p>
+</div>
+<div class="card">
+  <h2>Bottom previews (closed STL, as printed)</h2>
+  <img src="pass12_bottom34.png" alt="Underside, front three-quarter from below">
+  <img src="pass12_bottom.png" alt="Underside, straight view from below">
+  <img src="pass12_bottom_rear34.png" alt="Underside, rear three-quarter from below">
+  <p class="meta">The underside is a closed floor. You cannot see the driveshaft from below: it sits inside the chassis. Also: the new shell floor closes the bottom of the old motor tunnel, so the N20 motor cannot be pushed in from below in this STL (see the cutaway).</p>
+</div>
+<div class="card ok">
+  <h2>Cutaway previews: drivetrain (left side removed at Y = -8 mm)</h2>
+  <img src="pass12_cut_side.png" alt="Cutaway side view: orange driveshaft, pinion and coupling, blue crown gear and rear axle">
+  <img src="pass12_cut_detail.png" alt="Cutaway detail: coupling, three pan bearing pillars, driveshaft, pinion, crown gear, rear axle">
+  <img src="pass12_cut_rear34.png" alt="Cutaway rear three-quarter: engine, cradle, driveshaft, crown gear, rear axle, right wheels">
+  <img src="pass12_cut_bottom.png" alt="Cutaway from below">
+  <p class="meta">Colours: orange = driveshaft + pinion + coupling (one moving body), blue = rear axle + crown gear, green = front axle, grey = static body/pan/cradle, dark = wheels. In CAD the driveshaft turns in three pan bearing pillars (0.20 mm radial clearance) and the 10T pinion meets the 24T crown gear with 0.45 mm vertex gap (0.349 mm BRep); no body pair overlaps (0.0 mm&sup3;). The N20 reference envelope sits in its pocket without touching the static, and its shaft (Y 1.75, Z about 21.6) lines up with the coupling bore (Y 1.75, Z 21.70). Not tested by a physical print.</p>
 </div>
 <div class="card warn">
   <p><strong>Read before printing.</strong> No physical print has been made. The model is checked in CAD only: 9 closed bodies in each STL, worst pair overlap 0.0 mm&sup3; in all 36 pairs, hood swing 0-52&deg; adds 0.0 mm&sup3;, and the STL files re-import watertight (9 shells each). Solid volume 125,571 mm&sup3; (about 155.7 g PLA). The horizontal axles and driveshaft inside the fused body are the main FDM risk, because supports cannot be removed there. Print at your own risk and check the guide on GitHub: <a href="https://github.com/IeatThreadrippersForBreakfast86/camaro-ss-2016-220mm-model/blob/main/docs/PRINT_IN_PLACE.md">docs/PRINT_IN_PLACE.md</a>.</p>
