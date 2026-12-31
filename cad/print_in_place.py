@@ -55,7 +55,7 @@ from params import (FRONT_AXLE_X, REAR_AXLE_X, TIRE_R_FRONT, TIRE_R_REAR,
                     FRONT_TRACK_HALF, REAR_TRACK_HALF, LENGTH)
 
 # ---- hinge / latch constants (kept local: hood.py needs CadQuery/OCP) ----
-HINGE_X, HINGE_Z = 75.45, 48.20
+HINGE_X, HINGE_Z = 78.20, 44.55
 HINGE_Y = 21.80                 # print-in-place hinge plane, under the real hood corner
 HOOD_OPEN_DEG = 52.0
 MAG_X, MAG_Y = 18.5, 19.5
@@ -65,7 +65,7 @@ HINGE_PAD_CLEAR = 0.20          # gap under the swinging arm barrel
 WELD_W = 0.90                   # weld bridge square section
 WELD_EMBED = 0.35               # how far each bridge end enters its part
 MOTOR_TUNNEL = (93.95, 120.20, -4.45, 7.95, 6.60, 16.75)
-LATCH_TRIM_Z = 31.12            # hood boss bottom is 31.37 -> 0.25 mm clearance
+LATCH_TRIM_Z = 33.75            # hood boss bottom is 34.30 -> 0.55 mm gap at magnet centre, clears sloping hood underside by 0.20 mm
 COUPLING = os.environ.get("PIP_COUPLING", "3mm")   # 2mm / 3mm / 4mm motor-shaft bore
 
 
@@ -281,33 +281,31 @@ def load_parts():
 def build_new_hinges(P):
     """Print-in-place hinge for the single-piece model.
 
-    The multi-part hinge arms sit at |Y| = 26.55 mm, outboard of the rear hood corner
-    (the hood is only ~23 mm wide at the cowl), so they pierce the cowl instead of
-    attaching to the hood.  For the one-piece model the pivot axis is kept at
-    (X=75.45, Z=48.20) but moved inboard to |Y| = 21.8 mm, where the hood rear corner
-    really is.  Two lug pedestals are fused to the cowl; each hood arm has a pad fused
-    into the hood wall, a web bar and a barrel; the pin is fused to the barrel and runs
-    in the lug bores with 0.20 mm radial clearance (heads capture it axially, 0.10 mm
-    end gaps).  A cowl channel clears the arm web over the full 52 deg swing.
+    The standalone hinge parts (stl/06) use the same pivot (X=78.20, Z=44.55) at
+    |Y| = 21.8 mm, where the rear hood corner is.  For the one-piece model two lug
+    pedestals are fused to the cowl; each hood arm has a pad fused into the hood wall,
+    a web bar and a barrel; the pin is fused to the barrel and runs in the lug bores
+    with 0.20 mm radial clearance (heads capture it axially, 0.10 mm end gaps).  A cowl
+    channel clears the arm web over the full 52 deg swing.
     """
     static_parts, hood_parts = [], []
     slot_cutters = []
     for sgn in (1, -1):
         yh = sgn * HINGE_Y
         # cowl channel for the arm web / pad swing
-        slot_cutters.append(boxm(67.50, 76.90, yh - 0.86, yh + 0.86, 42.60, 48.80))
+        slot_cutters.append(boxm(69.50, 78.90, yh - 0.86, yh + 0.86, 39.80, 45.40))
         # static: two lug pedestals with bore r = 1.25 (0.20 mm radial clearance on the pin)
         for (ya, yb) in ((yh - 2.00, yh - 0.90), (yh + 0.90, yh + 2.00)):
             lug = cyl_y_mesh(HINGE_X, HINGE_Z, 1.75, ya, yb)
-            ped = boxm(74.55, 76.35, ya, yb, 45.55, HINGE_Z)
+            ped = boxm(76.40, 78.20, ya, yb, 41.70, HINGE_Z)
             piece = union([lug, ped])
             piece = diff(piece, [cyl_y_mesh(HINGE_X, HINGE_Z, 1.25, ya - 0.6, yb + 0.6)])
             static_parts.append(piece)
         # moving: hood pad (inside the hood wall, tucked under the closed hood) + web + barrel
-        pad = boxm(71.20, 73.00, yh - 0.60, yh + 0.60, 43.30, 44.60)
+        pad = boxm(71.40, 73.20, yh - 0.60, yh + 0.60, 40.55, 41.80)
         barrel = cyl_y_mesh(HINGE_X, HINGE_Z, 1.70, yh - 0.65, yh + 0.65)
         barrel = diff(barrel, [cyl_y_mesh(HINGE_X, HINGE_Z, 0.95, yh - 1.0, yh + 1.0)])
-        web = bridge([72.30, yh, 44.30], [HINGE_X, yh, HINGE_Z], width=1.20, embed=0.0)
+        web = bridge([72.20, yh, 41.25], [HINGE_X, yh, HINGE_Z], width=1.20, embed=0.0)
         # pin fused into the barrel (r 1.05 > bore r 0.95), with capturing heads
         pin = cyl_y_mesh(HINGE_X, HINGE_Z, 1.05, yh - 2.20, yh + 2.20)
         head_in = cyl_y_mesh(HINGE_X, HINGE_Z, 1.40, yh - 2.65, yh - 2.10)
@@ -378,8 +376,9 @@ def connect_static(U, log=log):
     U = cs[0]
     for c in cs[1:]:
         U = union([U, c])
-    # bridges must never stand proud of the 89.44 mm body width over the fender badges
-    U = diff(U, [boxm(-5, 230, 44.72, 60, -5, 80), boxm(-5, 230, -60, -44.72, -5, 80)])
+    # bridges must never stand proud of the 89.2 mm body width (y = +/-44.6) over the fender badges
+    U = diff(U, [boxm(-5, 230, 44.72, 60, -5, 80), boxm(-5, 230, -60, -44.72, -5, 80),
+                 boxm(-10, 0.0, -60, 60, -5, 80)])
     log(f"  static connected with {total_bridges} weld bridges")
     return U
 
@@ -395,14 +394,14 @@ def build_static(P, log=log):
     log(f"  raw static union {len(keys)} parts -> {len(U.faces)} faces, {len(comps_positive(U))} positive comps, {time.time()-t:.1f}s")
     cutters = [boxm(*MOTOR_TUNNEL)]
     for sgn in (1, -1):
-        cutters.append(boxm(16.0, 21.0, sgn * 16.8, sgn * 22.2, LATCH_TRIM_Z, 33.0))
+        cutters.append(boxm(16.0, 21.0, sgn * 16.8, sgn * 22.2, LATCH_TRIM_Z, 36.0))
     # front axle clearance tunnel through the static engine sump (0.35 mm radial clearance)
-    cutters.append(cyl_y_mesh(44.0, 16.12, 1.65, -13.0, 13.0))
+    cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, 1.65, -13.0, 13.0))
     # wheel sweep clearance around all four tyres (+0.32 mm) so static parts (strut towers)
     # stay clear of the rolling wheels
     for sgn in (1, -1):
-        cutters.append(cyl_y_mesh(44.0, 16.12, TIRE_R_FRONT + 0.32, sgn * 30.10, sgn * 47.0))
-        cutters.append(cyl_y_mesh(173.3, 16.03, TIRE_R_REAR + 0.32, sgn * 28.90, sgn * 47.0))
+        cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, TIRE_R_FRONT + 0.32, sgn * 30.10, sgn * 47.0))
+        cutters.append(cyl_y_mesh(REAR_AXLE_X, TIRE_R_REAR, TIRE_R_REAR + 0.32, sgn * 28.90, sgn * 47.0))
     U = diff(U, cutters)
     log(f"  relief cuts (motor tunnel, latch posts, axle tunnel, wheel sweeps) -> {len(comps_positive(U))} positive comps")
     U = connect_static(U, log=log)
@@ -580,8 +579,8 @@ def main():
                            driveshaft_bearing_radial=0.20, crown_hub_axle_flat=0.15,
                            pinion_hub_shaft_flat=0.12, hinge_pin_lug_radial=0.20,
                            hinge_capture_head_axial_each_side=0.10, hood_to_body_gap=0.24,
-                           hinge_arm_to_base_pad=HINGE_PAD_CLEAR, latch_boss_to_post=0.25,
-                           wheel_to_arch_front=1.53, wheel_to_arch_rear=1.62,
+                           hinge_arm_to_base_pad=HINGE_PAD_CLEAR, latch_boss_to_post=0.55,
+                           wheel_to_arch_front=1.23, wheel_to_arch_rear=1.32,
                            front_axle_sump_tunnel_radial=0.35, wheel_sweep_relief=0.32,
                            crown_pinion_min_tooth_gap=0.349),
         notes=["Single STL, 9 separate bodies in assembled position, one print job.",
