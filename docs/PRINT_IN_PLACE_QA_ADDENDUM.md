@@ -1,0 +1,59 @@
+# QA addendum — Pass 8: one-piece print-in-place model
+
+This addendum belongs to `docs/DESIGN_AND_QA_REPORT.md` (the GitHub copy of the main
+report predates Pass 8) and to the print-in-place deliverable in `print_in_place/`.
+Full guide: `docs/PRINT_IN_PLACE.md`. Metrics: `docs/PRINT_IN_PLACE_METRICS.json`.
+
+**Requirement.** Deliver the whole vehicle as one print-in-place assembly.
+
+**Pipeline.** `cad/print_in_place.py` loads the repaired STL set, places every part in
+vehicle coordinates, fuses the static group with 49 internal weld bridges, fuses the
+hood with vent inserts/louvers and new hinge arms, fuses rotor-to-rim in each wheel,
+crown-to-rear-axle, pinion/coupling-to-driveshaft, then exports one STL for the closed
+hood and one for the hood at 52° (recommended FDM pose). Calipers are omitted.
+
+**Results.**
+
+| Check | Result |
+|---|---|
+| Files | `print_in_place/camaro_ss_2016_print_in_place.stl`, `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` (34.8 MB each) |
+| Bodies in one STL | 9 watertight closed bodies (static, hood, 4 wheels, front axle, rear axle + crown, driveshaft + pinion + coupling) |
+| Bounds closed / hood open | 220.00 × 89.44 × 62.71 mm / 220.00 × 89.44 × 93.75 mm |
+| Re-imported closed STL | watertight, 9 positive components, 0 cavity shells, 695 358 faces |
+| Pairwise overlap, all 36 pairs | 0.0 mm³ |
+| Hood vs static at 0°, 10°, 20°, 30°, 40°, 52° | 0.0 mm³ at every angle |
+| Crown ↔ pinion at rest | 0.349 mm minimum distance (OCCT BRepExtrema) |
+| Solid volume / PLA mass at 100 % | 137 281.6 mm³ / ≈ 170 g before supports |
+
+**Interferences found in the assembled multi-part geometry and fixed in the one-piece
+build.**
+
+* Old hinge arms at Y = ±26.55 mm are outboard of the real hood corner (hood half-width
+  ≈ 23 mm at the cowl): arm web pierced the cowl (7.4 mm³/side), arm barrel and pin hit
+  the raised base pad (2.6 and 0.26 mm³/side), and the arm pads were mostly bonded to
+  the cowl, not the hood. Replaced by a new inboard print-in-place hinge at
+  |Y| = 21.80 mm (pivot unchanged at X = 75.45, Z = 48.20): lug bore r = 1.25 mm,
+  fused pin r = 1.05 mm (0.20 mm radial clearance), arm pad fused inside the real hood
+  wall, 0.10 mm axial gap to each capture head, cowl channel X 67.5 – 76.9 mm,
+  Y = hinge ± 0.86 mm, Z 42.6 – 48.8 mm. The standalone `stl/06_hood_hinges_latch/`
+  parts are superseded and have not been regenerated.
+* Hood magnet bosses vs latch posts 1.17 mm³ → latch posts trimmed at Z = 31.12 mm
+  (0.25 mm clearance to hood boss bottom at 31.37 mm).
+* Front axle passed through the static engine sump 65.3 mm³ → r = 1.65 mm clearance
+  tunnel through the sump at (X = 44.0, Z = 16.12), 0.35 mm radial clearance on the
+  r = 1.30 mm axle.
+* Strut towers reached into the front tyres 39.0 mm³ per side → wheel-sweep reliefs
+  (+0.32 mm over tyre radius) cut in the static group; tower bases scalloped.
+* Fusing pan and body closed the drivetrain from below → bottom motor tunnel
+  X 93.95 – 120.20 mm, Y −4.45 – 7.95 mm, Z 6.60 – 16.75 mm; N20 motor is pushed in
+  from below and hot-glued to the cradle walls. Cradle floor under the motor is removed.
+* Calipers omitted; rotors fused into the wheels; 3 mm coupling fused to the driveshaft
+  (rebuild with `PIP_COUPLING=2mm` or `4mm` for other motor shafts).
+
+**Limitation.** Print-in-place feasibility is checked in CAD only; **no physical print
+or test exists**. The horizontal axles and driveshaft captured inside the fused hollow
+body cannot get removable supports and are the main FDM risk; hinge pins carry the
+same risk at smaller scale. The hood-open variant is recommended for printing because
+it opens the engine bay for support removal. If the drivetrain shafts fuse, the
+multi-part kit in `stl/` is the fallback. Details and print guidance:
+`docs/PRINT_IN_PLACE.md`.

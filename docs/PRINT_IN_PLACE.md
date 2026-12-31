@@ -1,0 +1,225 @@
+# One-piece print-in-place model (single STL)
+
+This folder/file set is the answer to requirement 7 of the brief: **print the complete
+vehicle as one assembly**. The separate STL kit in `stl/` is still the source of truth
+for every part, but `print_in_place/` now holds the whole car as **one STL file, one
+print job**, with the moving parts already in their working positions.
+
+> **Status:** geometry, clearances and mesh integrity are checked in CAD only.
+> **No physical print or physical test has been made.** Read the print risks in
+> section 7 before slicing. The single-file model is a genuine print-in-place
+> assembly in its geometry, but reliable FDM printing of every horizontal captured
+> shaft is not proven.
+
+---
+
+## 1. Files
+
+| File | What it is |
+|---|---|
+| `print_in_place/camaro_ss_2016_print_in_place.stl` | Complete car, closed hood. 220.00 × 89.44 × 62.71 mm. One mesh file, 9 closed bodies, 34.8 MB, 695 358 triangles. |
+| `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` | Same model with the hood rotated to 52° (as printed). 220.00 × 89.44 × 93.75 mm. **Recommended print pose for FDM**, because it opens the engine bay for supports and the hood panel is self-supporting at 52°. |
+| `print_in_place/pip_closed_front34.png` | Render of the print-in-place groups, closed. |
+| `print_in_place/pip_hood_open_print_pose.png` | Render of the hood-open print pose. |
+| `print_in_place/pip_hood_open_engine_bay.png` | Render of the open bay. |
+| `print_in_place/pip_hinge_closed.png`, `pip_hinge_open.png` | Close-up of the new print-in-place hinge at 0° and 52°. |
+| `cad/print_in_place.py` | Build script: loads the repaired STL set, fuses groups, adds weld bridges and reliefs, exports the two STLs, runs the overlap checks and writes `docs/PRINT_IN_PLACE_METRICS.json`. |
+| `docs/PRINT_IN_PLACE_METRICS.json` | Machine-readable results of the last build. |
+
+Rebuild (no OCP/CadQuery environment needed):
+
+```bash
+.venv/bin/python cad/print_in_place.py
+PIP_COUPLING=2mm .venv/bin/python cad/print_in_place.py   # or 4mm, for other N20 shafts
+```
+
+---
+
+## 2. The nine bodies in the single STL
+
+Everything that was glued in the multi-part kit is fused into the static body or into
+the moving group it belongs to. The STL contains **9 separate closed solids** that
+move relative to each other:
+
+| Body | Volume (mm³) | Motion |
+|---|---:|---|
+| `static` (body shell, glass, trim, engine, engine bay, pan, cradle, latch posts, new hinge bases, weld bridges) | 105 568.1 | fixed |
+| `hood` (hood, vent inserts/louvers, both hinge arms with fused pins) | 6 870.2 | rotates 0 – 52° about the hinge axis Y at X = 75.45, Z = 48.20 |
+| `wheel_FL`, `wheel_FR` (tyre + rim + brake rotor) | 5 572.9 each | spin on the front axle, 0.20 mm radial/flat clearance |
+| `wheel_RL`, `wheel_RR` (tyre + rim + brake rotor) | 6 200.3 each | spin on the rear axle, 0.20 mm radial/flat clearance |
+| `front_axle` | 349.3 | spins in the two front pan pedestals, 0.20 mm radial clearance |
+| `rear_axle_crown` (rear axle + crown gear) | 560.7 | spins in the two rear pan pedestals; crown drives the pinion |
+| `driveshaft_pinion_coupling` (driveshaft + pinion + motor coupling) | 386.9 | spins in the three driveshaft bearings, 0.20 mm radial clearance |
+| **Total solid** | **137 281.6** | ≈ 170 g PLA at 100 % solid, before supports |
+
+Calipers are **not** in the print-in-place STL. They are cosmetic parts that would be
+loose rings around the rotors if printed in place; the separate caliper STLs remain in
+`stl/05_wheels/` if wanted after printing (do not glue them to the wheel or the wheel
+will not roll).
+
+---
+
+## 3. How the parts are joined (weld bridges)
+
+The multi-part model relied on glue at many places. In the one-piece model those
+joints must be printed solid:
+
+* **Static group:** 49 weld bridges (0.9 – 1.0 mm square bars, 0.4 mm embedded in each
+  side) tie floating parts to the main body. Typical places: glazing edges, rocker
+  skirts, mirror housings, fender badges, hinge pedestals, hood latch posts, roof of
+  the body. Engine and engine-bay floaters are tied down to the pan/engine below the
+  hood line. Bridges over the fender badges are clipped at |Y| = 44.72 mm, so the
+  width stays 89.44 mm.
+* **Hood group:** vent inserts are bridged to the hood; vent louvers and the new hinge
+  arms already overlap the hood and fuse. Pins are fused inside the arm barrels.
+* **Wheels:** each rotor is bridged to the rim hub inside the rim (4 bridges).
+* **Rear axle:** crown hub bridged to the axle at 4 points inside the hub bore.
+* **Driveshaft:** pinion hub bridged to the shaft at 2 points inside the hub bore; the
+  coupling overlaps the shaft tip and fuses in the union.
+
+All bridges are inside the parts or in hidden areas; they do not touch any other
+moving group (see section 6).
+
+---
+
+## 4. Geometry changes made for the one-piece model
+
+Fusing everything and running real boolean overlap checks exposed several interferences
+in the multi-part kit that had not been checked before. They are corrected in the
+print-in-place build (the multi-part STLs were left unchanged):
+
+| Issue found in the multi-part assembly | Overlap | Fix in the print-in-place model |
+|---|---:|---|
+| **Old hinge arms at Y = ±26.55 mm** sit outboard of the rear hood corner (the hood is only ~23 mm half-width at the cowl): arm web passes through the cowl, arm barrel and pin hit the raised base pad, and the arm pads are mostly glued to the cowl, not the hood | arm–body 7.4 mm³/side; arm–base 2.6 mm³/side; pin–base 0.26 mm³/side | **New inboard print-in-place hinge** at Y = ±21.80 mm (same pivot X = 75.45, Z = 48.20): two lug pedestals (bore r = 1.25 mm) fused to the cowl, arm pad fused into the real hood corner, 1.2 mm web, barrel (r = 1.70 mm) with a pin (r = 1.05 mm) fused inside it. Radial clearance in the lugs 0.20 mm; 0.10 mm axial gap to the capture heads. A cowl channel (X 67.5 – 76.9 mm, Y = hinge Y ± 0.86 mm, Z 42.6 – 48.8 mm) clears the arm over the full swing. The old `stl/06` hinge parts are **superseded** and omitted. |
+| Hood magnet bosses hit the latch post cups when the hood is closed | 1.17 mm³ | Static latch posts trimmed at Z = 31.12 mm; 0.25 mm clearance to the hood boss bottom (31.37 mm). Magnet pockets are still ~0.9 mm deep. |
+| Front axle passes through the static engine block / oil pan | 65.3 mm³ | r = 1.65 mm clearance tunnel cut through the static sump along Y at (X = 44.0, Z = 16.12); 0.35 mm radial clearance on the 1.30 mm axle. The axle now runs through a bore in the display engine's sump. |
+| Strut towers reach into the front tyres | 39.0 mm³ per side | Wheel-sweep clearance cut in the static group around all four tyres (front r = 16.44 mm, rear r = 16.35 mm, i.e. +0.32 mm over the tyre); the strut tower bases are scalloped where they faced the tyre. |
+| Drivetrain / motor enclosed after fusing pan to body | — | Bottom motor tunnel cut through pan + cradle: X 93.95 – 120.20 mm, Y −4.45 – 7.95 mm, Z 6.60 – 16.75 mm. A real N20 motor can be pushed in from below and hot-glued to the cradle walls; the 3 mm coupling is fused to the driveshaft and its motor bore is open. |
+| Calipers / rotors free parts | — | Rotors fused into the wheels; calipers omitted from the print-in-place model. |
+
+With these changes the new hinge sweeps 0 – 52° with **0.0 mm³ overlap at every tested
+angle** (0°, 10°, 20°, 30°, 40°, 52°).
+
+**Hinge layout in the print-in-place model** (per side, mirrored):
+
+* pivot axis: Y, through X = 75.45 mm, Z = 48.20 mm, centre plane |Y| = 21.80 mm
+* lugs: Y = 19.80 – 20.90 and 22.70 – 23.80 mm, r = 1.75 mm, bore r = 1.25 mm
+* arm barrel: Y = 21.15 – 22.45 mm, r = 1.70 mm, bore r = 0.95 mm
+* pin: r = 1.05 mm, fused inside the barrel; runs in the lug bores (0.20 mm radial
+  clearance); capture heads r = 1.40 mm at Y = 19.15 – 19.70 and 23.90 – 24.35 mm
+* hood pad: X = 71.20 – 73.00 mm, Y = 21.20 – 22.40 mm, Z = 43.30 – 44.60 mm (sits
+  inside the hood wall, hidden when the hood is closed)
+* static pedestals: X = 74.55 – 76.35 mm, Z = 45.55 – 48.20 mm, fused to the cowl
+
+---
+
+## 5. Clearances in the print-in-place model
+
+| Joint | Designed clearance |
+|---|---|
+| Wheel hub D-bore on axle | 0.20 mm radial, 0.20 mm on flats |
+| Axles in pan pedestal bores | 0.20 mm radial |
+| Driveshaft in three pan bearings | 0.20 mm radial |
+| Crown hub / pinion hub welded to their shafts | fused |
+| Crown gear ↔ pinion teeth (static position) | **0.349 mm** minimum distance (OCCT BRepExtrema), 0.0 mm³ overlap through the full mesh cycle |
+| Hinge pin in lug bores | 0.20 mm radial |
+| Hinge arm / pin heads to lug faces | 0.10 mm axial each side |
+| Hinge arm barrel to static base pad / cowl | ≥ 0.20 mm (cowl channel + pedestal shaping) |
+| Closed hood perimeter to body | 0.24 mm |
+| Hood magnet boss to latch post | 0.25 mm |
+| Tyre to arch / static parts | ≥ 1.53 mm front, ≥ 1.62 mm rear; wheel sweep cut +0.32 mm |
+| Front axle to static sump tunnel | 0.35 mm radial |
+| Static moving groups vs each other | **0.0 mm³ overlap** in all 36 group pairs |
+
+---
+
+## 6. Checks run on the final STLs
+
+| Check | Result |
+|---|---|
+| Closed STL bounds | X 0.00 – 220.00, Y −44.72 – +44.72, Z 0.00 – 62.71 mm → **220.00 × 89.44 × 62.71 mm** |
+| Hood-open STL bounds | **220.00 × 89.44 × 93.75 mm** |
+| Closed STL watertight, 9 bodies | **Yes** (re-imported after export; 9 positive closed bodies, 0 cavity shells, 695 358 faces) |
+| Hood-open STL watertight, 9 bodies | **Yes** (same 9 bodies) |
+| Pairwise overlap of all 9 bodies (36 pairs) | **all 0.0 mm³** |
+| Hood vs static over the swing (0, 10, 20, 30, 40, 52°) | **0.0 mm³ at every angle** |
+| Crown vs pinion minimum distance | **0.349 mm** (OCCT BRepExtrema on cached gear BREPs) |
+| Total solid volume | 137 281.6 mm³ (≈ 170.2 g PLA at 100 % solid; infill and supports add/subtract) |
+| STL file size | 34.8 MB each |
+
+The box-check of the exported file was done with trimesh; overlap and sweep checks use
+the Manifold boolean engine on the group meshes before export. These are CAD/mesh
+checks, **not** a physical print test.
+
+---
+
+## 7. Printing the one-piece model: guidance and honest risks
+
+**Recommended file:** `camaro_ss_2016_print_in_place_hood_open.stl`.
+
+**Recommended orientation:** as exported, +Z up, wheels on the build plate. Do not
+scale. Use a 0.4 mm nozzle, PLA/PLA+, 0.08 – 0.12 mm layers for the hinge/gears/trim,
+4 perimeters and 100 % infill for the hinge and wheel areas if your slicer supports
+per-part modifiers (otherwise 4 walls / 30 – 50 % infill for the whole job).
+
+**Supports:** use tree supports from the build plate:
+* under the chassis/body underside between the wheels (accessible from outside);
+* inside the engine bay through the hood opening (this is why the hood-open file is
+  recommended — the hood panel at 52° prints without support);
+* around the hinge pedestals and the rear spoiler.
+
+**Known print risks (unverified without a physical print):**
+
+1. **Horizontal captured shafts inside the hollow body.** The front axle, rear axle
+   and driveshaft are horizontal cylinders sitting in 0.2 mm-clearance bores inside
+   the fused body. On a single-extruder FDM printer the inner cavity is closed after
+   the pan fuses to the body, so supports cannot be removed from under the driveshaft
+   and between the axle pedestals. The shafts must print as free-floating features
+   inside their bores. This may work with well-tuned bridging/overhangs, may need the
+   bores reamed (2.6 / 3.0 mm) and the shafts freed with a blade, or may fuse/warp.
+   **This is the highest-risk part of the one-piece print.** If the drivetrain shafts
+   fuse and cannot be freed, the multi-part kit in `stl/` (pan separate, axles printed
+   upright) remains the reliable fallback for a working drivetrain.
+2. **Hinge pins.** Pins are fused to the arms and run horizontally in the lug bores
+   (0.20 mm radial clearance). Print them with fine layers and good cooling; work the
+   hood free gently after printing. Do not force it if the pin has fused — ream the lug
+   bores (Ø 2.5 mm) or use the multi-part hinge. The old `stl/06` hinge hardware is
+   superseded (see section 4).
+3. **Gears.** The crown/pinion are tiny (module 0.373 mm) with 0.349 mm tooth gap in
+   the printed pose. In a fused print they are already in mesh; fine layers and a
+   well-tuned machine are essential. Do not expect the plastic gears to survive high
+   motor torque; they are a scale demonstration pair.
+4. **Motor installation.** The cradle floor under the motor is removed to make the
+   bottom tunnel. Push the N20 in from below, engage its shaft in the coupling bore
+   (3 mm default), hold the shaft coaxial, and apply hot glue from below around the
+   motor into the cradle grooves. A 2 mm or 4 mm motor shaft needs a rebuild with
+   `PIP_COUPLING=2mm` / `PIP_COUPLING=4mm` (the coupling is fused to the driveshaft).
+   Check the real motor against `stl/00_reference_not_printed/N20_motor_REFERENCE_NOT_PRINTED.stl`
+   before printing. The tunnel leaves no floor under the motor, so vertical position
+   is set by the shaft/coupling during gluing — check alignment carefully.
+5. **Engine bay supports.** Only the hood-open variant gives access to remove supports
+   from the V8/bay. In the closed-hood STL the bay is a 0.5 – 1.1 mm gap around the
+   engine and supports there cannot be removed.
+6. **Thin trim.** Grille bars, wipers, badges and fins are near the 0.4 mm nozzle
+   limit; expect to clean or reprint small blemishes.
+7. **Single colour.** The fused model prints in the filament you load; paint after
+   printing if a multi-colour look is wanted. The glazing, badges and engine will be
+   the same colour as the body.
+
+**After printing (if it succeeds):** gently flex each wheel on its axle, turn the
+driveshaft at the coupling, check the crown/pinion turn a full revolution without a
+hard spot, and open/close the hood 10 times. Free any stringing with a knife and ream
+bores only lightly. Glue the two 3 × 1 mm hood magnets into the hood bosses and latch
+post cups (check polarity) if you want the magnetic hood hold.
+
+---
+
+## 8. What is still not done
+
+* **No physical print or physical test** of the print-in-place STL (or of any other
+  STL in this project).
+* The printability risks in section 7 are not resolved by CAD checks. Treat the
+  one-piece model as a print-in-place design candidate and the multi-part kit as the
+  proven-geometry fallback until a real print is made.
+* The exterior accuracy limitations of the model are the same as in
+  `docs/DESIGN_AND_QA_REPORT.md` (stylised roof/greenhouse, tall rear, appliqué lamps).

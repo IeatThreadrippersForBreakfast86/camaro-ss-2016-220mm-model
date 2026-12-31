@@ -2,9 +2,24 @@
 
 A CAD-based, 3D-printable static model of a 2016 Chevrolet Camaro SS with a sculpted sixth-generation body, opening hood, detailed LT1 V8, rolling wheels and a motorised rear-wheel drivetrain. Built for a Creality K2 Combo with a 0.4 mm nozzle in PLA / PLA+.
 
-> **Status:** the CAD is complete and the exported meshes are validated (78 printable STLs watertight, 0 issues; overall length 220.00 mm after the final exterior fitment pass). **No physical print or physical test has been made.** See [docs/DESIGN_AND_QA_REPORT.md](docs/DESIGN_AND_QA_REPORT.md) for what is modelled, what is clearance-checked in CAD, and what remains untested.
+![Closed hood, front three-quarter](renders/01_closed_hood_front34.png)
+![Open hood, LT1 engine bay](renders/09_open_hood_engine_bay.png)
 
-> **Repository scope:** this public repository holds the documentation. The complete delivery — parametric CadQuery source (`cad/`), printable STLs (`stl/`), STEP assemblies (`step/`), the 17 renders (`renders/`), references and full docs — is stored in the Freebuff cloud workspace for this project. Binary CAD files (26 MB of STLs, 390 MB of STEP) are too large for a GitHub API text commit.
+## One-piece print-in-place model (single STL)
+
+The brief asks for the vehicle as **one print-in-place assembly**. That is now built:
+
+| File | Description |
+|---|---|
+| `print_in_place/camaro_ss_2016_print_in_place.stl` | Complete car as **one STL**, closed hood: 220.00 × 89.44 × 62.71 mm, 9 closed bodies in working positions, 34.8 MB |
+| `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` | Same one-piece model with the hood at 52° (recommended FDM print pose; engine bay open for supports): 220.00 × 89.44 × 93.75 mm |
+
+![Print-in-place, closed hood](print_in_place/pip_closed_front34.png)
+![Print-in-place, hood open print pose](print_in_place/pip_hood_open_print_pose.png)
+
+In the single file the static car (body, glass, trim, engine, pan, cradle, new hinge bases), the hood with its hinge arms, the four wheels (tyre + rim + rotor), the front axle, the rear axle with crown gear and the driveshaft with pinion and coupling are **9 separate watertight bodies** joined only by designed clearance gaps. Checked in CAD: all 36 body-pair overlaps **0.0 mm³**, hood swing 0 – 52° **0.0 mm³** at every tested angle, total length **220.00 mm**. The print-in-place build uses new inboard hinges at |Y| = 21.8 mm, a bottom motor tunnel (N20 pushes in from below), a 3 mm coupling (rebuild with `PIP_COUPLING=2mm` or `4mm` for other shafts) and omits calipers. **No physical print has been made**; the horizontal axles/driveshaft inside the fused body are the main FDM risk. Full details, clearances and print guidance: [docs/PRINT_IN_PLACE.md](docs/PRINT_IN_PLACE.md). The multi-part kit in `stl/` remains the fallback; the old `stl/06_…` hinge parts are superseded by the new hinge design.
+
+> **Status:** the CAD is complete and the exported meshes are validated (78 printable STLs watertight, 0 issues; overall length 220.00 mm after the final exterior fitment pass). **No physical print or physical test has been made.** See [docs/DESIGN_AND_QA_REPORT.md](docs/DESIGN_AND_QA_REPORT.md) for what is modelled, what is clearance-checked in CAD, and what remains untested.
 
 ## Key facts
 
@@ -12,6 +27,7 @@ A CAD-based, 3D-printable static model of a 2016 Chevrolet Camaro SS with a scul
 |---|---|
 | Length × width × height | 220.00 × 89.44 × 62.71 mm |
 | Scale | 1 : 21.75 (220 mm / 4784 mm) |
+| One-piece print-in-place STL | 1 file, 9 closed bodies, 0.0 mm³ overlap between bodies, hood sweep 0.0 mm³ (0 – 52°); closed 220.00 × 89.44 × 62.71 mm, hood-open 220.00 × 89.44 × 93.75 mm |
 | Wheelbase / tracks | 129.3 mm / 72.2 mm front · 71.1 mm rear |
 | Tyres | 32.24 mm front, 32.06 mm rear outer diameter |
 | Hood | Separate part, 52° open, two hinges with snap pins, magnetic catch, 0.24 mm closed gap |
@@ -20,7 +36,7 @@ A CAD-based, 3D-printable static model of a 2016 Chevrolet Camaro SS with a scul
 | Wheels | Four independent wheel assemblies: tyre, five-spoke Y rim, rotor, caliper |
 | Clearance assumption | 0.15 – 0.28 mm at rotating joints; 0.20 mm axle/hub; 0.24 mm hood gap |
 
-## Project layout (full cloud delivery)
+## Repository layout
 
 ```
 cad/                 parametric CadQuery source, renderer, validation and build scripts
@@ -34,16 +50,18 @@ stl/                 final print-ready STLs (watertight)
   06_hood_hinges_latch/       hinge bases, arms, snap pins, latch posts
 step/                 STEP assemblies (full, body+hood, engine, drivetrain, wheels, hinges)
 renders/              17 final inspection renders of the exported CAD
-docs/                 design & QA report, assembly instructions, mesh validation, QA metrics
+print_in_place/       one-piece print-in-place STL (closed + hood-open), metrics and renders
+docs/                 design & QA report, print-in-place guide, assembly instructions, mesh validation, QA metrics
 references/           photos and blueprints used for visual comparison only
 ```
 
-The full STEP assemblies are large (the complete assembly is 228 MB; `body_and_hood.step` is 91 MB) and are kept in the Freebuff cloud workspace.
+The full STEP assemblies are large (the complete assembly is 228 MB; `body_and_hood.step` is 91 MB) and are kept in the Freebuff cloud workspace. Smaller STEP assemblies are also in `step/`.
 
 ## Using the model
 
-1. Read `docs/ASSEMBLY_INSTRUCTIONS.md` for print orientation, supports, print order, glue/magnet steps and clearances.
-2. Slice the STLs in `stl/` (0.4 mm nozzle, PLA/PLA+; 0.12 mm layers for trim and grille bars, 0.16 – 0.20 mm for shell, pan and engine, 0.08 mm for the crown gear/pinion if your printer can).
+0. To print the whole car in **one job**, read [docs/PRINT_IN_PLACE.md](docs/PRINT_IN_PLACE.md) and slice `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl`.
+1. To build the multi-part kit, read [docs/ASSEMBLY_INSTRUCTIONS.md](docs/ASSEMBLY_INSTRUCTIONS.md) for print orientation, supports, print order, glue/magnet steps and clearances (note: the standalone `stl/06_…` hinge hardware is superseded by the print-in-place hinge design).
+2. Slice the STLs in `stl/` (0.4 mm nozzle, PLA/PLA+; 0.12 mm layers for trim and font/grille bars, 0.16 – 0.20 mm for shell, pan and engine, 0.08 mm for the crown gear/pinion if your printer can).
 3. Print shafts, hinge pins and the wheels upright as exported. For pan/cradle, body shell and hood, use the orientations described in the instructions.
 4. Dry-fit axles, gear pair and wheels before gluing. Ream bores with the matching drill if tight.
 5. Assemble in this order: pan → axles, crown, motor cradle, pinion/driveshaft, coupling → wheels → body shell → engine bay → hinge bases, arms, pins → latch posts and magnets → hood → trim.
@@ -56,21 +74,23 @@ export LD_LIBRARY_PATH="$PWD/.libs/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
 .venv/bin/python cad/build_all.py --full          # rebuild CAD, export STL/STEP, repair meshes, validate
 .venv/bin/python cad/build_all.py --exports-only  # re-export, repair and validate from work/ caches
 .venv/bin/python cad/render_final.py              # re-render all final views
+.venv/bin/python cad/print_in_place.py           # rebuild the one-piece print-in-place STLs + metrics
 ```
 
-Python dependencies: `cadquery`, `trimesh`, `numpy`, `scipy`, `shapely`, `pillow`, `moderngl`, `pyrender`, `manifold3d` (mesh repair).
+Python dependencies: `cadquery`, `trimesh`, `numpy`, `scipy`, `shapely`, `pillow`, `moderngl`, `pyrender`, `manifold3d` (mesh repair), `pymeshlab` (optional, not used in the final pipeline).
 
 ## Documentation
 
-- `docs/DESIGN_AND_QA_REPORT.md` — modelling methods, iteration log, verification matrix, limitations, physical test plan.
-- `docs/ASSEMBLY_INSTRUCTIONS.md` — print settings, orientation, sub-assemblies, hinge/motor steps.
-- `docs/mesh_validation_report.md` — per-file STL results.
-- `docs/QA_METRICS.json` — machine-readable dimensions, clearances and counts.
+- [Print-in-place guide](docs/PRINT_IN_PLACE.md) — one-piece STL, nine bodies, hinge/motor/clearance changes, print guidance and risks.
+- [Design and QA report](docs/DESIGN_AND_QA_REPORT.md) — modelling methods, iteration log, verification matrix, limitations, physical test plan.
+- [Assembly instructions](docs/ASSEMBLY_INSTRUCTIONS.md) — print settings, orientation, sub-assemblies, hinge/motor steps.
+- [Mesh validation report](docs/mesh_validation_report.md) — per-file STL results.
+- [QA metrics](docs/QA_METRICS.json) — machine-readable dimensions, clearances and counts.
 
 ## Limitations in brief
 
-The exterior is a stylised approximation, not an OEM-accurate surface model: the roof/greenhouse is rounder and taller, the side glass smaller, the headlamps less angular and the rear deck/spoiler higher than the production 2016 SS. Headlamp/taillamp lenses are appliqué parts on the closed shell. The engine is static and not connected to the motor; rotors and calipers are cosmetic. The N20 envelope is a reference only and real motors vary. Printability, snap fits, magnets, gear strength and running under motor torque have **not** been physically tested.
+The exterior is a stylised approximation, not an OEM-accurate surface model: the roof/greenhouse is rounder and taller, the side glass smaller, the headlamps less angular and the rear deck/spoiler higher than the production 2016 SS. Headlamp/taillamp lenses are appliqué parts on the closed shell. The engine is static and not connected to the motor; rotors and calipers are cosmetic. The N20 envelope is a reference only and real motors vary. Printability, snap fits, magnets, gear strength and running under motor torque have **not** been physically tested. Print-in-place is verified by CAD boolean checks only; the captured horizontal shafts inside the fused body are the highest risk and the old standalone hinge parts are superseded (see `docs/PRINT_IN_PLACE.md`). The 35 MB print-in-place STLs are in the cloud workspace (GitHub holds the text docs and scripts; binaries cannot be pushed through the text-only repository API used here).
 
 ## Attribution
 
-Unofficial fan-made model; not affiliated with or endorsed by General Motors. "Chevrolet", "Camaro" and "SS" are GM trademarks. Reference images in `references/` belong to their respective authors and are used only for visual study. OpenCascade, trimesh, Manifold and custom Python scripts were used to create the CAD, code and renders.
+Unofficial fan-made model; not affiliated with or endorsed by General Motors. "Chevrolet", "Camaro" and "SS" are GM trademarks. Reference images in `references/` belong to their respective authors and are used only for visual study. CAD, code and renders were created for this project with CadQuery/OpenCascade, trimesh, Manifold and custom Python scripts.
