@@ -13,7 +13,20 @@ print job**, with the moving parts already in their working positions.
 
 ---
 
-> **Pass 10 (shape version 5) update — read this before the Pass 8 text below.**
+> **Pass 11 (shape version 6) update — read this first.** The one-piece model was
+> rebuilt on 2026-12-31 from the shape version 6 STL set (wide flat tail, wider roof
+> and windshield, refitted lamps, grilles and tail trim): closed **220.00 × 89.4 ×
+> 61.6 mm**, hood-open 52° **220.00 × 89.4 × 96.75 mm**, 9 closed watertight bodies,
+> 47.83 MB each, 956 622 faces, **0.0 mm³ overlap in all 36 body pairs** and 0.0 mm³ at
+> 0 / 10 / 20 / 30 / 40 / 52°, solid volume 136 170.3 mm³ (about 168.9 g PLA at 100 %),
+> re-imported closed STL watertight (9 positive components, 0 cavity shells), 56 weld
+> bridges in the static group, weld bridges clipped at X = 0.00 and X = 220.0 mm.
+> The hinge layout is unchanged from Pass 10 (pivot X = 78.20 mm, Z = 44.55 mm,
+> |Y| = 21.80 mm); latch cup top Z 33.51 mm, hood magnet boss bottom Z 34.06 mm
+> (0.55 mm magnet gap). No physical print has been made. Where the Pass 10 / Pass 8
+> numbers below differ, this block and `docs/PRINT_IN_PLACE_METRICS.json` apply.
+>
+> **Pass 10 (shape version 5) update — earlier numbers; read this before the Pass 8 text below.**
 > The whole vehicle was rebuilt on 2026-12-31 in `cad/body_shape.py` (55-station
 > blueprint loft: hood 32, cowl 43.6, roof 60.9 at X 124 – 132, roof end 154.5,
 > fastback to the deck at 196.5, ducktail lip 49.5 at X 215.3, rearmost X 220.0;
