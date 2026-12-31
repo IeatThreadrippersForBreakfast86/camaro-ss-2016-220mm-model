@@ -7,7 +7,7 @@ Full guide: `docs/PRINT_IN_PLACE.md`. Metrics: `docs/PRINT_IN_PLACE_METRICS.json
 **Requirement.** Deliver the whole vehicle as one print-in-place assembly.
 
 **Pipeline.** `cad/print_in_place.py` loads the repaired STL set, places every part in
-vehicle coordinates, fuses the static group with 49 internal weld bridges, fuses the
+vehicle coordinates, fuses the static group with 38 internal weld bridges, fuses the
 hood with vent inserts/louvers and new hinge arms, fuses rotor-to-rim in each wheel,
 crown-to-rear-axle, pinion/coupling-to-driveshaft, then exports one STL for the closed
 hood and one for the hood at 52° (recommended FDM pose). Calipers are omitted.
@@ -16,14 +16,14 @@ hood and one for the hood at 52° (recommended FDM pose). Calipers are omitted.
 
 | Check | Result |
 |---|---|
-| Files | `print_in_place/camaro_ss_2016_print_in_place.stl`, `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` (34.8 MB each) |
+| Files | `print_in_place/camaro_ss_2016_print_in_place.stl`, `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` (34.6 MB each) |
 | Bodies in one STL | 9 watertight closed bodies (static, hood, 4 wheels, front axle, rear axle + crown, driveshaft + pinion + coupling) |
-| Bounds closed / hood open | 220.00 × 89.44 × 62.71 mm / 220.00 × 89.44 × 93.75 mm |
-| Re-imported closed STL | watertight, 9 positive components, 0 cavity shells, 695 358 faces |
+| Bounds closed / hood open | 220.00 × 89.44 × 62.55 mm / 220.00 × 89.44 × 94.75 mm (re-measured on the Pass 9 shape version 4; at Pass 8 they were 62.71 / 93.75 mm) |
+| Re-imported closed STL | watertight, 9 positive components, 0 cavity shells, 691 460 faces |
 | Pairwise overlap, all 36 pairs | 0.0 mm³ |
 | Hood vs static at 0°, 10°, 20°, 30°, 40°, 52° | 0.0 mm³ at every angle |
 | Crown ↔ pinion at rest | 0.349 mm minimum distance (OCCT BRepExtrema) |
-| Solid volume / PLA mass at 100 % | 137 281.6 mm³ / ≈ 170 g before supports |
+| Solid volume / PLA mass at 100 % | 140 826.2 mm³ / ≈ 174.6 g before supports |
 
 **Interferences found in the assembled multi-part geometry and fixed in the one-piece
 build.**
@@ -37,8 +37,9 @@ build.**
   wall, 0.10 mm axial gap to each capture head, cowl channel X 67.5 – 76.9 mm,
   Y = hinge ± 0.86 mm, Z 42.6 – 48.8 mm. The standalone `stl/06_hood_hinges_latch/`
   parts are superseded and have not been regenerated.
-* Hood magnet bosses vs latch posts 1.17 mm³ → latch posts trimmed at Z = 31.12 mm
-  (0.25 mm clearance to hood boss bottom at 31.37 mm).
+* Hood magnet bosses vs latch posts 1.17 mm³ → latch posts trimmed at Z = 31.12 mm.
+  After the Pass 9 redesign the cup top sits 0.55 mm below the hood boss bottom
+  (31.67 mm) and 0.20 mm below the sloping hood underside at the cup rim.
 * Front axle passed through the static engine sump 65.3 mm³ → r = 1.65 mm clearance
   tunnel through the sump at (X = 44.0, Z = 16.12), 0.35 mm radial clearance on the
   r = 1.30 mm axle.

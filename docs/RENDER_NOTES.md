@@ -1,17 +1,44 @@
 # Final render inspection notes
 
-The 17 files `renders/01_…` to `17_…` were rendered at full size from the final STL set after the last exterior fitment pass (appliqué shifts, rocker trim, vent recess, liner trim).
+The 17 files `renders/01_…` to `17_…` were rendered at full size from the final STL set
+(shape version 4, Pass 9: rebuilt 29-station body, integrated ducktail, new front and
+rear trim, bolder rims) after mesh validation reported 81 OK, 1 repaired by the
+validator hole-fill, 0 issues. The five `print_in_place/pip_*.png` renders were made
+from the rebuilt one-piece STL groups. All of these images were viewed.
 
 What was checked and seen:
 
-- **01 / 02 / 03 / 06 / 07 / 08 / 10**: closed and open three-quarter, side and top views. No support poles, no shadow slivers. Nose black speckles are gone except a few thin dark edges around appliqué lamps and vents. Fender badge is fully visible; rocker skirt no longer overlaps the tyres. Open hood in `10_open_hood_side.png` shows the hood as a clear 52° panel.
-- **04_front**: front fills the frame; upper grille + bowtie, lower grille, outboard intakes with LED blades, small dark headlamp lenses. Remaining ragged dark edges near the headlamp tops and hood front are thin appliqué/vent edges, not holes.
-- **05_rear / 17_rear_detail**: rear fascia closed; spoiler, gold bowtie, diffuser fins and twin exhaust tips visible. The red tail-lamp lenses sit slightly proud and high on the rear deck edge (look like raised pods); the black tail panel is mostly hidden behind them at this angle. Rear remains the least accurate area of the body.
-- **09_open_hood_engine_bay**: reframed so the hood panel is visible above the engine bay. LT1 V8, eight runners, black plenum, airbox, strut brace, radiator hose, headers and accessory drive are visible. Hood prop/hinge arms and latch post are present.
-- **11_engine_detail / 12_engine_powertrain**: V8 long block, intake runners, valve covers, front accessory drive with belt, headers, N20 motor, coupling, driveshaft, crown and pinion. A few small dress-up parts float in the body-hidden views because they mount to the body shell.
-- **13_exploded_view**: body, hood, glass, engine, pan/drivetrain and wheels/rotors/calipers separated and readable in one frame.
-- **14_underbody**: pan with lightening windows, motor cradle, driveshaft, axles, wheel hubs and wheel-tub reliefs; car fully in frame.
-- **15_hinge_detail**: hinge base, arm, snap pin with barbed fingers, latch post and open hood edge.
-- **16_wheel_detail**: five-spoke Y rim, black tyre, rotor/hat, red caliper behind spokes, SS badge plate fully visible, rocker stops before the arch.
+- **01 / 02 / 06**: low wide nose, long hood with two extractor vents, set-back cabin,
+  fastback roof, ducktail tail, dark door shut lines, amber/red side markers, SS fender
+  badges, bolder five split-Y-spoke wheels. The rear haunch is fuller and the roof a
+  little rounder than the real 2016 SS.
+- **03 / 05 / 17**: flat wide tail, integrated ducktail lip, black tail panel, slim
+  horizontal tail lamps with red LED blocks and white reverse lamps, gold bowtie,
+  silver licence plate, diffuser with fins, quad chrome exhaust tips. The lower tail is
+  wide and slab-sided. From the straight rear (05) the lamp lenses read dark because
+  the lens covers the red LED blocks except at slight angles (17).
+- **04**: front fills the frame. Both headlamp assemblies are present and symmetric
+  (swept lens, DRL strip, two projectors), slim upper grille slot with the gold bowtie,
+  large lower grille with the red SS badge, corner intakes with LED blades, dark splitter.
+- **07**: top view shows the hood vents, windscreen, side glass, rear glass and shark fin.
+- **08 / 09**: open hood at 52 deg shows the LT1 V8 (eight runners, black plenum, airbox,
+  strut brace, radiator hose, headers, accessory drive) and the hood vent inserts from behind.
+- **10**: open-hood side view; the hood swings up from the cowl.
+- **11 / 12**: engine detail and powertrain: V8 block/heads/valve covers, runners, belt
+  drive, headers, N20 motor, coupling, driveshaft, crown and pinion. A few small dress-up
+  parts float in the body-hidden view because they belong to the body structure.
+- **13**: exploded view: body, hood, glass, engine, pan/drivetrain, wheels/rotors/calipers separated.
+- **14**: underbody: pan lightening windows, motor cradle, driveshaft, axles, wheel hubs,
+  wheel-tub reliefs.
+- **15**: hinge and latch detail. This view still draws the standalone `stl/06` hinge
+  base/arm/pin (old outboard Y = +/-26.55 mm design). Those parts are superseded by the
+  inboard print-in-place hinge of Pass 8; the latch posts are current.
+- **16**: front wheel detail: bolder five split-Y-spoke rim, black tyre, rotor, red
+  caliper, SS badge plate, amber side marker, rocker skirt stops before the arch.
+- **print_in_place/pip_*.png**: single-colour renders of the rebuilt one-piece STL
+  (9 closed bodies): closed front three-quarter, hood-open print pose, open engine bay
+  and hinge close-ups at 0 and 52 deg.
 
-Known visual limitations that remain: stylised roof/greenhouse and side glass; plain tall rear fascia with raised tail-lamp pods; blocky SS monogram; simplified front lamps; thin dark applicator edges at some angles.
+Known visual limitations that remain: stylised roof/greenhouse and rear haunches; thin
+appliqué lamps and grille parts; blocky SS monogram; wide flat lower rear; simplified
+front and tail lamp shapes.
