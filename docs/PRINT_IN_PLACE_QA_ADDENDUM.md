@@ -1,5 +1,18 @@
 # QA addendum — Pass 8: one-piece print-in-place model
 
+> **Pass 10 (shape version 5) update — current numbers.** The one-piece model was
+> rebuilt on 2026-12-31 from the shape version 5 STL set: closed **220.00 × 89.2 ×
+> 61.6 mm**, hood-open 52° **220.00 × 89.2 × 96.2 mm**, 9 closed bodies, 38.2 MB,
+> 763 320 faces, worst pair overlap **0.0176 mm³** (static × hood, the same at all
+> six sweep angles; 0.0 mm³ for every other pair), solid volume 134 127.3 mm³
+> (about 166.3 g PLA), hinge pivot **X = 78.20 mm, Z = 44.55 mm, |Y| = 21.80 mm**,
+> pedestals X 76.40 – 78.20 mm / Z 41.70 – 44.55 mm, hood pad X 71.40 – 73.20 mm /
+> Z 40.55 – 41.80 mm, latch cup top Z = 33.75 mm, cowl channel X 69.50 – 78.90 mm /
+> Z 39.80 – 45.40 mm. The standalone `stl/06_hood_hinges_latch/` parts were
+> regenerated to the same inboard hinge layout. No physical print has been made.
+> The Pass 8 text below is kept as history; where it differs, the Pass 10 numbers
+> and `docs/PRINT_IN_PLACE_METRICS.json` apply.
+
 This addendum belongs to `docs/DESIGN_AND_QA_REPORT.md` (the GitHub copy of the main
 report predates Pass 8) and to the print-in-place deliverable in `print_in_place/`.
 Full guide: `docs/PRINT_IN_PLACE.md`. Metrics: `docs/PRINT_IN_PLACE_METRICS.json`.
@@ -16,7 +29,7 @@ hood and one for the hood at 52° (recommended FDM pose). Calipers are omitted.
 
 | Check | Result |
 |---|---|
-| Files | `print_in_place/camaro_ss_2016_print_in_place.stl`, `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` (34.6 MB each) |
+| Files | `print_in_place/camaro_ss_2016_print_in_place.stl`, `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` (38.2 MB each at Pass 10; 34.6 MB at Pass 8) |
 | Bodies in one STL | 9 watertight closed bodies (static, hood, 4 wheels, front axle, rear axle + crown, driveshaft + pinion + coupling) |
 | Bounds closed / hood open | 220.00 × 89.44 × 62.55 mm / 220.00 × 89.44 × 94.75 mm (re-measured on the Pass 9 shape version 4; at Pass 8 they were 62.71 / 93.75 mm) |
 | Re-imported closed STL | watertight, 9 positive components, 0 cavity shells, 691 460 faces |

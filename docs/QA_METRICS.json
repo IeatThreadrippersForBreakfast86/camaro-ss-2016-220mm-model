@@ -1,25 +1,49 @@
 {
   "assembly_bounds": {
-    "min": [0.0, -44.72, -0.0],
-    "max": [220.0, 44.72, 62.55],
+    "min": [
+      0.0,
+      -44.6,
+      -0.0
+    ],
+    "max": [
+      220.0,
+      44.6,
+      61.6
+    ],
     "length": 220.0,
-    "width": 89.44,
-    "height": 62.55
+    "width": 89.2,
+    "height": 61.6
   },
   "wheel_extents": {
-    "min": [27.88, -41.93, -0.0],
-    "max": [189.33, 41.93, 32.24]
+    "min": [
+      25.88,
+      -41.93,
+      -0.0
+    ],
+    "max": [
+      187.33,
+      41.93,
+      32.24
+    ]
   },
   "wheelbase": 129.3,
   "track_front": 72.2,
   "track_rear": 71.1,
   "tire_diameter_front": 32.24,
   "tire_diameter_rear": 32.06,
-  "hood_engine_clearance_mm": 1.06,
-  "hood_engine_worst_point": [18.0, 2.4, 32.93],
+  "hood_engine_clearance_mm": 3.8,
+  "hood_engine_worst_point": [
+    18.0,
+    2.4,
+    32.93
+  ],
   "hood_engine_worst_part": "engine_intake.stl",
-  "hood_bay_details_clearance_mm": 0.86,
-  "hood_bay_worst_point": [8.0, -18.0, 30.1],
+  "hood_bay_details_clearance_mm": 1.63,
+  "hood_bay_worst_point": [
+    40.7,
+    -27.9,
+    36.22
+  ],
   "hood_bay_worst_part": "engine_bay_details.stl",
   "clearances": {
     "hood_to_body_gap_mm": 0.24,
@@ -32,11 +56,14 @@
     "driveshaft_to_coupling_bore_radial_mm": 0.2,
     "driveshaft_to_pinion_bore_radial_mm": 0.18,
     "hinge_pin_to_lug_and_arm_radial_mm": 0.28,
-    "hinge_arm_to_base_lug_axial_each_side_mm": 0.25,
+    "hinge_arm_to_base_lug_axial_each_side_mm": 0.15,
     "pinion_module_mm": 0.373,
     "crown_pinion_ratio": "24:10 (2.4:1)",
     "gear_mesh_worst_overlap_mm3_r3": 0.0,
-    "tire_to_arch_static_mm": {"front": 1.53, "rear": 1.62},
+    "tire_to_arch_static_mm": {
+      "front": 1.23,
+      "rear": 1.32
+    },
     "gear_phases": {
       "crown_phase_deg": 0.0,
       "pinion_phase_deg": 0.0,
@@ -45,27 +72,27 @@
     }
   },
   "stl_summary": {
-    "files": 83,
-    "ok": 81,
+    "files": 81,
+    "ok": 79,
     "repaired": 1,
     "issues": 0,
     "reference": 1,
     "manifold_prepass": 14
   },
   "group_volume_mm3": {
-    "01_body_shell": 69876.5,
-    "02_exterior_trim": 15679.4,
+    "01_body_shell": 64681.4,
+    "02_exterior_trim": 13850.0,
     "03_engine_bay": 18703.2,
-    "04_chassis_drivetrain": 23550.5,
+    "04_chassis_drivetrain": 23544.3,
     "05_wheels": 12694.0,
-    "06_hood_hinges_latch": 593.9
+    "06_hood_hinges_latch": 640.8
   },
   "est_solid_pla_mass_g": {
-    "01_body_shell": 86.6,
-    "02_exterior_trim": 19.4,
+    "01_body_shell": 80.2,
+    "02_exterior_trim": 17.2,
     "03_engine_bay": 23.2,
     "04_chassis_drivetrain": 29.2,
     "05_wheels": 15.7,
-    "06_hood_hinges_latch": 0.7
+    "06_hood_hinges_latch": 0.8
   }
 }

@@ -1,10 +1,21 @@
 # Final render inspection notes
 
 The 17 files `renders/01_…` to `17_…` were rendered at full size from the final STL set
-(shape version 4, Pass 9: rebuilt 29-station body, integrated ducktail, new front and
-rear trim, bolder rims) after mesh validation reported 81 OK, 1 repaired by the
-validator hole-fill, 0 issues. The five `print_in_place/pip_*.png` renders were made
-from the rebuilt one-piece STL groups. All of these images were viewed.
+(shape version 5, Pass 10: 55-station blueprint body with crisp feature lines, new
+side glass, axles at X 42.0 / 171.3 mm, curved lattice grilles, corner-wrapping
+headlamps, re-fitted tail and trim, inboard hinges at X 78.20 / Z 44.55 / |Y| 21.8 mm)
+after mesh validation reported 81 files, 79 OK, 1 repaired by the validator, 0 issues.
+The five `print_in_place/pip_*.png` renders were made from the rebuilt one-piece STL
+groups. All of these images were viewed.
+
+> The notes below describe the Pass 9 (shape version 4) render run. They were checked
+> again on the Pass 10 images: the body, glass, grilles, lamps, tail, wheels, engine
+> bay, hinges and print-in-place views all show the new geometry. Pass 10 differences
+> from the text below: the headlamp has no projector rings (lens + DRL strip only);
+> view 15 now shows the new inboard standalone hinges (X 78.20, Z 44.55, Y ±21.80 mm);
+> the front splitter still reads as a flat blade that protrudes at the nose corners;
+> the tail lamp lenses read as red blocks and the rear face has no undercut below the
+ducktail lip.
 
 What was checked and seen:
 
@@ -34,7 +45,7 @@ What was checked and seen:
   base/arm/pin (old outboard Y = +/-26.55 mm design). Those parts are superseded by the
   inboard print-in-place hinge of Pass 8; the latch posts are current.
 - **16**: front wheel detail: bolder five split-Y-spoke rim, black tyre, rotor, red
-  caliper, SS badge plate, amber side marker, rocker skirt stops before the arch.
+  caliper, rocking skirt stops before the arch and SS badge plate, amber side marker.
 - **print_in_place/pip_*.png**: single-colour renders of the rebuilt one-piece STL
   (9 closed bodies): closed front three-quarter, hood-open print pose, open engine bay
   and hinge close-ups at 0 and 52 deg.
