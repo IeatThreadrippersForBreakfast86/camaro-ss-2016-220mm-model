@@ -55,8 +55,8 @@ from params import (FRONT_AXLE_X, REAR_AXLE_X, TIRE_R_FRONT, TIRE_R_REAR,
                     FRONT_TRACK_HALF, REAR_TRACK_HALF, LENGTH)
 
 # ---- hinge / latch constants (kept local: hood.py needs CadQuery/OCP) ----
-HINGE_X, HINGE_Z = 78.20, 44.55
-HINGE_Y = 21.80                 # print-in-place hinge plane, under the real hood corner
+HINGE_X, HINGE_Z = 68.80, 38.20
+HINGE_Y = 22.00                 # print-in-place hinge plane, under the real hood corner
 HOOD_OPEN_DEG = 52.0
 MAG_X, MAG_Y = 18.5, 19.5
 
@@ -99,6 +99,19 @@ def moved(m, M):
     return m
 
 
+def scaled_copy(m, s, c):
+    """Copy of m scaled by s about c (used to build inset clip blockers)."""
+    S = np.eye(4)
+    S[0, 0], S[1, 1], S[2, 2] = s
+    A = np.eye(4)
+    A[:3, 3] = -np.asarray(c, float)
+    B = np.eye(4)
+    B[:3, 3] = np.asarray(c, float)
+    out = m.copy()
+    out.apply_transform(B @ S @ A)
+    return out
+
+
 def wheel_matrix(front, left):
     x = FRONT_AXLE_X if front else REAR_AXLE_X
     z = TIRE_R_FRONT if front else TIRE_R_REAR
@@ -139,7 +152,11 @@ def _rot_z_to(d):
 
 
 def bridge(p, q, width=WELD_W, embed=WELD_EMBED):
-    """Oriented square bar that overlaps both endpoint parts."""
+    """Oriented round bar that overlaps both endpoint parts.
+
+    Round bars avoid coplanar faces with flat parts (square bars could lie flat on a
+    part face and leave a non-manifold edge after STL reload).
+    """
     p = np.asarray(p, float)
     q = np.asarray(q, float)
     d = q - p
@@ -147,7 +164,7 @@ def bridge(p, q, width=WELD_W, embed=WELD_EMBED):
     if L < 1e-6:
         return None
     d = d / L
-    b = trimesh.creation.box(extents=[width, width, L + 2 * embed])
+    b = trimesh.creation.cylinder(radius=width / 2.0, height=L + 2 * embed, sections=12)
     M = np.eye(4)
     M[:3, :3] = _rot_z_to(d)
     M[:3, 3] = (p + q) / 2
@@ -201,8 +218,12 @@ def comps_positive(m):
 
 
 def closest_pairs(src, dst, n=3, max_d=2.5, min_sep=3.0, src_mask=None,
-                  dst_mask=None, max_src=1800, max_dst=90000, seed=1):
-    """Pick up to n well-separated vertex pairs from src to dst (closest first)."""
+                  dst_mask=None, max_src=1800, max_dst=90000, seed=1, min_d=0.0):
+    """Pick up to n well-separated vertex pairs from src to dst (closest first).
+
+    Pairs closer than ``min_d`` are skipped: a weld bridge placed on a near-touching
+    surface patch (gap < 1 mm) would graze the part face instead of crossing it.
+    """
     rng = np.random.default_rng(seed)
     Vs = np.asarray(src.vertices)
     Vd = np.asarray(dst.vertices)
@@ -223,6 +244,8 @@ def closest_pairs(src, dst, n=3, max_d=2.5, min_sep=3.0, src_mask=None,
     for k in order:
         if d[k] > max_d:
             break
+        if d[k] < min_d:
+            continue
         p, q = Vs[k], Vd[idx[k]]
         if all(np.linalg.norm(p - a) > min_sep for a, _ in picked):
             picked.append((p, q))
@@ -241,17 +264,14 @@ def add_bridges(pairs, width=WELD_W, embed=WELD_EMBED):
 def load_parts():
     P = {}
     # vehicle-coordinate STLs
+    # Pass 12: body + hood come from the public 2016 Camaro SS reference shell
+    # (FGMEMBERS/CamaroSS16, GPL-3.0). Glass, lamps, grille and trim are part of the shell.
     for rel, key in (("01_body_shell/body_shell.stl", "body"),
                      ("01_body_shell/hood.stl", "hood"),
                      ("04_chassis_drivetrain/chassis_pan.stl", "pan"),
                      ("04_chassis_drivetrain/motor_cradle.stl", "cradle"),
-                     ("06_hood_hinges_latch/hood_latch_posts.stl", "latchposts")):
+                     ("_archive_pass11/06_hood_hinges_latch/hood_latch_posts.stl", "latchposts")):
         P[key] = load(rel)
-    for g in ("glass_windshield", "glass_rear", "glass_side_L", "glass_side_R"):
-        P[g] = load(f"01_body_shell/{g}.stl")
-    for f in sorted(os.listdir(os.path.join(STL, "02_exterior_trim"))):
-        if f.endswith(".stl"):
-            P["ext_" + f[:-4]] = load("02_exterior_trim/" + f)
     for f in sorted(os.listdir(os.path.join(STL, "03_engine_bay"))):
         if f.endswith(".stl"):
             P[f[:-4]] = load("03_engine_bay/" + f)
@@ -272,6 +292,38 @@ def load_parts():
                               (f"wheel_{kind}_rim.stl", "rim"),
                               (f"brake_rotor_{kind}.stl", "rotor")):
                 P[f"{c}_{short}"] = moved(load("05_wheels/" + nm), M)
+    # Pass 12: clip the inner mechanical parts to the new shell and clear the hood by 0.35 mm.
+    # The shell wall is thin, so a part cut exactly at the wall would leave coplanar caps
+    # on the wall (not watertight after an STL reload).  Clip against copies of the body
+    # scaled slightly inward about points inside the cavity: every wall then sits 0.3-0.5
+    # mm outside the cut, the part ends short of the wall, and connect_static welds it.
+    T = np.eye(4); T[2, 3] = -0.35
+    clip_copies = [scaled_copy(P["body"], s, c) for s, c in (
+        ((0.990, 0.970, 0.970), (110.0, 0.0, 4.0)),
+        ((0.990, 0.970, 0.985), (110.0, 0.0, 42.0)),
+        ((0.992, 0.975, 0.985), (15.0, 0.0, 25.0)),
+        ((0.990, 0.955, 0.985), (110.0, 75.0, 25.0)),
+        ((0.990, 0.955, 0.985), (110.0, -75.0, 25.0)))]
+    P["clip_blockers"] = [P["hood"], moved(P["hood"], T)]
+    blockers = clip_copies + P["clip_blockers"]
+    # Pass 12: the small engine-bay detail set (airbox, radiator shroud, battery ...) does not
+    # fit the new nose; its largest remaining piece grazed the nose skin, so it is left out.
+    P.pop("engine_bay_details", None)
+    # Relief cut for the pan tail tongue: the FG rear floor slopes up through the old tongue,
+    # so cut the tongue off at X = 196.5 (hidden inside the shell, >= 1 mm clear of the floor).
+    relief = {"pan": [boxm(196.5, 216.0, -20.0, 20.0, 0.0, 11.0)]}
+    for k in ("pan", "cradle", "latchposts", "engine_block", "engine_mounts", "engine_heads",
+              "engine_intake", "engine_accessory_drive", "engine_serpentine_belt",
+              "engine_headers_exhaust"):
+        m = P[k]
+        c = trimesh.boolean.difference([m] + relief.get(k, []) + blockers, engine="manifold")
+        cs = [x for x in c.split(only_watertight=False) if x.is_watertight and x.volume > 1e-3]
+        if not cs:
+            log(f"  clip {k}: EMPTY -> keep original"); continue
+        cs.sort(key=lambda x: -x.volume)
+        if len(cs) > 1 or abs(cs[0].volume - m.volume) > 0.01:
+            log(f"  clip {k}: {len(cs)} comps, kept {cs[0].volume:.1f} (was {m.volume:.1f})")
+        P[k] = cs[0]
     return P
 
 
@@ -279,66 +331,77 @@ def load_parts():
 # static structure
 # ---------------------------------------------------------------------------
 def build_new_hinges(P):
-    """Print-in-place hinge for the single-piece model.
+    """Print-in-place hood hinge for the Pass 12 reference shell.
 
-    The standalone hinge parts (stl/06) use the same pivot (X=78.20, Z=44.55) at
-    |Y| = 21.8 mm, where the rear hood corner is.  For the one-piece model two lug
-    pedestals are fused to the cowl; each hood arm has a pad fused into the hood wall,
-    a web bar and a barrel; the pin is fused to the barrel and runs in the lug bores
-    with 0.20 mm radial clearance (heads capture it axially, 0.10 mm end gaps).  A cowl
-    channel clears the arm web over the full 52 deg swing.
+    Pivot at the cowl (X=68.80, Z=38.20) at |Y| = 22.0 mm: each hood arm has a pad fused
+    into the hood wall, a web bar and a barrel; the pin is fused to the barrel and runs in
+    the cowl lug bores (0.20 mm radial clearance, capture heads 0.10 mm end gaps).  A cowl
+    channel and head pockets keep the cowl clear over the full 52 deg swing.
     """
     static_parts, hood_parts = [], []
     slot_cutters = []
     for sgn in (1, -1):
         yh = sgn * HINGE_Y
-        # cowl channel for the arm web / pad swing
-        slot_cutters.append(boxm(69.50, 78.90, yh - 0.86, yh + 0.86, 39.80, 45.40))
+        # cowl channel for the barrel / arm web swing
+        slot_cutters.append(boxm(66.00, 71.40, yh - 0.95, yh + 0.95, 36.00, 40.60))
+        # pockets around the capture heads
+        slot_cutters.append(boxm(67.20, 70.40, yh + 2.02, yh +2.68, 35.90, 40.00))
+        slot_cutters.append(boxm(67.20, 70.40, yh - 2.68, yh - 2.02, 35.90, 40.00))
+        # pin bore through the cowl: the pin must not run in body material (0.20 mm radial clearance)
+        slot_cutters.append(cyl_y_mesh(HINGE_X, HINGE_Z, 1.25, yh - 2.75, yh + 2.75))
         # static: two lug pedestals with bore r = 1.25 (0.20 mm radial clearance on the pin)
-        for (ya, yb) in ((yh - 2.00, yh - 0.90), (yh + 0.90, yh + 2.00)):
+        for (ya, yb) in ((yh - 2.00, yh - 0.92), (yh + 0.92, yh + 2.00)):
             lug = cyl_y_mesh(HINGE_X, HINGE_Z, 1.75, ya, yb)
-            ped = boxm(76.40, 78.20, ya, yb, 41.70, HINGE_Z)
+            ped = boxm(67.20, 68.80, ya, yb, 36.40, HINGE_Z)
             piece = union([lug, ped])
             piece = diff(piece, [cyl_y_mesh(HINGE_X, HINGE_Z, 1.25, ya - 0.6, yb + 0.6)])
             static_parts.append(piece)
-        # moving: hood pad (inside the hood wall, tucked under the closed hood) + web + barrel
-        pad = boxm(71.40, 73.20, yh - 0.60, yh + 0.60, 40.55, 41.80)
+        # moving: hood pad (inside the hood wall) + web + barrel
+        pad = boxm(63.30, 65.10, yh - 0.60, yh + 0.60, 36.20, 37.50)
         barrel = cyl_y_mesh(HINGE_X, HINGE_Z, 1.70, yh - 0.65, yh + 0.65)
         barrel = diff(barrel, [cyl_y_mesh(HINGE_X, HINGE_Z, 0.95, yh - 1.0, yh + 1.0)])
-        web = bridge([72.20, yh, 41.25], [HINGE_X, yh, HINGE_Z], width=1.20, embed=0.0)
-        # pin fused into the barrel (r 1.05 > bore r 0.95), with capturing heads
+        web = bridge([64.20, yh, 36.85], [HINGE_X, yh, HINGE_Z], width=1.20, embed=0.0)
         pin = cyl_y_mesh(HINGE_X, HINGE_Z, 1.05, yh - 2.20, yh + 2.20)
-        head_in = cyl_y_mesh(HINGE_X, HINGE_Z, 1.40, yh - 2.65, yh - 2.10)
-        head_out = cyl_y_mesh(HINGE_X, HINGE_Z, 1.40, yh + 2.10, yh + 2.55)
+        head_in = cyl_y_mesh(HINGE_X, HINGE_Z, 1.40, yh - 2.60, yh - 2.10)
+        head_out = cyl_y_mesh(HINGE_X, HINGE_Z, 1.40, yh + 2.10, yh + 2.60)
         arm = union([pad, barrel, web, pin, head_in, head_out])
         hood_parts.append(arm)
     P["body"] = diff(P["body"], slot_cutters)
     P["new_hinge_bases"] = static_parts
     P["new_hinge_arms"] = hood_parts
+    P["hinge_cutters"] = slot_cutters
     return P
 
 
 def static_keys(P):
-    keys = ["body", "pan", "cradle", "latchposts",
-            "glass_windshield", "glass_rear", "glass_side_L", "glass_side_R"]
+    keys = ["body", "pan", "cradle", "latchposts"]
     keys += ["new_hinge_bases"]
-    keys += [k for k in sorted(P) if k.startswith("ext_") and k not in
-             ("ext_hood_vent_inserts", "ext_hood_vent_louvers")]
     keys += ["engine_block", "engine_mounts", "engine_heads", "engine_intake",
              "engine_accessory_drive", "engine_serpentine_belt",
-             "engine_headers_exhaust", "engine_bay_details"]
+             "engine_headers_exhaust"]
     return [k for k in keys if k in P]
 
 
-def connect_static(U, log=log):
-    """Add weld bridges so every static part is connected to the main body."""
+def connect_static(U, protect=(), log=log):
+    """Add weld bridges so every static part is connected to the main body.
+
+    Bridges are clipped by ``protect`` (the closed hood and its 0.35 mm clearance copy)
+    so no weld bridge can stick up into the hood.
+    """
     U = union([c for c in comps_positive(U)])
     total_bridges = 0
     for it in range(6):
         cs = comps_positive(U)
         main, floaters = cs[0], cs[1:]
-        log(f"  static pass {it}: main {main.volume:.0f} mm3, floaters {len(floaters)}")
+        tiny = [f for f in floaters if f.volume < 5.0]
+        if tiny:
+            floaters = [f for f in floaters if f.volume >= 5.0]
+            log(f"  static pass {it}: main {main.volume:.0f} mm3, drop {len(tiny)} tiny floater(s) "
+                f"{sum(f.volume for f in tiny):.1f} mm3, keep {len(floaters)} floaters")
+        else:
+            log(f"  static pass {it}: main {main.volume:.0f} mm3, floaters {len(floaters)}")
         if not floaters:
+            U = main
             break
         progress = 0
         for k, f in enumerate(floaters):
@@ -347,16 +410,21 @@ def connect_static(U, log=log):
             if fb[0][0] > 10 and fb[1][0] < 80 and fb[0][2] > 9.0 and fb[1][2] < 40:
                 # engine / engine-bay floaters: weld to the pan / engine / aprons below the hood
                 dst_mask = main.vertices[:, 2] < 35.2
-            pairs = closest_pairs(f, main, n=3, max_d=2.5, min_sep=3.0, seed=10 + k, dst_mask=dst_mask)
+            pairs = closest_pairs(f, main, n=3, max_d=2.5, min_sep=3.0, seed=10 + k,
+                                  dst_mask=dst_mask, min_d=0.9)
             if not pairs:
                 # long post down to the nearest static surface below the floater
                 fb2 = f.bounds
                 src_mask = f.vertices[:, 2] < fb2[0][2] + 1.5
                 dst_mask2 = main.vertices[:, 2] < fb2[0][2]
                 pairs = closest_pairs(f, main, n=2, max_d=30.0, min_sep=4.0,
-                                      src_mask=src_mask, dst_mask=dst_mask2, seed=31 + k)
+                                      src_mask=src_mask, dst_mask=dst_mask2, seed=31 + k,
+                                      min_d=0.9)
                 log(f"    floater vol {f.volume:.1f} bbox {np.round(fb2,1).tolist()}: {len(pairs)} downward posts")
             bs = add_bridges(pairs, width=1.0, embed=0.4)
+            if bs and protect:
+                bs = [x for x in (diff(b, protect) for b in bs)
+                      if x is not None and len(x.faces) and x.volume > 1e-4]
             if not bs:
                 continue
             U2 = union([main, f] + bs)
@@ -377,8 +445,8 @@ def connect_static(U, log=log):
     for c in cs[1:]:
         U = union([U, c])
     # bridges must never stand proud of the 89.2 mm body width (y = +/-44.6) over the fender badges
-    U = diff(U, [boxm(-5, 230, 44.72, 60, -5, 80), boxm(-5, 230, -60, -44.72, -5, 80),
-                 boxm(-10, 0.0, -60, 60, -5, 80)])
+    U = diff(U, [boxm(-5, 230, 43.95, 60, -5, 80), boxm(-5, 230, -60, -43.95, -5, 80),
+                 boxm(-10, 0.0, -60, 60, -5, 80), boxm(220.0005, 235.0, -60, 60, -5, 80)])
     log(f"  static connected with {total_bridges} weld bridges")
     return U
 
@@ -397,14 +465,19 @@ def build_static(P, log=log):
         cutters.append(boxm(16.0, 21.0, sgn * 16.8, sgn * 22.2, LATCH_TRIM_Z, 36.0))
     # front axle clearance tunnel through the static engine sump (0.35 mm radial clearance)
     cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, 1.65, -13.0, 13.0))
+    # pass 12: clear the axle shafts through the reference-shell wheel wells
+    cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, 2.20, -36.0, 36.0))
+    cutters.append(cyl_y_mesh(REAR_AXLE_X, TIRE_R_REAR, 2.20, -36.0, 36.0))
     # wheel sweep clearance around all four tyres (+0.32 mm) so static parts (strut towers)
     # stay clear of the rolling wheels
     for sgn in (1, -1):
-        cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, TIRE_R_FRONT + 0.32, sgn * 30.10, sgn * 47.0))
-        cutters.append(cyl_y_mesh(REAR_AXLE_X, TIRE_R_REAR, TIRE_R_REAR + 0.32, sgn * 28.90, sgn * 47.0))
+        cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, TIRE_R_FRONT + 0.55, sgn * 30.10, sgn * 47.0))
+        cutters.append(cyl_y_mesh(REAR_AXLE_X, TIRE_R_REAR, TIRE_R_REAR + 0.55, sgn * 28.90, sgn * 47.0))
     U = diff(U, cutters)
     log(f"  relief cuts (motor tunnel, latch posts, axle tunnel, wheel sweeps) -> {len(comps_positive(U))} positive comps")
-    U = connect_static(U, log=log)
+    U = connect_static(U, protect=P.get("clip_blockers", []), log=log)
+    # re-cut the cowl hinge channels after bridging: removes bridge material from the hinge sweep zone
+    U = diff(U, P.get("hinge_cutters", []))
     assert U.is_watertight, "static union is not watertight"
     log(f"  static done {time.time()-t:.1f}s  vol {U.volume:.0f} mm3  faces {len(U.faces)}")
     return U
@@ -425,15 +498,7 @@ def fuse_to_main(meshes, bridges=(), log=log, name=""):
 
 
 def build_hood_group(P, log=log):
-    bs = []
-    for key in ("ext_hood_vent_inserts", "ext_hood_vent_louvers"):
-        if key not in P:
-            continue
-        pairs = closest_pairs(P[key], P["hood"], n=4, max_d=2.5, min_sep=2.0, seed=7)
-        bs += add_bridges(pairs, width=0.9, embed=0.35)
-        log(f"  {key} -> hood bridges: {len(pairs)}")
-    G = fuse_to_main([P["hood"], P["ext_hood_vent_inserts"], P["ext_hood_vent_louvers"]]
-                     + list(P["new_hinge_arms"]), bridges=bs, log=log, name="hood group")
+    G = fuse_to_main([P["hood"]] + list(P["new_hinge_arms"]), log=log, name="hood group")
     return G
 
 
@@ -580,10 +645,11 @@ def main():
                            pinion_hub_shaft_flat=0.12, hinge_pin_lug_radial=0.20,
                            hinge_capture_head_axial_each_side=0.10, hood_to_body_gap=0.24,
                            hinge_arm_to_base_pad=HINGE_PAD_CLEAR, latch_boss_to_post=0.55,
-                           wheel_to_arch_front=1.23, wheel_to_arch_rear=1.32,
+                           wheel_to_arch_front=0.55, wheel_to_arch_rear=0.55,
                            front_axle_sump_tunnel_radial=0.35, wheel_sweep_relief=0.32,
                            crown_pinion_min_tooth_gap=0.349),
         notes=["Single STL, 9 separate bodies in assembled position, one print job.",
+               "Pass 12 body + hood: outer shape rebuilt from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0). Glass, lamps, grille and trim are part of the shell.",
                "No physical print or physical test has been made.",
                "Calipers are omitted from the print-in-place model (cosmetic trim).",
                "3 mm coupling is fused to the driveshaft; rebuild with PIP_COUPLING=2mm or 4mm for other motor shafts."],
