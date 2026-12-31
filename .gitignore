@@ -1,0 +1,10 @@
+# Python and local toolchain
+.venv/
+.libs/
+.apt/
+.debs/
+__pycache__/
+*.pyc
+
+# Build scratch, raw exports and caches (large, regenerable)
+work/
