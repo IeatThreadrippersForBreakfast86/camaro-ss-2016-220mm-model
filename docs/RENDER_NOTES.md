@@ -1,5 +1,12 @@
 # Final render inspection notes
 
+> **Pass 11 (shape version 6) note:** all 17 `renders/01_…` to `17_…` images and the five
+> `print_in_place/pip_*.png` images were regenerated on 2026-12-31 from the shape version 6 STL
+> set (wide flat tail, wider roof and windshield, slim upper slot and wide lower grille with
+> horizontal slats, corner intakes, slim headlamps, wrap-around twin-LED tail lamps on a black
+> panel, plate recess, solid diffuser, quad exhaust tips) and viewed. The Pass 10 / Pass 9 notes
+> below are history.
+
 The 17 files `renders/01_…` to `17_…` were rendered at full size from the final STL set
 (shape version 5, Pass 10: 55-station blueprint body with crisp feature lines, new
 side glass, axles at X 42.0 / 171.3 mm, curved lattice grilles, corner-wrapping
@@ -45,7 +52,7 @@ What was checked and seen:
   base/arm/pin (old outboard Y = +/-26.55 mm design). Those parts are superseded by the
   inboard print-in-place hinge of Pass 8; the latch posts are current.
 - **16**: front wheel detail: bolder five split-Y-spoke rim, black tyre, rotor, red
-  caliper, rocking skirt stops before the arch and SS badge plate, amber side marker.
+  caliper, SS badge plate, amber side marker, rocker skirt stops before the arch.
 - **print_in_place/pip_*.png**: single-colour renders of the rebuilt one-piece STL
   (9 closed bodies): closed front three-quarter, hood-open print pose, open engine bay
   and hinge close-ups at 0 and 52 deg.

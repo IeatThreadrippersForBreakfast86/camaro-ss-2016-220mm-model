@@ -1,6 +1,19 @@
 # QA addendum — Pass 8: one-piece print-in-place model
 
-> **Pass 10 (shape version 5) update — current numbers.** The one-piece model was
+> **Pass 11 (shape version 6) update — current numbers.** The one-piece model was
+> rebuilt on 2026-12-31 from the shape version 6 STL set (wide flat tail, wider roof
+> and windshield, refitted trim): closed **220.00 × 89.4 × 61.6 mm**, hood-open 52°
+> **220.00 × 89.4 × 96.75 mm**, 9 closed watertight bodies, 47.83 MB, 956 622 faces,
+> **0.0 mm³** overlap in all 36 body pairs and 0.0 mm³ at all six sweep angles,
+> solid volume 136 170.3 mm³ (about 168.9 g PLA at 100 %), 56 weld bridges in the
+> static group, re-imported closed STL watertight (9 positive components, 0 cavity
+> shells). Hinge layout unchanged from Pass 10 (pivot X = 78.20 mm, Z = 44.55 mm,
+> |Y| = 21.80 mm; latch cup top Z 33.51 mm, hood magnet boss bottom Z 34.06 mm,
+> 0.55 mm magnet gap). No physical print has been made. The Pass 10 and Pass 8 text
+> below is kept as history; where it differs, this block and
+> `docs/PRINT_IN_PLACE_METRICS.json` apply.
+>
+> **Pass 10 (shape version 5) update — earlier numbers.** The one-piece model was
 > rebuilt on 2026-12-31 from the shape version 5 STL set: closed **220.00 × 89.2 ×
 > 61.6 mm**, hood-open 52° **220.00 × 89.2 × 96.2 mm**, 9 closed bodies, 38.2 MB,
 > 763 320 faces, worst pair overlap **0.0176 mm³** (static × hood, the same at all
