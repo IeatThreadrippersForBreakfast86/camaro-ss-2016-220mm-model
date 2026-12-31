@@ -1,0 +1,98 @@
+{
+  "assembly_bounds": {
+    "min": [
+      0.0,
+      -44.72,
+      -0.0
+    ],
+    "max": [
+      220.0,
+      44.72,
+      62.71
+    ],
+    "length": 220.0,
+    "width": 89.44,
+    "height": 62.71
+  },
+  "wheel_extents": {
+    "min": [
+      27.88,
+      -41.93,
+      -0.0
+    ],
+    "max": [
+      189.33,
+      41.93,
+      32.24
+    ]
+  },
+  "wheelbase": 129.3,
+  "track_front": 72.2,
+  "track_rear": 71.1,
+  "tire_diameter_front": 32.24,
+  "tire_diameter_rear": 32.06,
+  "hood_engine_clearance_mm": 1.08,
+  "hood_engine_worst_point": [
+    18.0,
+    2.4,
+    32.93
+  ],
+  "hood_engine_worst_part": "engine_intake.stl",
+  "hood_bay_details_clearance_mm": 0.54,
+  "hood_bay_worst_point": [
+    41.5,
+    -25.0,
+    36.58
+  ],
+  "hood_bay_worst_part": "engine_bay_details.stl",
+  "clearances": {
+    "hood_to_body_gap_mm": 0.24,
+    "axle_to_pan_bearing_radial_mm": 0.2,
+    "wheel_hub_to_axle_radial_mm": 0.2,
+    "wheel_hub_to_axle_flat_mm": 0.2,
+    "crown_hub_to_axle_radial_mm": 0.15,
+    "crown_hub_to_axle_flat_mm": 0.15,
+    "driveshaft_to_bearings_radial_mm": 0.2,
+    "driveshaft_to_coupling_bore_radial_mm": 0.2,
+    "driveshaft_to_pinion_bore_radial_mm": 0.18,
+    "hinge_pin_to_lug_and_arm_radial_mm": 0.28,
+    "hinge_arm_to_base_lug_axial_each_side_mm": 0.25,
+    "pinion_module_mm": 0.373,
+    "crown_pinion_ratio": "24:10 (2.4:1)",
+    "gear_mesh_worst_overlap_mm3_r3": 0.0,
+    "tire_to_arch_static_mm": {
+      "front": 1.53,
+      "rear": 1.62
+    },
+    "gear_phases": {
+      "crown_phase_deg": 0.0,
+      "pinion_phase_deg": 0.0,
+      "mesh_worst_overlap_mm3": 0.0,
+      "pinion_rotation_sign": -1.0
+    }
+  },
+  "stl_summary": {
+    "files": 79,
+    "ok": 77,
+    "repaired": 1,
+    "issues": 0,
+    "reference": 1,
+    "manifold_prepass": 14
+  },
+  "group_volume_mm3": {
+    "01_body_shell": 67624.5,
+    "02_exterior_trim": 10985.8,
+    "03_engine_bay": 18730.9,
+    "04_chassis_drivetrain": 23550.5,
+    "05_wheels": 12611.9,
+    "06_hood_hinges_latch": 587.0
+  },
+  "est_solid_pla_mass_g": {
+    "01_body_shell": 83.9,
+    "02_exterior_trim": 13.6,
+    "03_engine_bay": 23.2,
+    "04_chassis_drivetrain": 29.2,
+    "05_wheels": 15.6,
+    "06_hood_hinges_latch": 0.7
+  }
+}
