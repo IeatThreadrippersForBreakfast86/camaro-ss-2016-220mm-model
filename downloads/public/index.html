@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2016 Camaro SS 220 mm - print-in-place STL + RC hatch (Pass 13)</title>
+<title>2016 Camaro SS 220 mm - print-in-place STL + RC hatch (Pass 14)</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #f7f7f8; }
   h1 { font-size: 1.5rem; }
@@ -17,44 +17,53 @@
 </style>
 </head>
 <body>
-<h1>2016 Camaro SS - 220 mm - one-piece print-in-place model - Pass 13</h1>
-<p>One STL file, 9 closed bodies already in working positions, plus a separate snap-in hatch cover for the RC electronics compartment. Each car download is a ZIP archive (25.07 MB / 25.09 MB) with one STL inside (59.18 MB, Pass 13, 2026-12-31). Unzip it, then slice the STL. The outer shape comes from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0); this adapted model stays GPL-3.0.</p>
+<h1>2016 Camaro SS - 220 mm - one-piece print-in-place model - Pass 14</h1>
+<p>One STL file, 9 closed bodies already in working positions, plus a separate snap-in hatch cover for the RC electronics compartment. Each car download is a ZIP archive (24.68 MB / 24.70 MB) with one STL inside (58.35 MB, Pass 14, 2027-01-01). Unzip it, then slice the STL. The outer shape comes from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0); this adapted model stays GPL-3.0.</p>
 <div class="card">
   <h2>Recommended: hood open 52&deg; (print pose)</h2>
   <p class="meta"><code>camaro_ss_2016_print_in_place_hood_open.stl</code> - 220.00 &times; 87.90 &times; 79.87 mm. The open engine bay lets you remove supports.</p>
-  <p><a class="dl" href="camaro_ss_2016_print_in_place_hood_open.zip" download>Download hood-open STL (ZIP, 25.09 MB)</a></p>
+  <p><a class="dl" href="camaro_ss_2016_print_in_place_hood_open.zip" download>Download hood-open STL (ZIP, 24.70 MB)</a></p>
 </div>
 <div class="card">
   <h2>Hood closed</h2>
   <p class="meta"><code>camaro_ss_2016_print_in_place.stl</code> - 220.00 &times; 87.90 &times; 55.03 mm.</p>
-  <p><a class="dl" href="camaro_ss_2016_print_in_place.zip" download>Download closed-hood STL (ZIP, 25.07 MB)</a></p>
+  <p><a class="dl" href="camaro_ss_2016_print_in_place.zip" download>Download closed-hood STL (ZIP, 24.68 MB)</a></p>
 </div>
 <div class="card ok">
-  <h2>Separate part: snap-in hatch cover</h2>
-  <p class="meta"><code>electronics_hatch_cover.stl</code> - 27.3 &times; 44.8 &times; 14.45 mm, 116 faces, 4.6 cm&sup3;, watertight. Print it flat on its outer face (plate down, plug and arms up). Two cantilever arms (0.9 &times; 7 mm, 3.2 N estimated for the pair) snap into the bay floor ledge; two fixed toes slide into grooves in the frame pad. Not print-in-place: it is a separate print.</p>
+  <h2>Separate part: snap-in hatch cover (Pass 14)</h2>
+  <p class="meta"><code>electronics_hatch_cover.stl</code> - 25.1 &times; 57.6 &times; 11.05 mm, 116 faces, 6.3 cm&sup3;, watertight. Print it flat on its outer face (plate down, plug and arms up). Two cantilever arms (0.7 &times; 7 mm, 8.77 mm flex, 4.0 N estimated for the pair) snap over the Z 8.0 ledge; two fixed toes slide into grooves in the frame pad. Not print-in-place: it is a separate print.</p>
   <p><a class="dl" href="electronics_hatch_cover.zip" download>Download hatch cover STL (ZIP, 1 KB)</a></p>
-  <img src="pass13_hatch_cover_top.png" alt="Hatch cover inner face: plug, two snap arms and two toes">
-  <img src="pass13_hatch_cover_bottom.png" alt="Hatch cover outer face: plain plate">
+  <img src="pass14_hatch_cover_top.png" alt="Hatch cover inner face: plug, two snap arms and two toes">
+  <img src="pass14_hatch_cover_bottom.png" alt="Hatch cover outer face: plain plate">
 </div>
 <div class="card ok">
-  <h2>Pass 13: motor tunnel open from the bottom</h2>
-  <p class="meta">The tunnel now cuts through the shell floor and the full cradle front wall: X 84.9 - 122.2 mm, Y -4.45 - 7.95 mm, Z -0.5 - 27.2 mm. The N20 motor goes in from below, then slides +7 mm along X so its shaft enters the 3 mm coupling bore. Checked in CAD: 360 rays up the tunnel footprint hit 0 static below Z 27.18; the N20 reference envelope (3000 surface points) has 0 points inside the static at the installed pose, at slide -2/-4/-6 mm, at the start pose -7 mm and at five raise poses.</p>
-  <img src="pass13_tunnel.png" alt="Tunnel opening seen from below with the N20 reference envelope inside">
-  <img src="pass13_bottom.png" alt="Whole underside with the tunnel opening and the red hatch cover fitted">
-  <img src="pass13_bottom_rear34.png" alt="Rear underside three-quarter view with the fitted hatch cover">
+  <h2>Pass 14: full-size ESP32-DevKitC V4 and 9 V battery pass through the hatch</h2>
+  <p class="meta">The underside hatch opening is now <strong>22.0 &times; 56.0 mm</strong> at X 186.0 - 208.0, Y &plusmn;28.0 (Pass 13 was 22.5 &times; 42.0 mm), behind the rear wheels in a frame pad X 184 - 211, Y &plusmn;30, Z 0.15 - 6.2, with a flat seat, finger notch and toe grooves. The bay floor is lowered to Z 8.0 and the bay has a flat ceiling at Z 38.6 (30.6 mm clear height); the ESP32 shelf is widened to Y &plusmn;28.4 and shortened to X 130.0 - 177.5 (top Z 26.8, 17.3 mm roof room) so the bay and tray form one slide corridor.</p>
+  <p class="meta"><strong>Checked pass-through paths (CAD, cover removed for insertion):</strong> the full-size ESP32-DevKitC V4 envelope (54.4 &times; 27.9 &times; 11.0 mm) enters upright through the hatch, turns 90&deg; about Y inside the bay (turn envelope X 178.15 - 208.15, Y &plusmn;27.2, Z 8.30 - 38.30; margins 0.55 mm front/rear, 0.80 mm sides, 0.30 mm floor/ceiling), lifts flat and slides onto the shelf at X 132.0 - 159.9. The 9 V PP3 on its long edge (17.5 &times; 48.5 &times; 26.5 mm) enters upright through the same hatch and sits on the bay floor at Z 8.0 - 34.5. All five swept motion envelopes have <strong>0.0 mm&sup3; overlap</strong> with the static and all moving bodies (build and independent check); 29 ESP32 poses and 8 battery poses: 0 blocked; hatch shaft grid 0 / 6720 blocked; bay 4620 / 4620, tray 3472 / 3472, turn room 3887 / 3887 and slide corridor 3410 / 3410 points free. Stored boxes vs static and fitted cover: 0.0 mm&sup3;. Fitted cover vs static: 0.0 mm&sup3;, closest gap 0.020 mm.</p>
+  <img src="pass14_bottom.png" alt="Whole underside with the tunnel opening and the red Pass 14 hatch cover fitted">
+  <img src="pass14_bottom_rear34.png" alt="Rear underside three-quarter view with the wider red hatch cover fitted">
+  <img src="pass14_hatch_closed.png" alt="Close-up of the snap-in hatch cover fitted in the rear frame pad">
+  <img src="pass14_cut_side.png" alt="Cutaway side view: green ESP32 mock on the shelf over the driveshaft, blue 9 V mock on the lowered bay floor">
+  <img src="pass14_cut_detail.png" alt="Cutaway detail: shortened shelf, legs, driveshaft, crown gear and taller battery bay">
+  <img src="pass14_cut_rear34.png" alt="Cutaway rear three-quarter view of the compartment">
+  <img src="pass14_cut_compartment.png" alt="Close-up of the taller battery bay and the 9 V mock on the bay floor">
+  <p class="meta"><strong>Insertion sequence — ESP32-DevKitC V4 (green)</strong></p>
+  <img src="pass14_insert_1.png" alt="1: ESP32 mock entering upright through the underside hatch">
+  <img src="pass14_insert_2.png" alt="2: ESP32 mock upright inside the tall bay">
+  <img src="pass14_insert_3.png" alt="3: ESP32 mock turned 45 degrees inside the bay">
+  <img src="pass14_insert_4.png" alt="4: ESP32 mock lifted flat inside the bay">
+  <img src="pass14_insert_5.png" alt="5: ESP32 mock stored flat on the shelf; 9 V mock on the bay floor">
+  <p class="meta"><strong>Insertion sequence — 9 V PP3 battery (blue)</strong></p>
+  <img src="pass14_battery_1.png" alt="9 V mock entering upright through the underside hatch">
+  <img src="pass14_battery_2.png" alt="9 V mock stored on the bay floor with the ESP32 mock on the shelf">
 </div>
 <div class="card ok">
-  <h2>Pass 13: electronics compartment behind the snap-in door</h2>
-  <p class="meta">Opening 22.5 &times; 42.0 mm through the rear floor, with a fused frame pad (X 176 - 206, Y &plusmn;24, Z 0.15 - 4.8), flat seat and finger notch. Inside: an ESP32 tray over the driveshaft (shelf X 130 - 190, Y &plusmn;25.5, top Z 26.8; roof 42.4 - 53.5, min height 15.6 mm) and a battery bay behind the rear axle (X 190.8 - 208.5, Y &plusmn;24.8, floor Z 11.4, flat ceiling Z 38.6, min height 27.4 mm). Fit boxes in CAD: ESP32-DevKitC V4 envelope 54.4 &times; 27.9 &times; 11.0 mm on the shelf and 9 V PP3 on edge 17.5 &times; 48.5 &times; 26.5 mm in the bay, both with 0.0 mm&sup3; overlap against the static and against the fitted cover. The fitted cover overlaps the static by 0.0 mm&sup3; (closest gap 0.02 mm).</p>
-  <p class="meta"><strong>Limit:</strong> the fit boxes prove the room, not the insertion path. The door opening (22.5 &times; 42 mm) is smaller than the 54.4 &times; 27.9 mm board and the 17.5 &times; 48.5 mm battery footprint, and the bay is too low to turn a 54 mm long part after passing it edge-on. Through this door you can reach small boards and packs; the full-size DevKitC V4 on the tray or the 9 V on edge is not shown as a collision-free path.</p>
-  <img src="pass13_hatch_closed.png" alt="Close-up of the snap-in hatch cover fitted in the rear frame pad">
-  <img src="pass13_cut_side.png" alt="Cutaway side view: green ESP32 mock on the shelf over the orange driveshaft, blue 9 V mock in the rear bay">
-  <img src="pass13_cut_detail.png" alt="Cutaway detail: shelf, legs, driveshaft, crown gear and battery bay">
-  <img src="pass13_cut_rear34.png" alt="Cutaway rear three-quarter view of the compartment">
-  <img src="pass13_cut_compartment.png" alt="Close-up of the battery bay with the 9 V mock on the bay floor">
+  <h2>Pass 13: motor tunnel open from the bottom (kept)</h2>
+  <p class="meta">The tunnel cuts through the shell floor and the full cradle front wall: X 84.9 - 122.2 mm, Y -4.45 - 7.95 mm, Z -0.5 - 27.2 mm. The N20 motor goes in from below, then slides +7 mm along X so its shaft enters the 3 mm coupling bore. Checked in CAD: 360 rays up the tunnel footprint hit 0 static below Z 27.18; the N20 reference envelope (3000 surface points) has 0 points inside the static at the installed, slide and start poses.</p>
+  <img src="pass14_tunnel.png" alt="Tunnel opening seen from below with the N20 reference envelope inside">
 </div>
 <div class="card warn">
-  <p><strong>Read before printing.</strong> No physical print has been made. The model is checked in CAD only: 9 closed bodies in each STL, worst pair overlap 0.0 mm&sup3; in all 36 pairs, hood swing 0-52&deg; adds 0.0 mm&sup3;, and the STL files re-import watertight (9 shells each, 1,183,596 faces). Solid volume 129,589.5 mm&sup3; (about 160.7 g PLA) plus the 4.6 cm&sup3; cover. The snap force and the insertion paths are not physically tested. The horizontal axles and driveshaft inside the fused body are the main FDM risk, because supports cannot be removed there. Print at your own risk and check the guide on GitHub: <a href="https://github.com/IeatThreadrippersForBreakfast86/camaro-ss-2016-220mm-model/blob/main/docs/PRINT_IN_PLACE.md">docs/PRINT_IN_PLACE.md</a> and <a href="https://github.com/IeatThreadrippersForBreakfast86/camaro-ss-2016-220mm-model/blob/main/docs/PASS_13_UPDATE.md">docs/PASS_13_UPDATE.md</a>.</p>
+  <p><strong>Read before printing.</strong> No physical print has been made. The model is checked in CAD only: 9 closed bodies in each STL, worst pair overlap 0.0 mm&sup3; in all 36 pairs, hood swing 0-52&deg; adds 0.0 mm&sup3;, and the STL files re-import watertight (9 shells each, 1,167,050 faces). Solid volume 126,580.3 mm&sup3; (about 157.0 g PLA) plus the 6.3 cm&sup3; cover. The 0.30 mm turn clearance and 0.020 mm cover gap are nominal CAD values; printed tolerance is not tested. The horizontal axles and driveshaft inside the fused body are the main FDM risk, because supports cannot be removed there. Print at your own risk and check the guide on GitHub: <a href="https://github.com/IeatThreadrippersForBreakfast86/camaro-ss-2016-220mm-model/blob/main/docs/PRINT_IN_PLACE.md">docs/PRINT_IN_PLACE.md</a> and <a href="https://github.com/IeatThreadrippersForBreakfast86/camaro-ss-2016-220mm-model/blob/main/docs/PASS_14_UPDATE.md">docs/PASS_14_UPDATE.md</a>.</p>
   <p class="meta">Not affiliated with General Motors. Unofficial fan-made model. Contains work derived from FGMEMBERS/CamaroSS16 (GPL-3.0).</p>
 </div>
 </body>
