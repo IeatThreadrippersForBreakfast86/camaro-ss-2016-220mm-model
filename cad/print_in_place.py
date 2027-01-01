@@ -16,9 +16,14 @@ Every moving group is separated from the others by its designed FDM clearance
 parts that were glued in the multi-part kit (trim, hinge pads, pins, gear hubs)
 become one connected printed solid.  Clearance reliefs are cut where the
 multi-part model had unintended overlaps (hinge arm vs cowl, hinge arm/pin vs
-raised hinge pad, hood magnet bosses vs latch posts).  A bottom access tunnel
-is cut through pan + cradle so a real N20 motor can still be pushed in from
-below and hot-glued to the cradle after printing.
+raised hinge pad, hood magnet bosses vs latch posts).  Pass 13 cuts the bottom
+motor tunnel through the underfloor, pan and cradle (X 85.2 - 122.2, Y -4.45 -
+7.95) so a real N20 motor can be pushed in from below and hot-glued to the
+cradle after printing.  The same pass adds a rear electronics compartment
+(ESP32 tray over the driveshaft + 9 V battery bay behind the rear axle) that is
+closed by a separately printed snap-in hatch cover
+(``electronics_hatch_cover.stl``): the fitted cover plugs into an opening in a
+fused hatch frame pad on the underside of the rear floor.
 
 Two single-file variants are written to ``print_in_place/``:
 
@@ -64,7 +69,30 @@ MAG_X, MAG_Y = 18.5, 19.5
 HINGE_PAD_CLEAR = 0.20          # gap under the swinging arm barrel
 WELD_W = 0.90                   # weld bridge square section
 WELD_EMBED = 0.35               # how far each bridge end enters its part
-MOTOR_TUNNEL = (93.95, 120.20, -4.45, 7.95, 6.60, 16.75)
+MOTOR_TUNNEL = (84.90, 122.20, -4.45, 7.95, -0.50, 27.20)   # Pass 13: through the shell floor + cradle end wall
+
+# ---- Pass 13: electronics compartment + snap-in hatch (underside, rear) ----
+HATCH_PAD = (176.0, 206.0, -24.0, 24.0, 0.15, 4.80)     # frame pad fused to the floor
+HATCH_SEAT = (177.5, 204.0, -22.5, 22.5, -0.50, 2.55)   # recess for the cover plate
+HATCH_NOTCH = (175.0, 178.5, -4.0, 4.0, -0.50, 1.45)    # finger notch in front of the cover
+HATCH_OPEN = (180.0, 202.5, -21.0, 21.0)                # door opening through floor + pan (22.5 x 42)
+BAY_PLATE = (177.6, 211.0, -25.0, 25.0, 8.60, 11.40)   # flat bay floor plate (latch ledge at Z 11.40)
+SHELF = (130.0, 190.0, -25.5, 25.5, 25.40, 26.80)       # ESP32 tray floor over the driveshaft
+SHELF_LEGS = [(148.0, 151.0, 16.0, 20.0), (148.0, 151.0, -20.0, -16.0)]
+LEG_Z0 = 8.80
+TRAY_CUT = (130.0, 190.0, -21.0, 21.0, 25.30, 40.00)    # clear room over the driveshaft
+BAY_CUTS = [(190.8, 194.0, -24.8, 24.8, 11.30, 36.00),  # rear bay: narrow front part
+            (194.0, 208.5, -29.0, 29.0, 11.30, 34.50),  # rear bay: wide part
+            (193.0, 208.5, -24.6, 24.6, 36.90, 38.60)]  # roof relief above the battery top
+HATCH_ARM_X = 180.4              # outer face of the two front snap arms (0.4 mm inside the opening)
+HATCH_ARM_SPAN = [(8.5, 15.5), (-15.5, -8.5)]   # two 7 mm arms on the front (-X) edge
+HATCH_TOE = (203.4, 204.9, 0.60, 1.50)          # two fixed toes on the rear (+X) edge
+HATCH_TOE_SPAN = [(8.7, 15.3), (-15.3, -8.7)]
+HATCH_GROOVE = (202.9, 205.2, 0.55, 1.55)       # toe slots cut in the pad rear rim
+HATCH_GROOVE_SPAN = [(8.6, 15.4), (-15.4, -8.6)]
+HATCH_COVER_PLATE = (177.6, 203.9, -22.4, 22.4, 0.15, 2.53)
+HATCH_COVER_PLUG = (182.6, 199.9, -20.7, 20.7, 2.43, 4.70)
+
 LATCH_TRIM_Z = 33.75            # hood boss bottom is 34.30 -> 0.55 mm gap at magnet centre, clears sloping hood underside by 0.20 mm
 COUPLING = os.environ.get("PIP_COUPLING", "3mm")   # 2mm / 3mm / 4mm motor-shaft bore
 
@@ -186,6 +214,73 @@ def cyl_y_mesh(x, z, r, y0, y1, sections=72):
     c.apply_transform(rot("x", 90))
     c.apply_translation([float(x), (float(y0) + float(y1)) / 2.0, float(z)])
     return c
+
+
+def prism_xz(poly, y0, y1):
+    """Extrude an (X, Z) polygon along Y from y0 to y1."""
+    from shapely.geometry import Polygon
+    p = Polygon([(x, -z) for x, z in poly])
+    assert p.is_valid and p.area > 0
+    m = trimesh.creation.extrude_polygon(p, height=float(y1 - y0))
+    m.apply_transform(rot("x", -90))          # (x, y, z) -> (x, z, -y)
+    m.apply_translation([0.0, float(y0), 0.0])
+    return m
+
+
+def hatch_additions():
+    """Pass 13 fused additions: hatch frame pad, bay floor plate, ESP32 shelf + 2 legs."""
+    pad = boxm(*HATCH_PAD)
+    plate = boxm(*BAY_PLATE)
+    shelf = boxm(*SHELF)
+    legs = [boxm(x0, x1, y0, y1, LEG_Z0, SHELF[5] - 0.6) for (x0, x1, y0, y1) in SHELF_LEGS]
+    return pad, plate, shelf, legs
+
+
+def hatch_cutters():
+    """Pass 13 cutters: room cuts (before the additions), door shaft + seat + finger notch (after)."""
+    rooms = [boxm(*TRAY_CUT)] + [boxm(*b) for b in BAY_CUTS]
+    shafts = [boxm(HATCH_OPEN[0], HATCH_OPEN[1], HATCH_OPEN[2], HATCH_OPEN[3], -0.5, 11.70)]
+    trim = [boxm(*HATCH_SEAT), boxm(*HATCH_NOTCH)]
+    for (y0, y1) in HATCH_GROOVE_SPAN:
+        trim.append(boxm(HATCH_GROOVE[0], HATCH_GROOVE[1], y0, y1, HATCH_GROOVE[2], HATCH_GROOVE[3]))
+    return rooms, shafts, trim
+
+
+def snap_arm(face_x, y0, y1):
+    """Front cantilever snap arm (0.9 x 7 mm, 12.2 mm flex) with a barb that hooks over the
+    bay floor ledge at Z 11.40: 45-55 deg lead-in ramp on top, 31 deg release ramp below."""
+    arm = boxm(face_x, face_x + 0.9, y0, y1, HATCH_COVER_PLATE[5] - 0.10, 14.60)
+    xt = face_x - 1.3
+    zb0 = 11.174            # barb underside at the arm face; 11.42 at the opening edge (0.02 above ledge)
+    poly = [(face_x, zb0), (xt, zb0 + 0.8), (xt, zb0 + 1.6), (face_x, 14.60),
+            (face_x + 0.6, 14.60), (face_x + 0.6, zb0)]
+    return [arm, prism_xz(poly, y0, y1)]
+
+
+def build_hatch_cover():
+    """Pass 13 separately printed snap-in hatch cover (vehicle coordinates, fitted pose):
+    plate + plug, two front snap arms (hook the ledge at Z 11.40) and two rear fixed toes
+    that slide into grooves in the frame pad rim."""
+    plate = boxm(*HATCH_COVER_PLATE)
+    plug = boxm(*HATCH_COVER_PLUG)
+    arms = []
+    for (y0, y1) in HATCH_ARM_SPAN:
+        arms += snap_arm(HATCH_ARM_X, y0, y1)
+    toes = [boxm(HATCH_TOE[0], HATCH_TOE[1], y0, y1, HATCH_TOE[2], HATCH_TOE[3]) for (y0, y1) in HATCH_TOE_SPAN]
+    cover = union([plate, plug] + arms + toes)
+    cs = comps_positive(cover)
+    assert len(cs) == 1, f"hatch cover has {len(cs)} components"
+    assert cs[0].is_watertight, "hatch cover is not watertight"
+    return cs[0]
+
+
+def inside_count(solid, pts):
+    """Number of points inside a watertight solid (ray parity along +Z)."""
+    pts = np.asarray(pts, float)
+    D = np.tile([0.0, 0.0, 1.0], (len(pts), 1))
+    loc, ir, _ = solid.ray.intersects_location(pts, D, multiple_hits=True)
+    cnt = np.bincount(ir, minlength=len(pts))
+    return int((cnt % 2 == 1).sum())
 
 
 def save_groups(groups, log=log):
@@ -460,7 +555,14 @@ def build_static(P, log=log):
         ms.extend(v if isinstance(v, (list, tuple)) else [v])
     U = union(ms)
     log(f"  raw static union {len(keys)} parts -> {len(U.faces)} faces, {len(comps_positive(U))} positive comps, {time.time()-t:.1f}s")
-    cutters = [boxm(*MOTOR_TUNNEL)]
+    # Pass 13: carve the electronics rooms (interior fins), fuse the hatch frame pad, bay floor
+    # plate and ESP32 shelf + legs, then cut the door opening / motor tunnel with the rest.
+    rooms, shafts, trim = hatch_cutters()
+    U = diff(U, rooms)
+    pad, plate, shelf, legs = hatch_additions()
+    U = union([U, pad, plate, shelf] + legs)
+    log(f"  hatch + compartment additions -> {len(U.faces)} faces, {time.time()-t:.1f}s")
+    cutters = [boxm(*MOTOR_TUNNEL)] + shafts + trim
     for sgn in (1, -1):
         cutters.append(boxm(16.0, 21.0, sgn * 16.8, sgn * 22.2, LATCH_TRIM_Z, 36.0))
     # front axle clearance tunnel through the static engine sump (0.35 mm radial clearance)
@@ -474,8 +576,9 @@ def build_static(P, log=log):
         cutters.append(cyl_y_mesh(FRONT_AXLE_X, TIRE_R_FRONT, TIRE_R_FRONT + 0.55, sgn * 30.10, sgn * 47.0))
         cutters.append(cyl_y_mesh(REAR_AXLE_X, TIRE_R_REAR, TIRE_R_REAR + 0.55, sgn * 28.90, sgn * 47.0))
     U = diff(U, cutters)
-    log(f"  relief cuts (motor tunnel, latch posts, axle tunnel, wheel sweeps) -> {len(comps_positive(U))} positive comps")
-    U = connect_static(U, protect=P.get("clip_blockers", []), log=log)
+    log(f"  relief cuts (motor tunnel, hatch opening, latch posts, axle tunnel, wheel sweeps) -> {len(comps_positive(U))} positive comps")
+    protect = list(P.get("clip_blockers", [])) + rooms + shafts + trim + [boxm(*MOTOR_TUNNEL)]
+    U = connect_static(U, protect=protect, log=log)
     # re-cut the cowl hinge channels after bridging: removes bridge material from the hinge sweep zone
     U = diff(U, P.get("hinge_cutters", []))
     assert U.is_watertight, "static union is not watertight"
@@ -590,6 +693,36 @@ def main():
     d2 = cKDTree(crown.vertices).query(pinion.vertices)[0].min()
     gear_gap = float(min(d1, d2))
 
+    # ---- Pass 13: electronics compartment, snap-in hatch cover and fit checks ----
+    cover = build_hatch_cover()
+    cover_path = os.path.join(OUT, "electronics_hatch_cover.stl")
+    cover.export(cover_path)
+    log(f"wrote {os.path.relpath(cover_path, ROOT)}  vol {cover.volume:.0f} mm3 faces {len(cover.faces)}")
+    cov_ov, _ = inter_vol(cover, static)
+    # fit boxes: ESP32-DevKitC V4 (54.4 x 27.9 x 11) on the shelf; 9 V PP3 (17.5 x 48.5 x 26.5 on edge) in the bay
+    esp32 = boxm(132.0, 186.4, -13.95, 13.95, SHELF[5], SHELF[5] + 11.0)
+    bat9v = boxm(190.9, 208.4, -24.25, 24.25, BAY_PLATE[5], BAY_PLATE[5] + 26.5)
+    esp_ov, _ = inter_vol(esp32, static)
+    bat_ov, _ = inter_vol(bat9v, static)
+    esp_cov_ov, _ = inter_vol(esp32, cover)
+    bat_cov_ov, _ = inter_vol(bat9v, cover)
+    # motor tunnel: no static below the tunnel top inside the tunnel footprint
+    tr = np.array([[x, y, 0.30] for x in np.linspace(MOTOR_TUNNEL[0] + 0.3, MOTOR_TUNNEL[1] - 0.3, 20)
+                   for y in np.linspace(MOTOR_TUNNEL[2] + 0.3, MOTOR_TUNNEL[3] - 0.3, 8)])
+    loc, ir, _ = static.ray.intersects_location(tr, np.tile([0.0, 0.0, 1.0], (len(tr), 1)), multiple_hits=True)
+    tun_block = int(sum(1 for p in loc if p[2] < MOTOR_TUNNEL[5] - 0.05))
+    # N20 reference envelope: insertion path poses (surface samples inside the static)
+    ref = trimesh.load(os.path.join(STL, "00_reference_not_printed",
+                                    "N20_motor_REFERENCE_NOT_PRINTED.stl"), force="mesh", process=True)
+    pts = np.array(ref.sample(1500), float)
+    n20_inside = {}
+    for k, dx in (("installed", 0.0), ("slide_4", -1.0), ("slide_3", -3.0),
+                  ("slide_2", -5.0), ("start", -7.0)):
+        n20_inside[k] = inside_count(static, pts + np.array([dx, 0.0, 0.0]))
+    log("  hatch/compartment checks: cover-static overlap %.4f mm3, ESP32 box overlap %.4f, "
+        "9V box overlap %.4f, tunnel blocked rays %d, N20 ref inside static %s" % (
+            cov_ov, esp_ov, bat_ov, tun_block, n20_inside))
+
     # assembled closed + hood-open variants
     for variant, M in (("camaro_ss_2016_print_in_place", np.eye(4)),
                        ("camaro_ss_2016_print_in_place_hood_open", open_matrix())):
@@ -648,7 +781,30 @@ def main():
                            wheel_to_arch_front=0.55, wheel_to_arch_rear=0.55,
                            front_axle_sump_tunnel_radial=0.35, wheel_sweep_relief=0.32,
                            crown_pinion_min_tooth_gap=0.349),
+        hatch_compartment=dict(
+            door_opening_mm=[round(HATCH_OPEN[1] - HATCH_OPEN[0], 2), round(HATCH_OPEN[3] - HATCH_OPEN[2], 2)],
+            door_opening_x=list(HATCH_OPEN[:2]), door_opening_y=list(HATCH_OPEN[2:]),
+            frame_pad_bounds=dict(min=[HATCH_PAD[0], HATCH_PAD[2], HATCH_PAD[4]],
+                                  max=[HATCH_PAD[1], HATCH_PAD[3], HATCH_PAD[5]]),
+            cover_stl="print_in_place/electronics_hatch_cover.stl",
+            cover_volume_mm3=round(float(cover.volume), 1),
+            cover_faces=int(len(cover.faces)),
+            cover_bounds_mm=dict(min=[round(float(v), 2) for v in cover.bounds[0]],
+                                 max=[round(float(v), 2) for v in cover.bounds[1]]),
+            cover_watertight=bool(cover.is_watertight),
+            cover_static_overlap_mm3=round(cov_ov, 4),
+            esp32_tray=dict(x=list(SHELF[:2]), y=list(SHELF[2:4]), shelf_z=list(SHELF[4:6]),
+                            fit_box_mm=[54.4, 27.9, 11.0], fit_box_overlap_mm3=round(esp_ov, 4),
+                            fit_box_cover_overlap_mm3=round(esp_cov_ov, 4)),
+            battery_bay=dict(x=[BAY_CUTS[0][0], BAY_CUTS[1][1]], y=[BAY_CUTS[0][2], BAY_CUTS[0][3]],
+                             floor_z=BAY_PLATE[5], fit_9v_on_edge_mm=[17.5, 48.5, 26.5],
+                             fit_9v_overlap_mm3=round(bat_ov, 4),
+                             fit_9v_cover_overlap_mm3=round(bat_cov_ov, 4)),
+            motor_tunnel=dict(bounds=list(MOTOR_TUNNEL), tun_blocked_rays_below_top=tun_block,
+                              n20_ref_inside_points=n20_inside),
+        ),
         notes=["Single STL, 9 separate bodies in assembled position, one print job.",
+               "Pass 13: motor tunnel cut through the shell floor and the cradle end wall (X 84.9-122.2, Y -4.45-7.95, Z -0.5-27.2); electronics compartment (ESP32 tray over the driveshaft + rear battery bay) closed by a separately printed snap-in hatch cover (print_in_place/electronics_hatch_cover.stl).",
                "Pass 12 body + hood: outer shape rebuilt from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0). Glass, lamps, grille and trim are part of the shell.",
                "No physical print or physical test has been made.",
                "Calipers are omitted from the print-in-place model (cosmetic trim).",
