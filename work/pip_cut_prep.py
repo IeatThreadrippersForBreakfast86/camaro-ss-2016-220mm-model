@@ -39,6 +39,8 @@ for w in ("wheel_FL", "wheel_RL"):
     m = trimesh.load(os.path.join(SRC, w + ".stl"), force="mesh", process=True)
     m.export(os.path.join(DST, w + "_cut.stl"))
     print("%-28s copied whole faces %d" % (w + "_cut", len(m.faces)))
+for w in ("wheel_FL", "wheel_RL"):
+    pass
 m = trimesh.load(os.path.join(SRC, "driveshaft_pinion_coupling.stl"), force="mesh", process=True)
 m.export(os.path.join(DST, "driveshaft.stl"))
 print("driveshaft whole: faces %d bounds %s %s" % (len(m.faces), np.round(m.bounds[0], 1).tolist(), np.round(m.bounds[1], 1).tolist()))
