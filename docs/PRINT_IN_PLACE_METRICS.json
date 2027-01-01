@@ -30,17 +30,17 @@
   "height": 79.87
  },
  "coupling_variant": "3mm",
- "total_solid_volume_mm3": 129589.5,
- "solid_pla_mass_estimate_g": 160.7,
+ "total_solid_volume_mm3": 126580.3,
+ "solid_pla_mass_estimate_g": 157.0,
  "stl_sizes_bytes": {
-  "camaro_ss_2016_print_in_place.stl": 59179884,
-  "camaro_ss_2016_print_in_place_hood_open.stl": 59179884,
+  "camaro_ss_2016_print_in_place.stl": 58352584,
+  "camaro_ss_2016_print_in_place_hood_open.stl": 58352584,
   "electronics_hatch_cover.stl": 5884
  },
  "groups": {
   "static": {
-   "volume_mm3": 99925.76,
-   "faces": 722418,
+   "volume_mm3": 96916.63,
+   "faces": 705872,
    "bounds_min": [
     0.0,
     -43.95,
@@ -220,7 +220,7 @@
   "components": 9,
   "positive_components": 9,
   "cavity_shells": 0,
-  "faces": 1183596
+  "faces": 1167050
  },
  "clearances_mm": {
   "wheel_hub_axle_radial": 0.2,
@@ -241,42 +241,42 @@
  },
  "hatch_compartment": {
   "door_opening_mm": [
-   22.5,
-   42.0
+   22.0,
+   56.0
   ],
   "door_opening_x": [
-   180.0,
-   202.5
+   186.0,
+   208.0
   ],
   "door_opening_y": [
-   -21.0,
-   21.0
+   -28.0,
+   28.0
   ],
   "frame_pad_bounds": {
    "min": [
-    176.0,
-    -24.0,
+    184.0,
+    -30.0,
     0.15
    ],
    "max": [
-    206.0,
-    24.0,
-    4.8
+    211.0,
+    30.0,
+    6.2
    ]
   },
   "cover_stl": "print_in_place/electronics_hatch_cover.stl",
-  "cover_volume_mm3": 4560.8,
+  "cover_volume_mm3": 6253.4,
   "cover_faces": 116,
   "cover_bounds_mm": {
    "min": [
-    177.6,
-    -22.4,
+    184.7,
+    -28.8,
     0.15
    ],
    "max": [
-    204.9,
-    22.4,
-    14.6
+    209.8,
+    28.8,
+    11.2
    ]
   },
   "cover_watertight": true,
@@ -284,16 +284,30 @@
   "esp32_tray": {
    "x": [
     130.0,
-    190.0
+    177.5
    ],
    "y": [
-    -25.5,
-    25.5
+    -28.4,
+    28.4
    ],
    "shelf_z": [
     25.4,
     26.8
    ],
+   "room": {
+    "x": [
+     130.0,
+     178.0
+    ],
+    "y": [
+     -27.8,
+     27.8
+    ],
+    "z": [
+     25.3,
+     40.0
+    ]
+   },
    "fit_box_mm": [
     54.4,
     27.9,
@@ -304,14 +318,15 @@
   },
   "battery_bay": {
    "x": [
-    190.8,
-    208.5
+    177.6,
+    208.7
    ],
    "y": [
-    -24.8,
-    24.8
+    -28.0,
+    28.0
    ],
-   "floor_z": 11.4,
+   "floor_z": 8.0,
+   "roof_z": 38.6,
    "fit_9v_on_edge_mm": [
     17.5,
     48.5,
@@ -319,6 +334,97 @@
    ],
    "fit_9v_overlap_mm3": 0.0,
    "fit_9v_cover_overlap_mm3": 0.0
+  },
+  "pass_through": {
+   "esp32_motion": [
+    "raise upright through hatch (11 mm thick, 27.9 mm tall, 54.4 mm along Y)",
+    "turn 90 deg about Y in the bay (swept envelope X 178.15-208.15, Z 8.30-38.30)",
+    "lift flat to shelf height (bottom Z 26.90)",
+    "slide flat onto the shelf (X 132.0-159.9)"
+   ],
+   "battery_motion": [
+    "raise upright through hatch (17.5 mm thick, 26.5 mm tall, 48.5 mm along Y)",
+    "sit on the bay floor Z 8.0"
+   ],
+   "swept_volumes": {
+    "esp32_raise": {
+     "worst_overlap_mm3": 0.0,
+     "overlaps": {},
+     "bounds_min": [
+      187.65,
+      -27.2,
+      -15.0
+     ],
+     "bounds_max": [
+      198.65,
+      27.2,
+      37.25
+     ]
+    },
+    "esp32_turn_90deg": {
+     "worst_overlap_mm3": 0.0,
+     "overlaps": {},
+     "bounds_min": [
+      178.14,
+      -27.2,
+      8.29
+     ],
+     "bounds_max": [
+      208.16,
+      27.2,
+      38.31
+     ]
+    },
+    "esp32_lift": {
+     "worst_overlap_mm3": 0.0,
+     "overlaps": {},
+     "bounds_min": [
+      179.2,
+      -27.2,
+      17.8
+     ],
+     "bounds_max": [
+      207.1,
+      27.2,
+      37.9
+     ]
+    },
+    "esp32_slide": {
+     "worst_overlap_mm3": 0.0,
+     "overlaps": {},
+     "bounds_min": [
+      132.0,
+      -27.2,
+      26.9
+     ],
+     "bounds_max": [
+      207.1,
+      27.2,
+      37.9
+     ]
+    },
+    "battery_9v_raise": {
+     "worst_overlap_mm3": 0.0,
+     "overlaps": {},
+     "bounds_min": [
+      188.5,
+      -24.25,
+      -15.0
+     ],
+     "bounds_max": [
+      206.0,
+      24.25,
+      34.5
+     ]
+    }
+   },
+   "worst_swept_overlap_mm3": 0.0,
+   "snap_arm": {
+    "thickness_mm": 0.7,
+    "width_mm": 7.0,
+    "flex_length_mm": 8.77,
+    "deflection_mm": 0.9
+   }
   },
   "motor_tunnel": {
    "bounds": [
@@ -341,11 +447,11 @@
  },
  "notes": [
   "Single STL, 9 separate bodies in assembled position, one print job.",
-  "Pass 13: motor tunnel cut through the shell floor and the cradle end wall (X 84.9-122.2, Y -4.45-7.95, Z -0.5-27.2); electronics compartment (ESP32 tray over the driveshaft + rear battery bay) closed by a separately printed snap-in hatch cover (print_in_place/electronics_hatch_cover.stl).",
+  "Pass 14: underside hatch opening enlarged to 22.0 x 56.0 mm (X 186.0-208.0, Y +-28.0); the full-size ESP32-DevKitC V4 (54.4 x 27.9 x 11.0) and 9 V PP3 (17.5 x 48.5 x 26.5) pass upright through the hatch and reach the shelf/bay by collision-free swept paths in CAD; separately printed snap-in hatch cover (print_in_place/electronics_hatch_cover.stl).",
   "Pass 12 body + hood: outer shape rebuilt from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0). Glass, lamps, grille and trim are part of the shell.",
   "No physical print or physical test has been made.",
   "Calipers are omitted from the print-in-place model (cosmetic trim).",
   "3 mm coupling is fused to the driveshaft; rebuild with PIP_COUPLING=2mm or 4mm for other motor shafts."
  ],
- "build_seconds": 178.3
+ "build_seconds": 155.9
 }
