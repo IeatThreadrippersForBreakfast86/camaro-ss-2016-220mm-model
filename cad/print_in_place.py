@@ -23,7 +23,11 @@ cradle after printing.  The same pass adds a rear electronics compartment
 (ESP32 tray over the driveshaft + 9 V battery bay behind the rear axle) that is
 closed by a separately printed snap-in hatch cover
 (``electronics_hatch_cover.stl``): the fitted cover plugs into an opening in a
-fused hatch frame pad on the underside of the rear floor.
+fused hatch frame pad on the underside of the rear floor.  Pass 14 enlarges that
+opening to X 186.0 - 208.0, Y -28.0 - 28.0 (22.0 x 56.0 mm), lowers the bay floor
+to Z 8.0 and widens/shortens the shelf so the full-size ESP32-DevKitC V4 and a
+9 V PP3 battery pass upright through the hatch: the board turns 90 deg in the
+bay, lifts flat and slides onto the shelf; the battery sits on the bay floor.
 
 Two single-file variants are written to ``print_in_place/``:
 
@@ -71,27 +75,42 @@ WELD_W = 0.90                   # weld bridge square section
 WELD_EMBED = 0.35               # how far each bridge end enters its part
 MOTOR_TUNNEL = (84.90, 122.20, -4.45, 7.95, -0.50, 27.20)   # Pass 13: through the shell floor + cradle end wall
 
-# ---- Pass 13: electronics compartment + snap-in hatch (underside, rear) ----
-HATCH_PAD = (176.0, 206.0, -24.0, 24.0, 0.15, 4.80)     # frame pad fused to the floor
-HATCH_SEAT = (177.5, 204.0, -22.5, 22.5, -0.50, 2.55)   # recess for the cover plate
-HATCH_NOTCH = (175.0, 178.5, -4.0, 4.0, -0.50, 1.45)    # finger notch in front of the cover
-HATCH_OPEN = (180.0, 202.5, -21.0, 21.0)                # door opening through floor + pan (22.5 x 42)
-BAY_PLATE = (177.6, 211.0, -25.0, 25.0, 8.60, 11.40)   # flat bay floor plate (latch ledge at Z 11.40)
-SHELF = (130.0, 190.0, -25.5, 25.5, 25.40, 26.80)       # ESP32 tray floor over the driveshaft
+# ---- Pass 14: enlarged pass-through hatch + turn-around bay (underside, rear) ----
+HATCH_PAD = (184.0, 211.0, -30.0, 30.0, 0.15, 6.20)     # frame pad fused to the rising rear floor
+HATCH_SEAT = (184.6, 208.9, -28.9, 28.9, -0.50, 2.55)   # recess for the cover plate
+HATCH_NOTCH = (182.0, 185.5, -4.0, 4.0, -0.50, 1.45)    # finger notch in front of the cover
+HATCH_OPEN = (186.0, 208.0, -28.0, 28.0)                # door opening behind the rear wheels (22.0 x 56.0)
+BAY_FLOOR_Z = 8.00                                      # bay floor top: 30.6 mm roof room to turn the board
+BAY_PLATE = (177.3, 208.9, -28.2, 28.2, 6.00, 8.00)     # bay floor plate (full bay footprint)
+SHELF = (130.0, 177.5, -28.4, 28.4, 25.40, 26.80)       # ESP32 tray floor, wide enough for the 54.4 mm board across Y
 SHELF_LEGS = [(148.0, 151.0, 16.0, 20.0), (148.0, 151.0, -20.0, -16.0)]
 LEG_Z0 = 8.80
-TRAY_CUT = (130.0, 190.0, -21.0, 21.0, 25.30, 40.00)    # clear room over the driveshaft
-BAY_CUTS = [(190.8, 194.0, -24.8, 24.8, 11.30, 36.00),  # rear bay: narrow front part
-            (194.0, 208.5, -29.0, 29.0, 11.30, 34.50),  # rear bay: wide part
-            (193.0, 208.5, -24.6, 24.6, 36.90, 38.60)]  # roof relief above the battery top
-HATCH_ARM_X = 180.4              # outer face of the two front snap arms (0.4 mm inside the opening)
+TRAY_CUT = (130.0, 178.0, -27.8, 27.8, 25.30, 40.00)    # clear tray room over the driveshaft
+BAY_CUTS = [(177.6, 208.70, -28.0, 28.0, 7.80, 38.60)]  # one tall bay from floor Z 8.0 to flat ceiling Z 38.6
+HATCH_ARM_X = 186.4              # outer face of the two front snap arms (0.4 mm inside the opening)
+HATCH_ARM_T = 0.70               # thinner arm keeps bending stress low on the shorter flex length
+HATCH_ARM_TOP_Z = 11.20          # 3.2 mm above the Z 8.0 ledge
 HATCH_ARM_SPAN = [(8.5, 15.5), (-15.5, -8.5)]   # two 7 mm arms on the front (-X) edge
-HATCH_TOE = (203.4, 204.9, 0.60, 1.50)          # two fixed toes on the rear (+X) edge
+HATCH_TOE = (208.3, 209.8, 0.60, 1.50)          # two fixed toes on the rear (+X) edge
 HATCH_TOE_SPAN = [(8.7, 15.3), (-15.3, -8.7)]
-HATCH_GROOVE = (202.9, 205.2, 0.55, 1.55)       # toe slots cut in the pad rear rim
+HATCH_GROOVE = (207.9, 210.2, 0.55, 1.55)       # toe slots cut in the pad rear rim
 HATCH_GROOVE_SPAN = [(8.6, 15.4), (-15.4, -8.6)]
-HATCH_COVER_PLATE = (177.6, 203.9, -22.4, 22.4, 0.15, 2.53)
-HATCH_COVER_PLUG = (182.6, 199.9, -20.7, 20.7, 2.43, 4.70)
+HATCH_COVER_PLATE = (184.7, 208.8, -28.8, 28.8, 0.15, 2.53)
+HATCH_COVER_PLUG = (188.5, 206.2, -27.7, 27.7, 2.43, 5.40)
+
+# Pass 14 pass-through path (CAD motion envelopes, vehicle coordinates)
+ESP32_DIMS = (27.9, 54.4, 11.0)   # X width, Y length, Z thickness when flat on the shelf
+ESP32_CENTER_X = 193.15            # turn-around bay centre X (cavity X 177.6 - 208.7)
+ESP32_TURN_Z = 23.30               # centre Z of the 90 deg turn (floor 8.0, ceiling 38.6)
+ESP32_LIFT_Z = 32.40               # flat board centre Z on the shelf (bottom 26.9, top 37.9)
+ESP32_FINAL_X = 145.95             # flat board centre X on the shelf (X 132.0 - 159.9)
+ESP32_ENTRY_BOX = (187.65, 198.65, -27.2, 27.2, -15.0, 37.25)  # upright raise through the hatch
+ESP32_LIFT_BOX = (179.20, 207.10, -27.2, 27.2, 17.80, 37.90)   # flat lift inside the bay
+ESP32_SLIDE_BOX = (132.00, 207.10, -27.2, 27.2, 26.90, 37.90)  # flat slide from bay onto shelf
+ESP32_FINAL_BOX = (132.00, 159.90, -27.2, 27.2, 26.80, 37.80)  # stored pose on the shelf
+BAT_DIMS = (17.5, 48.5, 26.5)     # 9 V PP3 on its long edge: X thickness, Y length, Z height
+BAT_ENTRY_BOX = (188.50, 206.00, -24.25, 24.25, -15.0, 34.50)  # upright raise through the hatch to bay floor
+BAT_FINAL_BOX = (188.50, 206.00, -24.25, 24.25, 8.00, 34.50)   # stored pose on the bay floor
 
 LATCH_TRIM_Z = 33.75            # hood boss bottom is 34.30 -> 0.55 mm gap at magnet centre, clears sloping hood underside by 0.20 mm
 COUPLING = os.environ.get("PIP_COUPLING", "3mm")   # 2mm / 3mm / 4mm motor-shaft bore
@@ -228,7 +247,7 @@ def prism_xz(poly, y0, y1):
 
 
 def hatch_additions():
-    """Pass 13 fused additions: hatch frame pad, bay floor plate, ESP32 shelf + 2 legs."""
+    """Pass 14 fused additions: hatch frame pad, bay floor plate, wide ESP32 shelf + 2 legs."""
     pad = boxm(*HATCH_PAD)
     plate = boxm(*BAY_PLATE)
     shelf = boxm(*SHELF)
@@ -237,29 +256,52 @@ def hatch_additions():
 
 
 def hatch_cutters():
-    """Pass 13 cutters: room cuts (before the additions), door shaft + seat + finger notch (after)."""
+    """Pass 14 cutters: room cuts (before the additions), door shaft + seat + finger notch (after)."""
     rooms = [boxm(*TRAY_CUT)] + [boxm(*b) for b in BAY_CUTS]
-    shafts = [boxm(HATCH_OPEN[0], HATCH_OPEN[1], HATCH_OPEN[2], HATCH_OPEN[3], -0.5, 11.70)]
+    shafts = [boxm(HATCH_OPEN[0], HATCH_OPEN[1], HATCH_OPEN[2], HATCH_OPEN[3], -0.5, BAY_FLOOR_Z + 0.20)]
     trim = [boxm(*HATCH_SEAT), boxm(*HATCH_NOTCH)]
     for (y0, y1) in HATCH_GROOVE_SPAN:
         trim.append(boxm(HATCH_GROOVE[0], HATCH_GROOVE[1], y0, y1, HATCH_GROOVE[2], HATCH_GROOVE[3]))
     return rooms, shafts, trim
 
 
+def pass_through_volumes():
+    """Pass 14 exact swept volumes (conservative CAD motion envelopes) for the full-size parts.
+    ESP32-DevKitC V4: 54.4 x 27.9 x 11.0 mm enters upright (11 mm thick, 27.9 mm tall, 54.4 mm
+    along Y), turns 90 deg about Y in the tall bay, lifts flat, then slides onto the shelf.
+    9 V PP3: 17.5 x 48.5 x 26.5 mm rises upright through the same hatch and sits on the bay floor."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    hx, hz = ESP32_DIMS[2] / 2.0, ESP32_DIMS[0] / 2.0   # upright cross-section: 11 x 27.9
+    rects = []
+    for deg in np.linspace(0.0, 90.0, 181):
+        th = math.radians(float(deg))
+        c, s = math.cos(th), math.sin(th)
+        pts = []
+        for sx, sz in ((-hx, -hz), (hx, -hz), (hx, hz), (-hx, hz)):
+            pts.append((ESP32_CENTER_X + c * sx + s * sz, ESP32_TURN_Z - s * sx + c * sz))
+        rects.append(Polygon(pts))
+    turn_poly = unary_union(rects).buffer(0.01)      # 0.5 deg steps; tiny buffer closes slivers
+    turn = prism_xz(list(turn_poly.exterior.coords)[:-1], -ESP32_DIMS[1] / 2.0, ESP32_DIMS[1] / 2.0)
+    return dict(esp32_raise=boxm(*ESP32_ENTRY_BOX), esp32_turn_90deg=turn,
+                esp32_lift=boxm(*ESP32_LIFT_BOX), esp32_slide=boxm(*ESP32_SLIDE_BOX),
+                battery_9v_raise=boxm(*BAT_ENTRY_BOX))
+
+
 def snap_arm(face_x, y0, y1):
-    """Front cantilever snap arm (0.9 x 7 mm, 12.2 mm flex) with a barb that hooks over the
-    bay floor ledge at Z 11.40: 45-55 deg lead-in ramp on top, 31 deg release ramp below."""
-    arm = boxm(face_x, face_x + 0.9, y0, y1, HATCH_COVER_PLATE[5] - 0.10, 14.60)
+    """Front cantilever snap arm (0.7 x 7 mm, 8.77 mm flex) with a barb that hooks over the
+    bay floor ledge at Z 8.00: 45-55 deg lead-in ramp on top, 31 deg release ramp below."""
+    arm = boxm(face_x, face_x + HATCH_ARM_T, y0, y1, HATCH_COVER_PLATE[5] - 0.10, HATCH_ARM_TOP_Z)
     xt = face_x - 1.3
-    zb0 = 11.174            # barb underside at the arm face; 11.42 at the opening edge (0.02 above ledge)
-    poly = [(face_x, zb0), (xt, zb0 + 0.8), (xt, zb0 + 1.6), (face_x, 14.60),
-            (face_x + 0.6, 14.60), (face_x + 0.6, zb0)]
+    zb0 = BAY_FLOOR_Z - 0.226   # barb underside at the arm face; ledge + 0.02 at the opening edge
+    poly = [(face_x, zb0), (xt, zb0 + 0.8), (xt, zb0 + 1.6), (face_x, HATCH_ARM_TOP_Z),
+            (face_x + 0.6, HATCH_ARM_TOP_Z), (face_x + 0.6, zb0)]
     return [arm, prism_xz(poly, y0, y1)]
 
 
 def build_hatch_cover():
-    """Pass 13 separately printed snap-in hatch cover (vehicle coordinates, fitted pose):
-    plate + plug, two front snap arms (hook the ledge at Z 11.40) and two rear fixed toes
+    """Pass 14 separately printed snap-in hatch cover (vehicle coordinates, fitted pose):
+    plate + plug, two front snap arms (hook the ledge at Z 8.00) and two rear fixed toes
     that slide into grooves in the frame pad rim."""
     plate = boxm(*HATCH_COVER_PLATE)
     plug = boxm(*HATCH_COVER_PLUG)
@@ -693,19 +735,36 @@ def main():
     d2 = cKDTree(crown.vertices).query(pinion.vertices)[0].min()
     gear_gap = float(min(d1, d2))
 
-    # ---- Pass 13: electronics compartment, snap-in hatch cover and fit checks ----
+    # ---- Pass 14: enlarged pass-through hatch, compartment, cover and motion checks ----
     cover = build_hatch_cover()
     cover_path = os.path.join(OUT, "electronics_hatch_cover.stl")
     cover.export(cover_path)
     log(f"wrote {os.path.relpath(cover_path, ROOT)}  vol {cover.volume:.0f} mm3 faces {len(cover.faces)}")
     cov_ov, _ = inter_vol(cover, static)
-    # fit boxes: ESP32-DevKitC V4 (54.4 x 27.9 x 11) on the shelf; 9 V PP3 (17.5 x 48.5 x 26.5 on edge) in the bay
-    esp32 = boxm(132.0, 186.4, -13.95, 13.95, SHELF[5], SHELF[5] + 11.0)
-    bat9v = boxm(190.9, 208.4, -24.25, 24.25, BAY_PLATE[5], BAY_PLATE[5] + 26.5)
+    # final stored poses: ESP32-DevKitC V4 on the shelf; 9 V PP3 on edge on the bay floor
+    esp32 = boxm(*ESP32_FINAL_BOX)
+    bat9v = boxm(*BAT_FINAL_BOX)
     esp_ov, _ = inter_vol(esp32, static)
     bat_ov, _ = inter_vol(bat9v, static)
     esp_cov_ov, _ = inter_vol(esp32, cover)
     bat_cov_ov, _ = inter_vol(bat9v, cover)
+    # swept motion envelopes of both full-size parts against every solid group (cover removed)
+    swept = pass_through_volumes()
+    path_ov = {}
+    for nm, vol in swept.items():
+        hits = {}
+        worst_v = 0.0
+        for gname, g in groups.items():
+            if np.any(vol.bounds[1] < g.bounds[0]) or np.any(vol.bounds[0] > g.bounds[1]):
+                continue
+            v, _ = inter_vol(vol, g)
+            assert v == v, f"swept volume check failed for {nm} x {gname}"
+            if v > 1e-4:
+                hits[gname] = round(v, 4)
+                worst_v = max(worst_v, v)
+        path_ov[nm] = dict(worst_overlap_mm3=round(worst_v, 4), overlaps=hits,
+                           bounds_min=[round(float(x), 2) for x in vol.bounds[0]],
+                           bounds_max=[round(float(x), 2) for x in vol.bounds[1]])
     # motor tunnel: no static below the tunnel top inside the tunnel footprint
     tr = np.array([[x, y, 0.30] for x in np.linspace(MOTOR_TUNNEL[0] + 0.3, MOTOR_TUNNEL[1] - 0.3, 20)
                    for y in np.linspace(MOTOR_TUNNEL[2] + 0.3, MOTOR_TUNNEL[3] - 0.3, 8)])
@@ -719,9 +778,11 @@ def main():
     for k, dx in (("installed", 0.0), ("slide_4", -1.0), ("slide_3", -3.0),
                   ("slide_2", -5.0), ("start", -7.0)):
         n20_inside[k] = inside_count(static, pts + np.array([dx, 0.0, 0.0]))
-    log("  hatch/compartment checks: cover-static overlap %.4f mm3, ESP32 box overlap %.4f, "
-        "9V box overlap %.4f, tunnel blocked rays %d, N20 ref inside static %s" % (
-            cov_ov, esp_ov, bat_ov, tun_block, n20_inside))
+    log("  hatch/compartment checks: cover-static %.4f mm3, ESP32 stored %.4f, 9V stored %.4f, "
+        "cover x ESP32 %.4f, cover x 9V %.4f, tunnel blocked rays %d" % (
+            cov_ov, esp_ov, bat_ov, esp_cov_ov, bat_cov_ov, tun_block))
+    for nm, r in path_ov.items():
+        log("    swept %-16s overlap %.4f mm3 %s" % (nm, r["worst_overlap_mm3"], r["overlaps"]))
 
     # assembled closed + hood-open variants
     for variant, M in (("camaro_ss_2016_print_in_place", np.eye(4)),
@@ -794,17 +855,32 @@ def main():
             cover_watertight=bool(cover.is_watertight),
             cover_static_overlap_mm3=round(cov_ov, 4),
             esp32_tray=dict(x=list(SHELF[:2]), y=list(SHELF[2:4]), shelf_z=list(SHELF[4:6]),
+                            room=dict(x=list(TRAY_CUT[:2]), y=list(TRAY_CUT[2:4]), z=list(TRAY_CUT[4:6])),
                             fit_box_mm=[54.4, 27.9, 11.0], fit_box_overlap_mm3=round(esp_ov, 4),
                             fit_box_cover_overlap_mm3=round(esp_cov_ov, 4)),
-            battery_bay=dict(x=[BAY_CUTS[0][0], BAY_CUTS[1][1]], y=[BAY_CUTS[0][2], BAY_CUTS[0][3]],
-                             floor_z=BAY_PLATE[5], fit_9v_on_edge_mm=[17.5, 48.5, 26.5],
+            battery_bay=dict(x=[BAY_CUTS[0][0], BAY_CUTS[0][1]], y=[BAY_CUTS[0][2], BAY_CUTS[0][3]],
+                             floor_z=BAY_FLOOR_Z, roof_z=BAY_CUTS[0][5],
+                             fit_9v_on_edge_mm=[17.5, 48.5, 26.5],
                              fit_9v_overlap_mm3=round(bat_ov, 4),
                              fit_9v_cover_overlap_mm3=round(bat_cov_ov, 4)),
+            pass_through=dict(
+                esp32_motion=["raise upright through hatch (11 mm thick, 27.9 mm tall, 54.4 mm along Y)",
+                              "turn 90 deg about Y in the bay (swept envelope X 178.15-208.15, Z 8.30-38.30)",
+                              "lift flat to shelf height (bottom Z 26.90)",
+                              "slide flat onto the shelf (X 132.0-159.9)"],
+                battery_motion=["raise upright through hatch (17.5 mm thick, 26.5 mm tall, 48.5 mm along Y)",
+                                "sit on the bay floor Z 8.0"],
+                swept_volumes=path_ov,
+                worst_swept_overlap_mm3=round(max(r["worst_overlap_mm3"] for r in path_ov.values()), 4),
+                snap_arm=dict(thickness_mm=HATCH_ARM_T, width_mm=7.0,
+                              flex_length_mm=round(HATCH_ARM_TOP_Z - (HATCH_COVER_PLATE[5] - 0.10), 2),
+                              deflection_mm=0.9),
+            ),
             motor_tunnel=dict(bounds=list(MOTOR_TUNNEL), tun_blocked_rays_below_top=tun_block,
                               n20_ref_inside_points=n20_inside),
         ),
         notes=["Single STL, 9 separate bodies in assembled position, one print job.",
-               "Pass 13: motor tunnel cut through the shell floor and the cradle end wall (X 84.9-122.2, Y -4.45-7.95, Z -0.5-27.2); electronics compartment (ESP32 tray over the driveshaft + rear battery bay) closed by a separately printed snap-in hatch cover (print_in_place/electronics_hatch_cover.stl).",
+               "Pass 14: underside hatch opening enlarged to 22.0 x 56.0 mm (X 186.0-208.0, Y +-28.0); the full-size ESP32-DevKitC V4 (54.4 x 27.9 x 11.0) and 9 V PP3 (17.5 x 48.5 x 26.5) pass upright through the hatch and reach the shelf/bay by collision-free swept paths in CAD; separately printed snap-in hatch cover (print_in_place/electronics_hatch_cover.stl).",
                "Pass 12 body + hood: outer shape rebuilt from the public 2016 Camaro SS reference model FGMEMBERS/CamaroSS16 (GPL-3.0). Glass, lamps, grille and trim are part of the shell.",
                "No physical print or physical test has been made.",
                "Calipers are omitted from the print-in-place model (cosmetic trim).",
