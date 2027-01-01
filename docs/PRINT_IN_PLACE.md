@@ -13,7 +13,28 @@ print job**, with the moving parts already in their working positions.
 
 ---
 
-> **Pass 11 (shape version 6) update — read this first.** The one-piece model was
+> **Pass 13 update — read this first (current model).** The print-in-place model was
+> rebuilt on 2026-12-31 on the Pass 12 shell with the motor tunnel open from the bottom
+> and an RC electronics compartment: closed **220.00 × 87.90 × 55.03 mm**, hood-open 52°
+> **220.00 × 87.90 × 79.87 mm**, 9 closed watertight bodies, 59.18 MB each, 1,183,596
+> faces, **0.0 mm³ overlap in all 36 body pairs** and 0.0 mm³ at 0 / 10 / 20 / 30 / 40 /
+> 52°, solid volume 129,589.5 mm³ (about 160.7 g PLA at 100 %), re-imported closed STL
+> watertight (9 positive components, 0 cavity shells), 11 weld bridges. Motor tunnel
+> X 84.90 – 122.20, Y −4.45 – 7.95, Z −0.50 – 27.20 mm through the shell floor and the
+> cradle front wall (N20 reference envelope: 0 of 3000 surface points inside the static
+> at the installed, slide and raise poses). Underside hatch 22.5 × 42.0 mm at X 180.0 –
+> 202.5, Y ±21.0 with frame pad, seat, finger notch and groove; separate cover
+> `print_in_place/electronics_hatch_cover.stl` (27.3 × 44.8 × 14.45 mm, 116 faces,
+> 4,560.8 mm³, 2 snap arms + 2 toes, fitted overlap 0.0 mm³). Compartment: ESP32 tray
+> over the driveshaft (shelf top Z 26.8, fit box 54.4 × 27.9 × 11.0 mm, 0.0 mm³ overlap)
+> and battery bay behind the rear axle (floor Z 11.4, flat ceiling Z 38.6, 9 V on edge
+> 17.5 × 48.5 × 26.5 mm, 0.0 mm³ overlap). Limits: the fit boxes prove the room, not the
+> insertion path; the opening is smaller than the full-size board/battery footprint.
+> Full details: `docs/PASS_13_UPDATE.md` and `docs/PRINT_IN_PLACE_METRICS.json`. Where the
+> Pass 11 / 10 / 8 numbers below differ, the Pass 13 block applies. No physical print has
+> been made.
+>
+> **Pass 11 (shape version 6) update — earlier numbers.** The one-piece model was
 > rebuilt on 2026-12-31 from the shape version 6 STL set (wide flat tail, wider roof
 > and windshield, refitted lamps, grilles and tail trim): closed **220.00 × 89.4 ×
 > 61.6 mm**, hood-open 52° **220.00 × 89.4 × 96.75 mm**, 9 closed watertight bodies,
@@ -66,12 +87,13 @@ print job**, with the moving parts already in their working positions.
 |---|---|
 | `print_in_place/camaro_ss_2016_print_in_place.stl` | Complete car, closed hood. 220.00 × 89.2 × 61.6 mm (Pass 10). One mesh file, 9 closed bodies, 38.2 MB, 763 320 triangles. |
 | `print_in_place/camaro_ss_2016_print_in_place_hood_open.stl` | Same model with the hood rotated to 52° (as printed). 220.00 × 89.2 × 96.2 mm (Pass 10). **Recommended print pose for FDM**, because it opens the engine bay for supports and the hood panel is self-supporting at 52°. |
+| `print_in_place/electronics_hatch_cover.stl` | Pass 13 separate print: snap-in cover for the underside electronics hatch, 27.3 × 44.8 × 14.45 mm, 116 faces, 4,560.8 mm³, watertight. |
 | `print_in_place/pip_closed_front34.png` | Render of the print-in-place groups, closed. |
 | `print_in_place/pip_hood_open_print_pose.png` | Render of the hood-open print pose. |
 | `print_in_place/pip_hood_open_engine_bay.png` | Render of the open bay. |
 | `print_in_place/pip_hinge_closed.png`, `pip_hinge_open.png` | Close-up of the new print-in-place hinge at 0° and 52°. |
-| `cad/print_in_place.py` | Build script: loads the repaired STL set, fuses groups, adds weld bridges and reliefs, exports the two STLs, runs the overlap checks and writes `docs/PRINT_IN_PLACE_METRICS.json`. |
-| `docs/PRINT_IN_PLACE_METRICS.json` | Machine-readable results of the last build. |
+| `cad/print_in_place.py` | Build script: loads the repaired STL set, fuses groups, adds weld bridges and reliefs, exports the two STLs and the hatch cover, runs the overlap, compartment and fit checks and writes `docs/PRINT_IN_PLACE_METRICS.json`. |
+| `docs/PRINT_IN_PLACE_METRICS.json` | Machine-readable results of the last build (includes the `hatch_compartment` block). |
 
 Rebuild (no OCP/CadQuery environment needed):
 
@@ -90,14 +112,14 @@ move relative to each other:
 
 | Body | Volume (mm³) | Motion |
 |---|---:|---|
-| `static` (body shell, glass, trim, engine, engine bay, pan, cradle, latch posts, new hinge bases, weld bridges) | 102 112.5 | fixed |
-| `hood` (hood, vent inserts/louvers, both hinge arms with fused pins) | 7 015.8 | rotates 0 – 52° about the hinge axis Y at X = 78.20, Z = 44.55 |
-| `wheel_FL`, `wheel_FR` (tyre + rim + brake rotor) | 5 613.4 each | spin on the front axle, 0.20 mm radial/flat clearance |
-| `wheel_RL`, `wheel_RR` (tyre + rim + brake rotor) | 6 240.8 each | spin on the rear axle, 0.20 mm radial/flat clearance |
+| `static` (body shell, glass, trim, engine, engine bay, pan, cradle, latch posts, hinge bases, ESP32 shelf, bay floor plate, hatch frame pad, weld bridges) | 99 925.8 | fixed |
+| `hood` (hood, vent inserts/louvers, both hinge arms with fused pins) | 4 666.2 | rotates 0 – 52° about the hinge axis Y at X = 68.80, Z = 38.20 |
+| `wheel_FL`, `wheel_FR` (tyre + rim + brake rotor) | 5 613.1 each | spin on the front axle, 0.20 mm radial/flat clearance |
+| `wheel_RL`, `wheel_RR` (tyre + rim + brake rotor) | 6 240.5 each | spin on the rear axle, 0.20 mm radial/flat clearance |
 | `front_axle` | 349.3 | spins in the two front pan pedestals, 0.20 mm radial clearance |
 | `rear_axle_crown` (rear axle + crown gear) | 560.7 | spins in the two rear pan pedestals; crown drives the pinion |
-| `driveshaft_pinion_coupling` (driveshaft + pinion + motor coupling) | 380.7 | spins in the three driveshaft bearings, 0.20 mm radial clearance |
-| **Total solid** | **134 127.3** | ≈ 166.3 g PLA at 100 % solid, before supports |
+| `driveshaft_pinion_coupling` (driveshaft + pinion + motor coupling) | 380.5 | spins in the three driveshaft bearings, 0.20 mm radial clearance |
+| **Total solid** | **129 589.5** | ≈ 160.7 g PLA at 100 % solid, before supports (plus the 4.6 cm³ separate cover) |
 
 Calipers are **not** in the print-in-place STL. They are cosmetic parts that would be
 loose rings around the rotors if printed in place; the separate caliper STLs remain in
@@ -111,12 +133,12 @@ will not roll).
 The multi-part model relied on glue at many places. In the one-piece model those
 joints must be printed solid:
 
-* **Static group:** 38 weld bridges (0.9 – 1.0 mm square bars, 0.4 mm embedded in each
-  side) tie floating parts to the main body. Typical places: glazing edges, rocker
-  skirts, mirror housings, fender badges, hinge pedestals, hood latch posts, roof of
-  the body. Engine and engine-bay floaters are tied down to the pan/engine below the
-  hood line. Bridges over the fender badges are clipped at |Y| = 44.72 mm and front bridges
-  are clipped at X = 0.00, so the width stays 89.2 mm and the length 220.00 mm.
+* **Static group:** 11 weld bridges in the Pass 13 model tie floating parts to the main
+  body (0.9 – 1.0 mm round bars, 0.4 mm embedded in each side). Typical places: glazing
+  edges, rocker skirts, mirror housings, hinge pedestals, hood latch posts, roof of the
+  body. Engine and engine-bay floaters are tied down to the pan/engine below the hood
+  line. Pass 13 fused additions (frame pad, bay floor plate, shelf, legs) overlap the
+  shell walls and fuses in the union.
 * **Hood group:** vent inserts are bridged to the hood; vent louvers and the new hinge
   arms already overlap the hood and fuse. Pins are fused inside the arm barrels.
 * **Wheels:** each rotor is bridged to the rim hub inside the rim (4 bridges).
@@ -137,27 +159,27 @@ print-in-place build (the multi-part STLs were left unchanged):
 
 | Issue found in the multi-part assembly | Overlap | Fix in the print-in-place model |
 |---|---:|---|
-| **Old hinge arms at Y = ±26.55 mm** sit outboard of the rear hood corner (the hood is only ~23 mm half-width at the cowl): arm web passes through the cowl, arm barrel and pin hit the raised base pad, and the arm pads are mostly glued to the cowl, not the hood | arm–body 7.4 mm³/side; arm–base 2.6 mm³/side; pin–base 0.26 mm³/side | **Inboard print-in-place hinge** at Y = ±21.80 mm (Pass 10 pivot X = 78.20, Z = 44.55): two lug pedestals (bore r = 1.25 mm) fused to the cowl, arm pad fused into the real hood corner, 1.2 mm web, barrel (r = 1.70 mm) with a pin (r = 1.05 mm) fused inside it. Radial clearance in the lugs 0.20 mm; 0.10 mm axial gap to the capture heads. A cowl channel (X 69.50 – 78.90 mm, Y = hinge Y ± 0.86 mm, Z 39.80 – 45.40 mm) clears the arm over the full swing. The standalone `stl/06` hinge parts were regenerated to the same layout in Pass 10. |
+| **Old hinge arms at Y = ±26.55 mm** sit outboard of the rear hood corner (the hood is only ~23 mm half-width at the cowl): arm web passes through the cowl, arm barrel and pin hit the raised base pad, and the arm pads are mostly glued to the cowl, not the hood | arm–body 7.4 mm³/side; arm–base 2.6 mm³/side; pin–base 0.26 mm³/side | **Inboard print-in-place hinge** at Y = ±21.80 mm (Pass 10 pivot X = 78.20, Z = 44.55): two lug pedestals (bore r = 1.25 mm) fused to the cowl, arm pad fused into the real hood corner, 1.2 mm web, barrel (r = 1.70 mm) with a pin (r = 1.05 mm) fused inside it. Radial clearance in the lugs 0.20 mm; 0.10 mm axial gap to the capture heads. A cowl channel (X 69.50 – 78.90 mm, Y = hinge Y ± 0.86 mm, Z 39.80 – 45.40 mm) clears the arm over the full swing. The standalone `stl/06` hinge parts were regenerated to the same layout in Pass 10. Pass 12 moved the hinge to the cowl: pivot X = 68.80 mm, Z = 38.20 mm, |Y| = 22.00 mm. |
 | Hood magnet bosses hit the latch post cups when the hood is closed | 1.17 mm³ | Static latch posts trimmed at Z = 33.75 mm (the hood front slopes down over the cups): 0.55 mm gap at the magnet centre below the hood boss bottom (34.30 mm) and 0.20 mm clear of the hood underside at the cup rim. Magnet pockets are still ~1.15 mm deep. |
 | Front axle passes through the static engine block / oil pan | 65.3 mm³ | r = 1.65 mm clearance tunnel cut through the static sump along Y at (X = 42.0, Z = 16.12); 0.35 mm radial clearance on the 1.30 mm axle. The axle now runs through a bore in the display engine's sump. |
 | Strut towers reach into the front tyres | 39.0 mm³ per side | Wheel-sweep clearance cut in the static group around all four tyres (front r = 16.44 mm, rear r = 16.35 mm, i.e. +0.32 mm over the tyre); the strut tower bases are scalloped where they faced the tyre. |
-| Drivetrain / motor enclosed after fusing pan to body | — | Bottom motor tunnel cut through pan + cradle: X 93.95 – 120.20 mm, Y −4.45 – 7.95 mm, Z 6.60 – 16.75 mm. A real N20 motor can be pushed in from below and hot-glued to the cradle walls; the 3 mm coupling is fused to the driveshaft and its motor bore is open. |
+| Drivetrain / motor enclosed after fusing pan to body | — | Bottom motor tunnel cut through the shell floor, pan + cradle front wall (Pass 13): X 84.90 – 122.20 mm, Y −4.45 – 7.95 mm, Z −0.50 – 27.20 mm. A real N20 motor can be pushed in from below and hot-glued to the cradle walls; the 3 mm coupling is fused to the driveshaft and its motor bore is open. |
+| No place for RC electronics (Pass 13 request) | — | Electronics compartment: ESP32 tray over the driveshaft (shelf X 130 – 190, Y ±25.5, top Z 26.8, min clear height 15.6 mm) and battery bay behind the rear axle (X 190.8 – 208.5, Y ±24.8, floor Z 11.4, flat ceiling Z 38.6, min clear height 27.4 mm), reached through a 22.5 × 42.0 mm underside opening at X 180.0 – 202.5, Y ±21.0 in a fused frame pad (X 176 – 206, Y ±24, Z 0.15 – 4.8), closed by the separate snap-in cover `electronics_hatch_cover.stl` (2 cantilever arms + 2 toes). |
 | Calipers / rotors free parts | — | Rotors fused into the wheels; calipers omitted from the print-in-place model. |
 
-With these changes the new hinge sweeps 0 – 52° with a constant **0.0176 mm³ worst overlap**
-(static × hood, at 0°, 10°, 20°, 30°, 40° and 52°; the older hinge pedestal contact in
-Pass 8 – 9 was 0.0 mm³).
+With these changes the new hinge sweeps 0 – 52° with **0.0 mm³ overlap** (static × hood at
+0 – 52°, Pass 12 / 13) and **0.0 mm³ in all 36 body pairs**.
 
 **Hinge layout in the print-in-place model** (per side, mirrored):
 
-* pivot axis: Y, through X = 78.20 mm, Z = 44.55 mm, centre plane |Y| = 21.80 mm
-* lugs: Y = 19.80 – 20.90 and 22.70 – 23.80 mm, r = 1.75 mm, bore r = 1.25 mm
-* arm barrel: Y = 21.15 – 22.45 mm, r = 1.70 mm, bore r = 0.95 mm
+* pivot axis: Y, through X = 68.80 mm, Z = 38.20 mm, centre plane |Y| = 22.00 mm
+* lugs: |Y| = 20.00 – 21.08 and 22.92 – 24.00 mm, r = 1.75 mm, bore r = 1.25 mm
+* arm barrel: |Y| = 21.35 – 22.65 mm, r = 1.70 mm, bore r = 0.95 mm
 * pin: r = 1.05 mm, fused inside the barrel; runs in the lug bores (0.20 mm radial
-  clearance); capture heads r = 1.40 mm at Y = 19.15 – 19.70 and 23.90 – 24.35 mm
-* hood pad: X = 71.40 – 73.20 mm, Y = 21.20 – 22.40 mm, Z = 40.55 – 41.80 mm (sits
+  clearance); capture heads r = 1.40 mm at |Y| = 19.40 – 19.90 and 24.10 – 24.60 mm
+* hood pad: X = 63.30 – 65.10 mm, |Y| = 21.40 – 22.60 mm, Z = 36.20 – 37.50 mm (sits
   inside the hood wall, hidden when the hood is closed)
-* static pedestals: X = 76.40 – 78.20 mm, Z = 41.70 – 44.55 mm, fused to the cowl
+* static pedestals: X = 67.20 – 68.80 mm, Z = 36.40 – 38.20 mm, fused to the cowl
 
 ---
 
@@ -177,7 +199,8 @@ Pass 8 – 9 was 0.0 mm³).
 | Hood magnet boss to latch post | 0.55 mm (cup top to boss bottom); cup top to sloping hood underside ≥ 0.20 mm |
 | Tyre to arch / static parts | ≥ 1.23 mm front, ≥ 1.32 mm rear; wheel sweep cut +0.32 mm |
 | Front axle to static sump tunnel | 0.35 mm radial |
-| Static moving groups vs each other | **worst 0.0176 mm³** (static × hood); all other 35 pairs 0.0 mm³ |
+| Hatch cover in the fitted pose (Pass 13) | plate 0.10 mm side gap and 0.02 mm under the seat ceiling; plug 0.30 mm gaps; arm barbs 0.02 mm above the Z 11.40 ledge; toes 0.05 mm top/bottom in the grooves |
+| Static moving groups vs each other | **worst 0.0 mm³** (all 36 pairs) |
 
 ---
 
@@ -185,15 +208,19 @@ Pass 8 – 9 was 0.0 mm³).
 
 | Check | Result |
 |---|---|
-| Closed STL bounds | X 0.00 – 220.00, Y −44.6 – +44.6, Z 0.00 – 61.6 mm → **220.00 × 89.2 × 61.6 mm** (Pass 10) |
-| Hood-open STL bounds | **220.00 × 89.2 × 96.2 mm** (Pass 10) |
-| Closed STL watertight, 9 bodies | **Yes** (re-imported after export; 9 positive closed bodies + 2 cavity shells, 763 320 faces) |
+| Closed STL bounds | X 0.00 – 220.00, Y −43.95 – +43.95, Z −0.003 – 55.023 mm → **220.00 × 87.90 × 55.03 mm** (Pass 13) |
+| Hood-open STL bounds | **220.00 × 87.90 × 79.87 mm** (Pass 13) |
+| Closed STL watertight, 9 bodies | **Yes** (re-imported after export; 9 positive closed bodies, 0 cavity shells, 1,183,596 faces) |
 | Hood-open STL watertight, 9 bodies | **Yes** (same 9 bodies) |
-| Pairwise overlap of all 9 bodies (36 pairs) | **worst 0.0176 mm³** (static × hood); all other pairs 0.0 mm³ (Pass 10) |
-| Hood vs static over the swing (0, 10, 20, 30, 40, 52°) | **0.0176 mm³ at every angle** (constant, so the swing adds 0.0 mm³) |
+| Pairwise overlap of all 9 bodies (36 pairs) | **0.0 mm³ in all 36 pairs** (Pass 13) |
+| Hood vs static over the swing (0, 10, 20, 30, 40, 52°) | **0.0 mm³ at every angle** (so the swing adds 0.0 mm³) |
+| Motor tunnel open from below | 360 rays in the tunnel footprint: **0** static hits below Z 27.18; N20 reference envelope 0 of 3000 points inside the static at installed, slide and raise poses |
+| Electronics compartment free grids | battery bay 4928 / 4928, ESP32 tray 2352 / 2352, shelf room 2550 / 2550, door shaft 2560 / 2560 points free |
+| Fit boxes (ESP32-DevKitC V4, 9 V PP3 on edge) | **0.0 mm³** overlap with static and with the fitted cover |
+| Hatch cover (separate print) | watertight, 1 body, 116 faces, 4,560.8 mm³; fitted overlap with static **0.0 mm³**, 1500 surface samples 0 inside static, closest gap 0.020 mm |
 | Crown vs pinion minimum distance | **0.349 mm** (OCCT BRepExtrema on cached gear BREPs) |
-| Total solid volume | 134 127.3 mm³ (≈ 166.3 g PLA at 100 % solid; infill and supports add/subtract) |
-| STL file size | 38.2 MB each |
+| Total solid volume | 129,589.5 mm³ (≈ 160.7 g PLA at 100 % solid; infill and supports add/subtract) |
+| STL file size | 59.18 MB each; cover 5,884 bytes |
 
 The box-check of the exported file was done with trimesh; overlap and sweep checks use
 the Manifold boolean engine on the group meshes before export. These are CAD/mesh
@@ -212,9 +239,18 @@ per-part modifiers (otherwise 4 walls / 30 – 50 % infill for the whole job).
 
 **Supports:** use tree supports from the build plate:
 * under the chassis/body underside between the wheels (accessible from outside);
+  keep supports out of the motor tunnel and the 22.5 × 42 mm hatch opening;
 * inside the engine bay through the hood opening (this is why the hood-open file is
   recommended — the hood panel at 52° prints without support);
 * around the hinge pedestals and the front splitter and splitter lip.
+
+**Print the hatch cover separately:** `print_in_place/electronics_hatch_cover.stl`, flat
+on its outer face (plate down, plug and arms up). Its two front arms (0.9 × 7 mm,
+12.2 mm flex length) hook over the bay floor ledge (Z 11.40) and its two rear fixed toes
+slide into grooves in the frame pad rear rim. Hook the toes in first, then press the
+front edge up until the barbs click over the ledge; pull the front edge down to open.
+The snap force is estimated as 3.2 N for the pair (beam calculation, E = 2500 MPa,
+20.5 MPa at 0.9 mm deflection), not measured.
 
 **Known print risks (unverified without a physical print):**
 
@@ -237,40 +273,53 @@ per-part modifiers (otherwise 4 walls / 30 – 50 % infill for the whole job).
    the printed pose. In a fused print they are already in mesh; fine layers and a
    well-tuned machine are essential. Do not expect the plastic gears to survive high
    motor torque; they are a scale demonstration pair.
-4. **Motor installation.** The cradle floor under the motor is removed to make the
-   bottom tunnel. Push the N20 in from below, engage its shaft in the coupling bore
-   (3 mm default), hold the shaft coaxial, and apply hot glue from below around the
-   motor into the cradle grooves. A 2 mm or 4 mm motor shaft needs a rebuild with
+4. **Motor installation.** The bottom tunnel is open through the shell floor and the
+   cradle front wall (Pass 13: X 84.9 – 122.2, Y −4.45 – 7.95, Z −0.5 – 27.2 mm). Raise
+   the N20 body at X 85.4 – 115.0 through the tunnel, slide it +7 mm along X so its
+   shaft enters the coupling bore (3 mm default), hold the shaft coaxial, and apply
+   hot glue from below around the motor into the cradle grooves. A 2 mm or 4 mm motor shaft needs a rebuild with
    `PIP_COUPLING=2mm` / `PIP_COUPLING=4mm` (the coupling is fused to the driveshaft).
    Check the real motor against `stl/00_reference_not_printed/N20_motor_REFERENCE_NOT_PRINTED.stl`
    before printing. The tunnel leaves no floor under the motor, so vertical position
    is set by the shaft/coupling during gluing — check alignment carefully.
-5. **Engine bay supports.** Only the hood-open variant gives access to remove supports
+5. **Hatch cover and compartment (Pass 13).** The cover is a separate part and clips
+   into the fused frame pad; the printed fit and the snap force are unverified. The
+   door opening (22.5 × 42 mm) is smaller than the full-size ESP32-DevKitC V4 board
+   footprint (54.4 × 27.9 mm) and than the 9 V PP3 on-edge footprint (17.5 × 48.5 mm),
+   and the bay is too low to turn a 54 mm long part after passing it edge-on: the fit
+   boxes prove the room in the tray and the bay, not the insertion path. Small boards
+   (ESP32-C3 SuperMini / XIAO size) and small flat LiPo packs can pass edge-on. Roof
+   over the bay is locally 2.0 mm thick. No wire holes or battery retainer are modelled.
+6. **Engine bay supports.** Only the hood-open variant gives access to remove supports
    from the V8/bay. In the closed-hood STL the bay is a 0.5 – 1.1 mm gap around the
    engine and supports there cannot be removed.
-6. **Thin trim.** Grille bars, wipers, badges and fins are near the 0.4 mm nozzle
+7. **Thin trim.** Grille bars, wipers, badges and fins are near the 0.4 mm nozzle
    limit; expect to clean or reprint small blemishes.
-7. **Single colour.** The fused model prints in the filament you load; paint after
+8. **Single colour.** The fused model prints in the filament you load; paint after
    printing if a multi-colour look is wanted. The glazing, badges and engine will be
    the same colour as the body.
 
 **After printing (if it succeeds):** gently flex each wheel on its axle, turn the
 driveshaft at the coupling, check the crown/pinion turn a full revolution without a
-hard spot, and open/close the hood 10 times. Free any stringing with a knife and ream
-bores only lightly. Glue the two 3 × 1 mm hood magnets into the hood bosses and latch
-post cups (check polarity) if you want the magnetic hood hold.
+hard spot, and open/close the hood 10 times. Clip the hatch cover in and out a few times.
+Free any stringing with a knife and ream bores only lightly. Glue the two 3 × 1 mm hood
+magnets into the hood bosses and latch post cups (check polarity) if you want the
+magnetic hood hold.
 
 ---
 
 ## 8. What is still not done
 
-* **No physical print or physical test** of the print-in-place STL (or of any other
-  STL in this project).
+* **No physical print or physical test** of the print-in-place STL, the hatch cover or
+  any other STL in this project.
 * The printability risks in section 7 are not resolved by CAD checks. Treat the
   one-piece model as a print-in-place design candidate and the multi-part kit as the
   proven-geometry fallback until a real print is made.
+* Pass 13 insertion-path limit: the fit boxes show the compartment room only; the
+  full-size ESP32-DevKitC V4 on the tray and the 9 V on edge in the bay are not shown
+  as collision-free insertion paths through the 22.5 × 42 mm door.
 * The exterior accuracy limitations of the model are the same as in
   `docs/DESIGN_AND_QA_REPORT.md` (shape version 5, Pass 10: blueprint-lofted body with
   crisp feature lines, blueprint side glass, axles at X 42.0 / 171.3 mm; the lamps,
   splitter blade, tail LED blocks and lower rear are still stylised). The one-piece
-  model was rebuilt and re-checked from the new STLs.
+  model was rebuilt from the Pass 12 reference shell and re-checked in Pass 13.
